@@ -285,13 +285,13 @@ const hueShift=(hex,deg)=>{let[r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),1
 const PLANS={normal:['quad','blob'],fire:['biped','quad'],water:['blob','quad'],grass:['quad','biped'],electric:['blob','float'],ice:['blob','quad'],fighting:['biped','biped'],poison:['blob','blob'],ground:['quad','biped'],flying:['biped','biped'],psychic:['float','biped'],bug:['biped','biped'],rock:['blob','biped'],ghost:['float','float'],dragon:['biped','quad'],dark:['quad','biped'],steel:['biped','blob']};
 function makeSprite(sp,back,shiny){
  const G=32,pix=new Array(G*G).fill(null),t=sp.type,e=sp.evo,leg=!!sp.legend,ti=TYPES.indexOf(t);
- const L=rng(hash(leg?sp.name:NAMES[ti][0])+11),r=rng(hash(sp.name)+7);
- const plan=leg?'biped':PLANS[t][L()<.5?0:1];
+ if(sp.grid)return gridSprite(sp,back,shiny);const L=rng(hash(leg?sp.name:(sp.fam||NAMES[ti][0]))+11),r=rng(hash(sp.name)+7);
+ const pk=L()<.5?0:1,plan=leg?'biped':(sp.plan||PLANS[t][pk]);
  const hw=.92+L()*.2,tw=.9+L()*.22,eyeS=Math.floor(L()*3),blush=L()<.5,roundEar=L()<.5,hue=(L()-.5)*.16;
  const s=leg?.98:[.64,.8,.94][e];
- let base=leg?'#36b8ad':TC[t];base=hue>0?mix(base,'#ffffff',hue):mix(base,'#000000',-hue);if(e&&!leg)base=mix(base,'#000000',e*.07);
- let a0=leg?'#ffd166':ACC[t][0],a1=leg?'#fff3b0':ACC[t][1];
- if(shiny){base=hueShift(base,leg?140:(t==='normal'||t==='steel'||t==='rock'||t==='ground'?200:150));if(t==='normal'||t==='steel')base=mix(base,'#d9b3ff',.45);a0=hueShift(a0,120);a1=hueShift(a1,120)}
+ const ft=sp.ft||[t],has=k=>ft.includes(k);let base=leg?'#36b8ad':(sp.col?sp.col[0]:TC[t]);base=hue>0?mix(base,'#ffffff',hue):mix(base,'#000000',-hue);if(e&&!leg)base=mix(base,'#000000',e*.07);
+ let a0=leg?'#ffd166':(sp.col?sp.col[1]:ACC[t][0]),a1=leg?'#fff3b0':(sp.col?sp.col[2]:ACC[t][1]);
+ if(shiny){base=hueShift(base,leg?140:(has('normal')||has('steel')||has('rock')||has('ground')?200:150));if(has('normal')||has('steel'))base=mix(base,'#d9b3ff',.45);a0=hueShift(a0,120);a1=hueShift(a1,120)}
  const ramp=c=>[mix(c,'#ffffff',.38),c,mix(c,'#000000',.24),mix(c,'#1a1024',.52)];
  const RB=ramp(base),RL=ramp(mix(base,'#ffffff',.62)),A0=ramp(a0),A1=ramp(a1),BONE=ramp('#efe6d2'),DK=ramp('#3a3040'),PINK=ramp('#ff9fb5'),YEL=ramp('#ffcf3d'),RED=ramp('#ff5a4f'),GRY=ramp('#8f8a80'),WHT=ramp('#f6f3ec');
  const K='#1a1024',W='#ffffff';
@@ -311,23 +311,23 @@ function makeSprite(sp,back,shiny){
  else{ty=gy-12.6*s;trx=9.6*s*tw;trY=10*s;hy=ty-2.6*s;hrx=8*s;hry=7*s}
  const headTop=(plan==='blob'||plan==='float')?ty-trY:hy-hry;
  const top=headTop;
- const hasWings=t==='flying'||t==='dragon'||leg||(t==='bug'&&e>0);
+ const hasWings=has('flying')||has('dragon')||leg||(has('bug')&&e>0);
  // wings behind
- if(hasWings){const wy=ty-trY*.35,wx=16+trx*.5,span=(t==='bug'?6:8.5)*s+e*1.6*s+(leg?3:0);
-  const WR=t==='bug'?ramp('#e6f4ff'):t==='flying'?ramp(mix(base,'#ffffff',.22)):A0;
+ if(hasWings){const wy=ty-trY*.35,wx=16+trx*.5,span=(has('bug')?6:8.5)*s+e*1.6*s+(leg?3:0);
+  const WR=has('bug')?ramp('#e6f4ff'):has('flying')?ramp(mix(base,'#ffffff',.22)):A0;
   T2(wx,wy,wx+span,wy-span*.95,wx+span*.4,wy+trY*.9,WR);
-  if(t!=='bug'){T2(wx+span*.35,wy+trY*.5,wx+span*.95,wy-span*.25,wx+span*.55,wy+trY*.95,WR);Ln(wx+1,wy-1,wx+span*.85,wy-span*.8,WR[3],1)}}
+  if(!has('bug')){T2(wx+span*.35,wy+trY*.5,wx+span*.95,wy-span*.25,wx+span*.55,wy+trY*.95,WR);Ln(wx+1,wy-1,wx+span*.85,wy-span*.8,WR[3],1)}}
  // tails behind
  const tx=16+trx*.85,tyy=ty+trY*.25;
- if(['dragon','normal','dark','ground'].includes(t)||(t==='water'&&e>0)||leg){
+ if(['dragon','normal','dark','ground'].some(has)||(has('water')&&e>0)||leg){
   E(tx+1.5*s,tyy,3.2*s,2.2*s,RB);E(tx+4*s,tyy-2.5*s,2.4*s,2*s,RB);
-  if(t==='fire'){Tri(tx+2.5*s,tyy-3*s,tx+7.5*s,tyy-3*s,tx+5.5*s,tyy-10*s,A0);Tri(tx+3.6*s,tyy-3*s,tx+6.4*s,tyy-3*s,tx+5.2*s,tyy-7*s,A1)}
-  else if(t==='electric'){Ln(tx+4*s,tyy-3*s,tx+7*s,tyy-6*s,YEL[1]);Ln(tx+7*s,tyy-6*s,tx+4.5*s,tyy-8*s,YEL[1]);Ln(tx+4.5*s,tyy-8*s,tx+8*s,tyy-12*s,YEL[1]);Ln(tx+5*s,tyy-3*s,tx+8*s,tyy-6*s,YEL[2]);Ln(tx+8*s,tyy-6*s,tx+5.5*s,tyy-8*s,YEL[2])}
-  else if(t==='dragon'||leg)Tri(tx+3*s,tyy-4*s,tx+8*s,tyy-3*s,tx+7*s,tyy-8.5*s,leg?A0:A1);
-  else if(t==='normal')E(tx+6*s,tyy-4*s,3.2*s,3.2*s,RL);
-  else if(t==='dark')Tri(tx+3*s,tyy-3.5*s,tx+7.5*s,tyy-2.5*s,tx+7.5*s,tyy-8*s,A0);
-  else if(t==='water')Tri(tx+3*s,tyy-2*s,tx+8.5*s,tyy-6*s,tx+8*s,tyy+1*s,A0)}
- if(t==='grass')T2(16+trx*.5,ty,16+trx+5*s,ty-4.5*s,16+trx*.9,ty+trY*.6,A0);
+  if(has('fire')){Tri(tx+2.5*s,tyy-3*s,tx+7.5*s,tyy-3*s,tx+5.5*s,tyy-10*s,A0);Tri(tx+3.6*s,tyy-3*s,tx+6.4*s,tyy-3*s,tx+5.2*s,tyy-7*s,A1)}
+  else if(has('electric')){Ln(tx+4*s,tyy-3*s,tx+7*s,tyy-6*s,YEL[1]);Ln(tx+7*s,tyy-6*s,tx+4.5*s,tyy-8*s,YEL[1]);Ln(tx+4.5*s,tyy-8*s,tx+8*s,tyy-12*s,YEL[1]);Ln(tx+5*s,tyy-3*s,tx+8*s,tyy-6*s,YEL[2]);Ln(tx+8*s,tyy-6*s,tx+5.5*s,tyy-8*s,YEL[2])}
+  else if(has('dragon')||leg)Tri(tx+3*s,tyy-4*s,tx+8*s,tyy-3*s,tx+7*s,tyy-8.5*s,leg?A0:A1);
+  else if(has('normal'))E(tx+6*s,tyy-4*s,3.2*s,3.2*s,RL);
+  else if(has('dark'))Tri(tx+3*s,tyy-3.5*s,tx+7.5*s,tyy-2.5*s,tx+7.5*s,tyy-8*s,A0);
+  else if(has('water'))Tri(tx+3*s,tyy-2*s,tx+8.5*s,tyy-6*s,tx+8*s,tyy+1*s,A0)}
+ if(has('grass'))T2(16+trx*.5,ty,16+trx+5*s,ty-4.5*s,16+trx*.9,ty+trY*.6,A0);
  // legs / feet / wisps
  if(plan==='biped')E2(16+4.2*s,gy-2.5*s,2.7*s,2.8*s,RB);
  else if(plan==='quad')E2(16+8.4*s,gy-2.6*s,2.6*s,3*s,RB);
@@ -335,15 +335,15 @@ function makeSprite(sp,back,shiny){
  else{E(16+2.6*s,gy-3.6*s,3.6*s,3*s,RB);E(16-2.2*s,gy-1.4*s,2.2*s,1.8*s,RB)}
  // ears and back-of-head features
  const earB=()=>{if(roundEar){E2(16+hrx*.62,top+1.6*s,2.7*s,3*s,RB);if(!back)E2(16+hrx*.62,top+1.8*s,1.3*s,1.7*s,PINK,{flat:1})}else{T2(16+hrx*.25,top+2.4*s,16+hrx*.85,top+1.4*s,16+hrx*.78,top-4.2*s,RB);if(!back)T2(16+hrx*.42,top+2*s,16+hrx*.74,top+1.4*s,16+hrx*.7,top-2*s,PINK,{flat:1})}};
- if(t==='normal'||t==='fighting'||(t==='ground'&&plan!=='quad'))earB();
- if(t==='psychic'&&e>0){T2(16+hrx*.3,top+2.6*s,16+hrx*.85,top+2*s,16+hrx*1.05,top-6.5*s,RB);T2(16+hrx*.86,top-3.6*s,16+hrx*1.0,top-3.9*s,16+hrx*1.05,top-6.5*s,A0,{flat:1})}
- if(t==='electric'){const bx=16+hrx*.35,h=(4+e*1.5)*s;for(const m of[0,1]){const f=x=>m?31-x:x;const pts=[[bx,top+1.5],[bx+1.6*s,top-h*.35],[bx-.4*s,top-h*.55],[bx+1.8*s,top-h]];for(let k=0;k<3;k++){Ln(f(pts[k][0]),pts[k][1],f(pts[k+1][0]),pts[k+1][1],A1[2]);Ln(f(pts[k][0])+(m?-1:1),pts[k][1],f(pts[k+1][0])+(m?-1:1),pts[k+1][1],A0[1])}E(m?31-pts[3][0]:pts[3][0],pts[3][1],1.4*s,1.4*s,A1)}if(e>0)E2(16+trx+3.5*s,ty-2*s,1.6*s,1.6*s,A0)}
- if(t==='water')T2(16+hrx*.8,hy-1.2*s,16+hrx*.8,hy+2.6*s,16+hrx+4.2*s,hy-3*s,A0);
- if(t==='dragon'||leg)T2(16+hrx*.3,top+2.4*s,16+hrx*.62,top+2*s,16+hrx*.82,top-5*s,BONE);
- if(t==='ice'){T2(16+hrx*.28,top+2.4*s,16+hrx*.62,top+2.4*s,16+hrx*.55,top-5*s,A1);if(e===2)Tri(16-1.3*s,top+2*s,16+1.3*s,top+2*s,16,top-7*s,A1)}
- if(t==='dark'){for(let k=0;k<4;k++){const a=-Math.PI/2+k*.42,bx=16+Math.cos(a)*hrx*.95,by=(plan==='quad'||plan==='biped'?hy:ty-trY*.45)+Math.sin(a)*hry*.95,sx=16+Math.cos(a)*(hrx+4.5*s),sy=(plan==='quad'||plan==='biped'?hy:ty-trY*.45)+Math.sin(a)*(hry+4.5*s),px=-Math.sin(a)*1.8*s,py=Math.cos(a)*1.8*s;T2(bx-px,by-py,bx+px,by+py,sx,sy,A0)}}
- if(t==='bug'){Ln(16-1.6*s,top+1,16-5*s,top-5*s,DK[1],1);E2(16+5.2*s,top-5.2*s,1.2*s,1.2*s,A1,{flat:1})}
- if(t==='steel'){Ln(16,top+.5,16,top-4*s,GRY[2]);E(16,top-4.6*s,1.4*s,1.4*s,YEL)}
+ if(has('normal')||has('fighting')||(has('ground')&&plan!=='quad'))earB();
+ if(has('psychic')&&e>0){T2(16+hrx*.3,top+2.6*s,16+hrx*.85,top+2*s,16+hrx*1.05,top-6.5*s,RB);T2(16+hrx*.86,top-3.6*s,16+hrx*1.0,top-3.9*s,16+hrx*1.05,top-6.5*s,A0,{flat:1})}
+ if(has('electric')){const bx=16+hrx*.35,h=(4+e*1.5)*s;for(const m of[0,1]){const f=x=>m?31-x:x;const pts=[[bx,top+1.5],[bx+1.6*s,top-h*.35],[bx-.4*s,top-h*.55],[bx+1.8*s,top-h]];for(let k=0;k<3;k++){Ln(f(pts[k][0]),pts[k][1],f(pts[k+1][0]),pts[k+1][1],A1[2]);Ln(f(pts[k][0])+(m?-1:1),pts[k][1],f(pts[k+1][0])+(m?-1:1),pts[k+1][1],A0[1])}E(m?31-pts[3][0]:pts[3][0],pts[3][1],1.4*s,1.4*s,A1)}if(e>0)E2(16+trx+3.5*s,ty-2*s,1.6*s,1.6*s,A0)}
+ if(has('water'))T2(16+hrx*.8,hy-1.2*s,16+hrx*.8,hy+2.6*s,16+hrx+4.2*s,hy-3*s,A0);
+ if(has('dragon')||leg)T2(16+hrx*.3,top+2.4*s,16+hrx*.62,top+2*s,16+hrx*.82,top-5*s,BONE);
+ if(has('ice')){T2(16+hrx*.28,top+2.4*s,16+hrx*.62,top+2.4*s,16+hrx*.55,top-5*s,A1);if(e===2)Tri(16-1.3*s,top+2*s,16+1.3*s,top+2*s,16,top-7*s,A1)}
+ if(has('dark')){for(let k=0;k<4;k++){const a=-Math.PI/2+k*.42,bx=16+Math.cos(a)*hrx*.95,by=(plan==='quad'||plan==='biped'?hy:ty-trY*.45)+Math.sin(a)*hry*.95,sx=16+Math.cos(a)*(hrx+4.5*s),sy=(plan==='quad'||plan==='biped'?hy:ty-trY*.45)+Math.sin(a)*(hry+4.5*s),px=-Math.sin(a)*1.8*s,py=Math.cos(a)*1.8*s;T2(bx-px,by-py,bx+px,by+py,sx,sy,A0)}}
+ if(has('bug')){Ln(16-1.6*s,top+1,16-5*s,top-5*s,DK[1],1);E2(16+5.2*s,top-5.2*s,1.2*s,1.2*s,A1,{flat:1})}
+ if(has('steel')){Ln(16,top+.5,16,top-4*s,GRY[2]);E(16,top-4.6*s,1.4*s,1.4*s,YEL)}
  // torso / body
  E(16,ty,trx,trY,RB,{rim:true});
  if(!back){if(plan==='biped')E(16,ty+1*s,trx*.56,trY*.72,RL,{over:true});else if(plan==='blob')E(16,ty+3.2*s,trx*.56,trY*.55,RL,{over:true});else if(plan==='float')E(16,ty+2.4*s,trx*.5,trY*.55,RL,{over:true})}
@@ -351,47 +351,47 @@ function makeSprite(sp,back,shiny){
  // head
  if(plan==='biped'||plan==='quad'){E(16,hy,hrx,hry,RB,{rim:true});if(plan==='quad'&&!back)E(16,hy+hry*.45,hrx*.46,hry*.36,RL,{over:true})}
  // arms
- if(plan==='biped'||plan==='float'){if(t==='fighting')E2(16+trx+1.4*s,ty+.6*s,3.5*s,3.3*s,WHT,{rim:true});else E2(16+trx+.4*s,ty-.8*s,2.3*s,3.3*s,RB,{rim:true})}
+ if(plan==='biped'||plan==='float'){if(has('fighting'))E2(16+trx+1.4*s,ty+.6*s,3.5*s,3.3*s,WHT,{rim:true});else E2(16+trx+.4*s,ty-.8*s,2.3*s,3.3*s,RB,{rim:true})}
  // surface patterns
- if(t==='poison'){for(let k=0;k<5+e*2;k++){const a=r()*Math.PI*2,d=r()*.7;E(16+Math.cos(a)*trx*d,ty+Math.sin(a)*trY*d,1.2*s+r()*s,1.1*s+r()*s,A0,{over:true,flat:1})}E2(16+trx*.45,gy-.8*s,1.2*s,1.6*s,A0)}
- if(t==='ground')for(let k=0;k<3;k++)E(16,ty-trY*.55+k*2*s,trx*.75,.55*s,A0,{over:true,flat:2});
- if(t==='rock'){E2(16+trx*.72,ty-trY*.55,3*s,2.6*s,GRY,{rim:true});Ln(16+trx*.2,ty-1*s,16+trx*.45,ty+2*s,RB[3]);Ln(16-trx*.3,ty+1*s,16-trx*.1,ty+3.5*s,RB[3])}
- if(t==='steel'){E(16,ty,trx*.6,trY*.5,ramp('#d9dde6'),{over:true});P2(16-trx*.45,ty-trY*.3,YEL[1]);P2(16-trx*.45,ty+trY*.25,YEL[1])}
- if(t==='dragon'&&!back)for(let k=0;k<3;k++)E(16,ty-trY*.3+k*2.3*s,trx*.4,.6*s,A1,{over:true,flat:1});
- if(t==='bug'&&!back)for(let k=0;k<3;k++)E(16,ty-trY*.1+k*2*s,trx*.5,.45*s,A0,{over:true,flat:1});
- if(t==='ghost'&&e>0)E2(16+trx+4*s,ty-5*s,1.7*s,2.4*s,A0,{flat:1});
- if(t==='psychic')E2(16+hrx+5.2*s,hy-1*s,1.8*s,1.8*s,A1);
- if(t==='grass'&&e)for(let k=0;k<2+e;k++)E(16+(r()-.5)*trx,ty+(r()-.5)*trY,1.1*s,1.1*s,A0,{over:true,flat:1});
+ if(has('poison')){for(let k=0;k<5+e*2;k++){const a=r()*Math.PI*2,d=r()*.7;E(16+Math.cos(a)*trx*d,ty+Math.sin(a)*trY*d,1.2*s+r()*s,1.1*s+r()*s,A0,{over:true,flat:1})}E2(16+trx*.45,gy-.8*s,1.2*s,1.6*s,A0)}
+ if(has('ground'))for(let k=0;k<3;k++)E(16,ty-trY*.55+k*2*s,trx*.75,.55*s,A0,{over:true,flat:2});
+ if(has('rock')){E2(16+trx*.72,ty-trY*.55,3*s,2.6*s,GRY,{rim:true});Ln(16+trx*.2,ty-1*s,16+trx*.45,ty+2*s,RB[3]);Ln(16-trx*.3,ty+1*s,16-trx*.1,ty+3.5*s,RB[3])}
+ if(has('steel')){E(16,ty,trx*.6,trY*.5,ramp('#d9dde6'),{over:true});P2(16-trx*.45,ty-trY*.3,YEL[1]);P2(16-trx*.45,ty+trY*.25,YEL[1])}
+ if(has('dragon')&&!back)for(let k=0;k<3;k++)E(16,ty-trY*.3+k*2.3*s,trx*.4,.6*s,A1,{over:true,flat:1});
+ if(has('bug')&&!back)for(let k=0;k<3;k++)E(16,ty-trY*.1+k*2*s,trx*.5,.45*s,A0,{over:true,flat:1});
+ if(has('ghost')&&e>0)E2(16+trx+4*s,ty-5*s,1.7*s,2.4*s,A0,{flat:1});
+ if(has('psychic'))E2(16+hrx+5.2*s,hy-1*s,1.8*s,1.8*s,A1);
+ if(has('grass')&&e)for(let k=0;k<2+e;k++)E(16+(r()-.5)*trx,ty+(r()-.5)*trY,1.1*s,1.1*s,A0,{over:true,flat:1});
  // head-front features
- if(t==='fire'){Tri(16-3*s,top+2.2*s,16+3*s,top+2.2*s,16,top-5.8*s,A0);Tri(16-1.7*s,top+2.2*s,16+1.7*s,top+2.2*s,16,top-2.6*s,A1);if(e>0)T2(16+1.8*s,top+2.6*s,16+5*s,top+3.2*s,16+4.6*s,top-3*s,A0);if(e===2)T2(16+hrx*.9,hy,16+hrx+.5,hy+3*s,16+hrx+4*s,hy-2*s,A0)}
- if(t==='water')Tri(16-2*s,top+2.6*s,16+2*s,top+2.6*s,16+2.6*s,top-4.6*s,A0);
- if(t==='grass'){Ln(16,top+1,16,top-2*s,A0[2]);Tri(16,top-1.6*s,16+6*s,top-4.6*s,16+2.6*s,top+.6*s,A1);Tri(16,top-1.6*s,16-4.6*s,top-3.6*s,16-1.6*s,top+.6*s,A0);if(e===2){E(16,top-3.6*s,3*s,2.6*s,PINK);E(16,top-3.6*s,1.2*s,1.1*s,YEL,{flat:1})}}
- if(t==='flying')Tri(16-1*s,top+2.4*s,16+1.2*s,top+2.4*s,16+2.4*s,top-4.4*s,A1);
- if(t==='poison')E(16+hrx*.35,top-.4*s,2.3*s,2.3*s,A1);
- if(t==='ground'&&plan==='quad')Tri(16-1.6*s,top+2.4*s,16+1.6*s,top+2.4*s,16,top-4*s,BONE);
- if(t==='rock')E2(16+hrx*.42,top+1*s,2.4*s,2*s,GRY);
- if(t==='ghost'&&e===2)T2(16+2*s,top+1.5*s,16+5*s,top+2*s,16+4*s,top-3.6*s,A0);
+ if(has('fire')){Tri(16-3*s,top+2.2*s,16+3*s,top+2.2*s,16,top-5.8*s,A0);Tri(16-1.7*s,top+2.2*s,16+1.7*s,top+2.2*s,16,top-2.6*s,A1);if(e>0)T2(16+1.8*s,top+2.6*s,16+5*s,top+3.2*s,16+4.6*s,top-3*s,A0);if(e===2)T2(16+hrx*.9,hy,16+hrx+.5,hy+3*s,16+hrx+4*s,hy-2*s,A0)}
+ if(has('water'))Tri(16-2*s,top+2.6*s,16+2*s,top+2.6*s,16+2.6*s,top-4.6*s,A0);
+ if(has('grass')){Ln(16,top+1,16,top-2*s,A0[2]);Tri(16,top-1.6*s,16+6*s,top-4.6*s,16+2.6*s,top+.6*s,A1);Tri(16,top-1.6*s,16-4.6*s,top-3.6*s,16-1.6*s,top+.6*s,A0);if(e===2){E(16,top-3.6*s,3*s,2.6*s,PINK);E(16,top-3.6*s,1.2*s,1.1*s,YEL,{flat:1})}}
+ if(has('flying'))Tri(16-1*s,top+2.4*s,16+1.2*s,top+2.4*s,16+2.4*s,top-4.4*s,A1);
+ if(has('poison'))E(16+hrx*.35,top-.4*s,2.3*s,2.3*s,A1);
+ if(has('ground')&&plan==='quad')Tri(16-1.6*s,top+2.4*s,16+1.6*s,top+2.4*s,16,top-4*s,BONE);
+ if(has('rock'))E2(16+hrx*.42,top+1*s,2.4*s,2*s,GRY);
+ if(has('ghost')&&e===2)T2(16+2*s,top+1.5*s,16+5*s,top+2*s,16+4*s,top-3.6*s,A0);
  if(leg){T2(16+1*s,top+1.6*s,16+3*s,top+1.6*s,16+2.4*s,top-3.6*s,A0);Tri(16-1*s,top+1.6*s,16+1*s,top+1.6*s,16,top-5*s,A0)}
- if(t==='fighting'){const by=(plan==='biped'?hy-hry*.45:ty-trY*.6);E(16,by,(plan==='biped'?hrx:trx)+.6,1.1*s,A1,{over:true,flat:1});Tri(16+hrx*.7,by,16+hrx+1,by+1,16+hrx+4*s,by+4*s,A1)}
+ if(has('fighting')){const by=(plan==='biped'?hy-hry*.45:ty-trY*.6);E(16,by,(plan==='biped'?hrx:trx)+.6,1.1*s,A1,{over:true,flat:1});Tri(16+hrx*.7,by,16+hrx+1,by+1,16+hrx+4*s,by+4*s,A1)}
  // face
  if(!back){
   const fy=(plan==='blob'||plan==='float')?ty-trY*.45:hy,fry=(plan==='blob'||plan==='float')?7*s:hry,frx=(plan==='blob'||plan==='float')?8*s:hrx;
   const ex=Math.max(2.2,frx*.44),ey=fy+fry*.02;
   const lx=Math.round(16-ex)-1,y0=Math.round(ey)-1;
-  const iris=leg?'#ffb000':t==='dark'?'#ff3b3b':t==='ghost'?'#ffe066':mix(base,K,.55);
+  const iris=leg?'#ffb000':has('dark')?'#ff3b3b':has('ghost')?'#ffe066':mix(base,K,.55);
   const style=e===2&&!leg?'fierce':['big','round','happy'][eyeS];
-  if(t==='normal'&&blush)E2(16+frx*.62,fy+fry*.42,1.5*s,1.3*s,PINK,{flat:1,over:true});
-  if(t==='electric')for(let k=0;k<2+e;k++){const a=k*2.1+.4;Ln(16+Math.cos(a)*trx*.5,ty+Math.sin(a)*trY*.4,16+Math.cos(a)*trx*.5+2*s,ty+Math.sin(a)*trY*.4+1,'#fff6a8')}
+  if(has('normal')&&blush)E2(16+frx*.62,fy+fry*.42,1.5*s,1.3*s,PINK,{flat:1,over:true});
+  if(has('electric'))for(let k=0;k<2+e;k++){const a=k*2.1+.4;Ln(16+Math.cos(a)*trx*.5,ty+Math.sin(a)*trY*.4,16+Math.cos(a)*trx*.5+2*s,ty+Math.sin(a)*trY*.4+1,'#fff6a8')}
   if(style==='big'){P2(lx,y0,K);P2(lx+1,y0,K);P2(lx,y0+1,W);P2(lx+1,y0+1,K);P2(lx,y0+2,K);P2(lx+1,y0+2,iris)}
   else if(style==='round'){P2(lx,y0,W);P2(lx+1,y0,K);P2(lx,y0+1,K);P2(lx+1,y0+1,iris)}
   else if(style==='happy'){P2(lx-1,y0+1,K);P2(lx,y0,K);P2(lx+1,y0+1,K)}
   else{P2(lx-1,y0-1,K);P2(lx,y0-1,K);P2(lx,y0,K);P2(lx+1,y0,K);P2(lx,y0+1,iris);P2(lx+1,y0+1,K)}
   if(e===1&&style!=='fierce'){P2(lx-1,y0-1,K);P2(lx,y0-2,K)}
-  if(blush&&t!=='normal')P2(lx-1,y0+3,PINK[1]);
+  if(blush&&!has('normal'))P2(lx-1,y0+3,PINK[1]);
   const my=Math.round(fy+fry*.5);
-  if(t==='flying')Tri(16-1.9*s,fy+fry*.18,16+1.9*s,fy+fry*.18,16,fy+fry*.7,YEL);
-  else{P2(15,my,K);if(e>0){P2(14,my-1,K)}if(e===2||t==='dark')P2(14,my+1,W);if(t==='bug'&&e>0)T2(16+2*s,my,16+3.6*s,my,16+1.6*s,my+3*s,BONE)}
-  if(t==='psychic')E(16,fy-fry*.58,1.4*s,1.4*s,A1,{flat:1});
+  if(has('flying'))Tri(16-1.9*s,fy+fry*.18,16+1.9*s,fy+fry*.18,16,fy+fry*.7,YEL);
+  else{P2(15,my,K);if(e>0){P2(14,my-1,K)}if(e===2||has('dark'))P2(14,my+1,W);if(has('bug')&&e>0)T2(16+2*s,my,16+3.6*s,my,16+1.6*s,my+3*s,BONE)}
+  if(has('psychic'))E(16,fy-fry*.58,1.4*s,1.4*s,A1,{flat:1});
  }
  // outline
  const out=[];for(let y=0;y<G;y++)for(let x=0;x<G;x++){if(pix[idx(x,y)])continue;let c=null;for(const[a,b]of[[0,1],[1,0],[-1,0],[0,-1]]){const xx=x+a,yy=y+b;if(xx<0||yy<0||xx>=G||yy>=G)continue;const v=pix[idx(xx,yy)];if(v){c=v;break}}if(c)out.push([x,y,mix(c,'#120a18',.74)])}
@@ -473,7 +473,7 @@ const RICO_L=LK('cap','vest',{R:'#c2402f',h:'#22172a',S:'#8a5a3c',B:'#3a5a8a',W:
 const LOOKS=(()=>{const hs=['short','curly','long','bun','pony','braids','puffs','cap','glasses','bald','short','long'],bs=['tee','hoodie','dress','vest','overalls','sailor','tee','apron'],sk=['#f3d2b8','#e8b48e','#d9a27a','#b57a55','#8a5a3c','#6b432b'],hc=['#22172a','#3a2a1a','#5a3a2a','#8a5a2b','#c27a3a','#e0c068','#9e2a2b','#c9c4bd'],tc=['#3fa35a','#2b5bd7','#c2402f','#7a3fa3','#f2a93b','#2f8f86','#d9608a','#4a6fb5','#8a5a2b','#e8d4f5'],pc=['#2b2433','#3a4a6a','#5a3a2a','#2f3a55'];const out=[];for(let i=0;i<30;i++){const H=hs[(i*5)%hs.length];out.push(LK(H,bs[(i*3+1)%bs.length],{h:hc[(i*7+2)%hc.length],S:sk[(i*5+1)%sk.length],B:tc[(i*3)%tc.length],A:'#f4efe6',D:pc[i%pc.length],R:tc[(i*3+4)%tc.length]},H==='bald'?{back:'S'}:null))}return out})();
 const TRN=['Hiker','Camper','Picnicker','Ranger','Birdkeeper','Fisher','Climber','Mystic','Scout','Explorer','Collector','Wanderer'];
 const FIRST=['Tom','Lia','Ray','Mira','Owen','Kai','Nora','Ezra','Ivy','Leo','Zoe','Finn','Ada','Rex','Maya','Theo'];
-function genTeam(seed,types,n,lo,hi){const r=rng(seed);const t=[];for(let i=0;i<n;i++){const ty=types[Math.floor(r()*types.length)],lv=lo+Math.floor(r()*(hi-lo+1));const st=lv>=38&&r()<.6?2:lv>=18&&r()<.7?1:0;t.push([TYPES.indexOf(ty)*3+st,lv])}return t}
+function genTeam(seed,types,n,lo,hi){const r=rng(seed);const t=[];for(let i=0;i<n;i++){const ty=types[Math.floor(r()*types.length)],lv=lo+Math.floor(r()*(hi-lo+1));let id=TYPES.indexOf(ty)*3;while(SP[id].next!=null&&SP[id].evl&&lv>=SP[id].evl+2&&r()<.8)id=SP[id].next;t.push([id,lv])}return t}
 
 function makeTrail(id,o){const r=rng(hash(id)+5);const w=o.w,h=o.h,g=grid(w,h,'T');const m=reg(id,Object.assign({g,enc:1},o));
  const inner=(side)=>{const cx=Math.floor(w/2)-1,cy=Math.floor(h/2)-1;return side==='s'?[cx,h-3]:side==='n'?[cx,1]:side==='w'?[1,cy]:[w-3,cy]};
@@ -538,6 +538,7 @@ const CITY_ORDER=['fernbrook','marisport','stonereach','duskhollow','galecrest']
  makeCity('marisport',{name:'Marisport',th:THM.lake,music:'city',blds:[['hall',2,2,7,5,{seal:1}],['center',15,2,5,4],['house',2,12,4,3,{v:3}],['house',17,12,4,3,{v:4}]],pond:[8,13],sign:'Marisport, the harbor town. Warden Hall on the left, Rest Center on the right.'});
  makeTrail('ridge',{name:'Trail 3 · Ridge Trail',short:'Ridge',th:THM.ridge,music:'ridge',style:'ridge',w:22,h:44,from:'s',to:'n',lv:[13,20],types:['rock','ground','fighting','steel','fire','dark'],sign:'Trail 3, Ridge Trail. Stonereach is north.',
   trainers:[{name:'Hiker Rex',team:()=>[[36,15],[24,16]]},{name:'Climber Ada',team:()=>[[18,16],[48,17]]},{name:'Ranger Theo',team:()=>[[3,17],[45,17],[25,18]]},{name:'Explorer Nora',team:()=>[[37,19],[19,19]]}],loot:[['spot',1],['gcap',2],['rev',1]]});
+ makeTrail('cavern',{name:'Ridge Cavern',short:'Ridge Cavern',th:THM.ridge,music:'hollow',style:'ridge',dark:1,w:30,h:22,from:'w',to:'e',lv:[16,22],types:['rock','ghost','ground','steel','dark','dragon'],sign:'Ridge Cavern. Dark and deep. Rare Wildkin live in here.',trainers:[{name:'Spelunker Bo',team:()=>[[36,18],[72,19]]},{name:'Miner Jo',team:()=>[[24,19],[75,20]]}],loot:[['kstone',1],['rev',1],['gcap',2]]});
  makeCity('stonereach',{name:'Stonereach',th:THM.ridge,music:'city',ground:'R',blds:[['hall',2,2,7,5,{seal:2}],['center',15,2,5,4],['house',2,12,4,3,{v:5}],['house',17,12,4,3,{v:6}]],sign:'Stonereach, carved into the ridge. Warden Hall on the left, Rest Center on the right.'});
  makeTrail('hollow',{name:'Trail 4 · Hollow Trail',short:'Hollow',th:THM.hollow,music:'hollow',style:'hollow',dark:1,w:46,h:20,from:'w',to:'e',lv:[21,30],types:['ghost','dark','psychic','poison','bug','dragon'],sign:'Trail 4, Hollow Trail. Duskhollow is east. Stay on the path.',
   trainers:[{name:'Mystic Lia',team:()=>[[39,23],[30,24],[40,25]]},{name:'Stormcaller Grunt',grunt:1,team:()=>[[46,25],[22,26]],pre:["Stormcaller Grunt: Vex is in Duskhollow. You won't make it that far!"],win:"Stormcaller Grunt: How are you this strong?",after:"Stormcaller Grunt: Vex will deal with you."},{name:'Collector Ezra',team:()=>[[34,26],[22,27]]},{name:'Wanderer Zoe',team:()=>[[42,27],[46,28]]}],loot:[['rev',1],['spot',2],['gcap',3]]});
@@ -546,12 +547,12 @@ const CITY_ORDER=['fernbrook','marisport','stonereach','duskhollow','galecrest']
   trainers:[{name:'Climber Leo',team:()=>[[17,34],[37,35]]},{name:'Ranger Maya',team:()=>[[28,35],[49,36],[13,36]]},{name:'Stormcaller Grunt',grunt:1,team:()=>[[46,37],[23,37],[43,38]],pre:["Stormcaller Grunt: The storm is almost awake! Turn back!"],win:"Stormcaller Grunt: No... the boss won't like this.",after:"Stormcaller Grunt: Vex is already climbing to the peak."},{name:'Explorer Tom',team:()=>[[16,38],[4,39],[7,40]]}],loot:[['rev',2],['spot',2],['gcap',3]]});
  makeCity('galecrest',{name:'Galecrest',th:THM.summit,music:'city',ground:'n',pine:1,blds:[['hall',2,2,7,5,{seal:4}],['center',15,2,5,4],['house',2,12,4,3,{v:9}],['house',17,12,4,3,{v:10}]],sign:'Galecrest, the last town before the peak. Warden Hall on the left, Rest Center on the right.'});
  reg('peak',{name:'Summit Peak',th:THM.summit,music:'peak',pine:1,g:["TTTTTTTTTTTTTTTT","TnnnnnnnnnnnnnnT","TnnrnnnnnnnnrnnT","TnnnnnnnnnnnnnnT","TnnnnnnnnnnnnnnT","TrnnnnnnnnnnnnrT","TnnnnnnnnnnnnnnT","TnnnnnnnnnnnnnnT","TnnnrnnnnnnrnnnT","TnnnnnnnnnnnnnnT","TnnnnnnnnnnnnnnT","TTTTTTTTTTTTTTTT"].map(r=>r.split(''))});
- link('town','n','meadow','s');link('meadow','n','fernbrook','s');link('fernbrook','e','lake','w');link('lake','e','marisport','w');link('marisport','n','ridge','s');link('ridge','n','stonereach','s');link('stonereach','e','hollow','w');link('hollow','e','duskhollow','w');link('duskhollow','n','summit','s');link('summit','n','galecrest','s');link('galecrest','n','peak','s');
+ link('town','n','meadow','s');link('meadow','n','fernbrook','s');link('fernbrook','e','lake','w');link('lake','e','marisport','w');link('marisport','n','ridge','s');link('ridge','n','stonereach','s');{const C=WORLD.cavern;C.cave=1;for(const r of C.g)for(let i=0;i<r.length;i++){if(r[i]==='g')r[i]=',';if(r[i]==='T')r[i]='r'}const R=WORLD.ridge,cy=Math.floor(R.h/2);for(const y of[cy-1,cy])for(let x=R.w-2;x>1&&R.g[y][x]!=='.';x--)R.g[y][x]='.';link('ridge','e','cavern','w')}link('stonereach','e','hollow','w');link('hollow','e','duskhollow','w');link('duskhollow','n','summit','s');link('summit','n','galecrest','s');link('galecrest','n','peak','s');
  // interiors
  const tb=WORLD.town.bld;makeInterior('home','house',{name:'Your house'});door('town',tb[0],'home');makeInterior('lab','lab',{name:"Professor Linden's Lab"});door('town',tb[1],'lab');makeInterior('town_h0','house',{name:'Linden Town house'});door('town',tb[2],'town_h0');
  CITY_ORDER.forEach((c,i)=>{const C=WORLD[c];C.bld.forEach((b,j)=>{const iid=c+'_'+b.k+j;if(b.k==='hall'){makeInterior(iid,'hall',{name:C.name+' Warden Hall',music:'hall',hall:i});}else if(b.k==='center'){makeInterior(iid,'center',{name:C.name+' Rest Center',music:'center',shop:i+1});const I=WORLD[iid];I.talkAt['4,2']='nurse';I.talkAt['6,2']='clerk'}else makeInterior(iid,'house',{name:C.name+' house'});door(c,b,iid)})});
 })();
-const TRAIL_IDS=['meadow','lake','ridge','hollow','summit'];
+const TRAIL_IDS=['meadow','lake','ridge','cavern','hollow','summit'];
 
 // ---------- drawing ----------
 const T=16;
@@ -631,14 +632,14 @@ function render(t){CM=M();const mw=CM.w*16,mh=CM.h*16;
  CM.bld.forEach(b=>{const sx=b.x*16-camX,sy=b.y*16-camY;if(sx>-b.w*16&&sx<260&&sy>-b.h*16&&sy<200)drawBuilding(b,sx,sy)});
  CM.items.forEach(it=>{if(!S.flags[it.id])drawItem(it.x*16-camX,it.y*16-camY,t)});
  const ents=CM.ents.filter(e=>!e.show||e.show()).sort((a,b)=>a.y-b.y);let drawnP=false;
- ents.forEach(e=>{if(!drawnP&&e.y>S.y){drawPlayerAt();drawnP=true}const sx=e.x*16-camX,sy=e.y*16-camY;if(e.legend){const bob=Math.round(Math.sin(t/300)*1.5);ctx.fillStyle='rgba(20,10,40,.3)';ctx.beginPath();ctx.ellipse(sx+16,sy+30,16,4,0,0,7);ctx.fill();ctx.drawImage(spr(51),sx,sy-8+bob,32,32);return}drawPerson(sx,sy,0,e.dir==null?2:e.dir,e.look);if(e.alert&&t-e.alert<900){ctx.fillStyle='#22172a';ctx.fillRect(sx+5,sy-9,6,8);ctx.fillStyle='#ffcf3d';ctx.fillRect(sx+6,sy-8,4,6);ctx.fillStyle='#22172a';ctx.fillRect(sx+7,sy-7,2,3);ctx.fillRect(sx+7,sy-3,2,1)}});
+ ents.forEach(e=>{if(!drawnP&&e.y>S.y){drawPlayerAt();drawnP=true}const sx=e.x*16-camX,sy=e.y*16-camY;if(e.legend){const bob=Math.round(Math.sin(t/300)*1.5);ctx.fillStyle='rgba(20,10,40,.3)';ctx.beginPath();ctx.ellipse(sx+16,sy+30,16,4,0,0,7);ctx.fill();ctx.drawImage(spr(e.sid||77),sx,sy-8+bob,32,32);return}drawPerson(sx,sy,0,e.dir==null?2:e.dir,e.look);if(e.alert&&t-e.alert<900){ctx.fillStyle='#22172a';ctx.fillRect(sx+5,sy-9,6,8);ctx.fillStyle='#ffcf3d';ctx.fillRect(sx+6,sy-8,4,6);ctx.fillStyle='#22172a';ctx.fillRect(sx+7,sy-7,2,3);ctx.fillRect(sx+7,sy-3,2,1)}});
  if(!drawnP)drawPlayerAt();
  function drawPlayerAt(){const sx=px-camX,sy=py-camY;if(moveMode()==='bike'&&gc(CM,S.x,S.y)!=='g'){drawBike(sx,sy,S.dir);drawPerson(sx,sy-3,0,S.dir,Object.assign({},ME,{rows:10}),ctx,1)}else drawPerson(sx,sy,step,S.dir,ME);lastSX=sx;lastSY=sy;if(gc(CM,S.x,S.y)==='g'&&!anim){ctx.fillStyle=CM.th.grass;ctx.fillRect(sx+3,sy+12,2,3);ctx.fillRect(sx+11,sy+12,2,3)}}
  ambient(t)}
 // ---------- lighting and weather ----------
 const amb=$('amb'),ax=amb.getContext('2d');let parts=[],partMap='';
 const AMBK={town:{tint:['rgba(255,226,170,.16)','rgba(255,255,255,0)'],p:'fly'},meadow:{tint:['rgba(255,236,180,.14)','rgba(255,255,255,0)'],p:'petal'},lake:{tint:['rgba(170,220,255,.16)','rgba(255,255,255,0)'],p:'glint'},ridge:{tint:['rgba(255,170,90,.2)','rgba(255,120,60,.06)'],p:'dust'},hollow:{tint:['rgba(40,20,80,.35)','rgba(20,10,40,.25)'],p:'firefly',dark:1},summit:{tint:['rgba(220,235,255,.25)','rgba(255,255,255,.05)'],p:'snow'},indoor:{tint:['rgba(255,220,170,.1)','rgba(0,0,0,0)'],p:'none'}};
-const ambKey=()=>{const m=M();if(m.interior)return'indoor';if(m.id==='town')return'town';if(m.id==='peak')return'summit';const thk=Object.keys(THM).find(k=>THM[k]===m.th);return thk||'town'};
+const ambKey=()=>{const m=M();if(m.interior)return'indoor';if(m.cave)return'hollow';if(m.id==='town')return'town';if(m.id==='peak')return'summit';const thk=Object.keys(THM).find(k=>THM[k]===m.th);return thk||'town'};
 function ambient(t){const W=768,H=576,a=AMBK[ambKey()];ax.clearRect(0,0,W,H);
  if(partMap!==S.map){parts=[];partMap=S.map}
  let g=ax.createLinearGradient(0,0,0,H);g.addColorStop(0,a.tint[0]);g.addColorStop(1,a.tint[1]);ax.fillStyle=g;ax.fillRect(0,0,W,H);
@@ -676,6 +677,50 @@ function drawBattleBG(legend,indoor){const m=M(),th=m.th||THM.town,W=640,H=480,k
  if(legend){bx.strokeStyle='rgba(200,220,255,.7)';bx.lineWidth=3;bx.beginPath();bx.moveTo(90,0);bx.lineTo(120,60);bx.lineTo(100,70);bx.lineTo(140,140);bx.stroke()}}
 
 SP.push({id:51,name:'Aurorath',type:'dragon',evo:2,legend:1,b:{hp:100,atk:105,def:95,spd:100},cov:'electric'});
+const EVL={bug:[7,10],dragon:[30,55],normal:[14,30],flying:[15,32],poison:[18,34],ghost:[20,38],steel:[24,40],rock:[22,40],fighting:[20,36]};
+TYPES.forEach((t,i)=>{const L=EVL[t]||[16,36];for(let e=0;e<3;e++)SP[i*3+e].fam=NAMES[i][0];SP[i*3].next=i*3+1;SP[i*3].evl=L[0];SP[i*3+1].next=i*3+2;SP[i*3+1].evl=L[1]});
+Object.entries({bug:[180,255,345],dragon:[220,330,480]}).forEach(([t,T])=>{const i=TYPES.indexOf(t);for(let e=0;e<3;e++){const sp=SP[i*3+e],f=T[e]/([210,300,390][e]+(t==='dragon'?20:0));for(const k in sp.b)sp.b[k]=Math.round(sp.b[k]*f)}});
+function addSp(name,type,evo,tot,cov,o={}){const w=ROLE[type],L=rng(hash(o.fam||name)+99),b={};['hp','atk','def','spd'].forEach(k=>b[k]=Math.round(tot/4*w[k]*(.9+L()*.2)));const sp=Object.assign({id:SP.length,name,type,evo,b,cov,fam:o.fam||name},o);SP.push(sp);return sp.id}
+function line(names,type,evos,tots,cov,how,plan){const ids=names.map((n,k)=>addSp(n,type,evos[k],tots[k],cov,{fam:names[0],plan}));for(let k=0;k<ids.length-1;k++){SP[ids[k]].next=ids[k+1];if(typeof how[k]==='number')SP[ids[k]].evl=how[k];else SP[ids[k]].evs=how[k]}return ids}
+line(['Cindle','Pyrelynx'],'fire',[0,2],[240,430],'dark',['kstone'],'quad');
+addSp('Ashwarden','fire',1,365,'rock',{plan:'biped'});
+line(['Puddlit','Leviathorn'],'water',[0,2],[220,470],'dragon',[34],'blob');
+addSp('Shoalguard','water',1,380,'steel',{plan:'quad'});
+line(['Budling','Bloomaw'],'grass',[0,1],[230,360],'poison',[18],'biped');
+addSp('Mossback','grass',1,355,'ground',{plan:'quad'});
+line(['Scampit','Scamperon'],'normal',[0,1],[200,335],'electric',[20],'quad');
+line(['Mothlet','Lumoth'],'bug',[0,1],[200,380],'psychic',[22],'float');
+line(['Flitlet','Skyrook'],'flying',[0,1],[210,360],'steel',[18],'biped');
+addSp('Ampshell','electric',1,370,'water',{plan:'quad'});
+addSp('Rimewisp','ice',1,365,'ghost',{plan:'float'});
+addSp('Grapplor','fighting',1,375,'rock',{plan:'biped'});
+addSp('Blightcap','poison',1,360,'grass',{plan:'blob'});
+addSp('Dunewyrm','ground',1,380,'dragon',{plan:'quad'});
+addSp('Cragmaw','rock',2,385,'dark',{plan:'blob'});
+addSp('Lanternis','ghost',1,370,'fire',{plan:'float',night:1});
+addSp('Duskprowl','dark',1,375,'fighting',{plan:'quad',night:1});
+addSp('Gearhound','steel',1,380,'electric',{plan:'quad'});
+addSp('Vaelstrix','dragon',2,0,'psychic',{legend:1,grid:'v',b:{hp:95,atk:110,def:90,spd:125}});
+addSp('Vaelshade','dragon',2,0,'psychic',{legend:1,grid:'s',b:{hp:90,atk:128,def:80,spd:118}});
+[['Cindle',['#b4472a','#ffd23f','#ff8a3d'],['normal','fire']],['Ashwarden',['#5a4a46','#ff6a2a','#ffd23f'],['rock','fire']],['Puddlit',['#2f6fa8','#7fe0ff','#ffffff'],['water','ice']],['Shoalguard',['#3d7f8f','#d9c38a','#fff3b0'],['rock','water']],['Budling',['#d96a9a','#7ac74c','#ffe066'],['grass','psychic']],['Mossback',['#6b7f3a','#4f9a3a','#c9a86a'],['grass','rock']],['Scampit',['#c98a4a','#f4efe6','#5a3a2a'],['normal','dark']],['Mothlet',['#e8d4a8','#a07be0','#fff6a8'],['bug','psychic','flying']],['Flitlet',['#5a6078','#c9d0e6','#ffd23f'],['flying','steel']],['Ampshell',['#3a5a8a','#f7d02c','#fff6a8'],['electric','rock']],['Rimewisp',['#bfe6ff','#ffffff','#7fd0ff'],['ice','ghost']],['Grapplor',['#8a4a2a','#ffd23f','#f4efe6'],['fighting','ground']],['Blightcap',['#7a3fa3','#e8d4f5','#a8e86b'],['poison','grass']],['Dunewyrm',['#c9a86a','#8a5a2b','#fff3b0'],['ground','dragon']],['Cragmaw',['#6b6a70','#e23b3b','#c9c4bd'],['rock','dark']],['Lanternis',['#3a2a55','#ffb347','#ffe066'],['ghost','fire']],['Duskprowl',['#2a2440','#b07bff','#ff3b3b'],['dark','normal']],['Gearhound',['#8a90a8','#ffd23f','#3a3040'],['steel','normal']]].forEach(([fam,col,ft])=>SP.forEach(sp=>{if(sp.fam===fam){sp.col=col;sp.ft=ft}}));
+const VAEL=["................................", "..............................c.", ".............................mc.", ".....h.h.....c..............mmc.", ".....hh.h...cm.............mmmc.", "......hhh..cmm............mmmc..", ".....gggg.cmmm...........mmmmc..", "....ggggggcmmm..........mmmmcc..", "...gggggggggmm.........mmmmmc...", "..gggeggegggg.........mmmmmcc...", ".ggggggggggggg......gmmmmmc.....", ".nggggggggggggg....ggmmmmcc.....", "..dddggggggggggg..gggmmmcc......", "....ddgbbggggggggggggmmc........", "......gbbbbgggggggggggcc........", ".......gbbbbbggggggggg..........", ".......ggbbbcbbgggggggg.........", ".......dggbbbbbbbgggggg.........", "......dd.gbbbbbbbbggggg.........", ".......d..ggbbbbbbbgggg.........", "..........ddggbbbbbggggg........", ".........d.d..ggbbbgggggg.......", "..............dd.d..ggggggg.....", "......................gggggg....", ".......................ggggg....", "........................gggg....", ".........................ggc....", ".........................cccc...", "........................cc..cc..", ".......................c......c.", "................................", "................................"];
+const VPAL={v:[{g:'#36b27c',m:'#5fd6a6',c:'#c9fff2',h:'#d8fff4',b:'#e4f9d8',d:'#1f7a55',e:'#ffe066',n:'#0b2a1e',x:'#c9fff2'},{g:'#62d49c',m:'#8be8c2',c:'#ffffff',h:'#ffffff',b:'#ffffff',d:'#2f9a6c',x:'#ffffff'},{g:'#1f7a55',m:'#3fae84',c:'#7ad9c4',h:'#9ae9d8',b:'#b9dcb0',d:'#14553b',x:'#7ad9c4'},'#0b2a1e'],
+ s:[{g:'#1f3b33',m:'#2c2546',c:'#b07bff',h:'#d6b8ff',b:'#3a5a50',d:'#122520',e:'#ff4f6d',n:'#0a0f0d',x:'#b07bff'},{g:'#2e564a',m:'#3f3566',c:'#e2c8ff',h:'#ffffff',b:'#5a7a70',d:'#1f3b33',x:'#e2c8ff'},{g:'#122520',m:'#1b1630',c:'#7a45d8',h:'#a07be0',b:'#2a463e',d:'#0a1512',x:'#7a45d8'},'#05080a']};
+function gridSprite(sp,back,shiny){const G=(back?VAEL.map(r=>r.split('').reverse().join('').replace(/[en]/g,'g').replace(/b/g,'d')):VAEL).map(r=>r.split(''));if(sp.grid==='s')[[14,16],[15,17],[16,17],[18,19],[19,20],[20,21],[11,12],[13,13],[22,22],[24,23]].forEach(([x,y])=>{if(G[y][x]!=='.'&&G[y][x]!=='e'&&G[y][x]!=='n')G[y][x]='x'});
+ let[P,L,D,O]=VPAL[sp.grid];if(shiny){const f=o=>{const r={};for(const k in o)r[k]=hueShift(o[k],sp.grid==='v'?45:60);return r};P=f(P);L=f(L);D=f(D)}
+ const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),at=(r,q)=>r>=0&&r<32&&q>=0&&q<32?G[r][q]:'.';
+ for(let r=0;r<32;r++)for(let q=0;q<32;q++){const ch=G[r][q];let col;if(ch==='.'){if([[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>at(r+a,q+b)!=='.'))col=O;else continue}else{col=P[ch];if(L[ch]&&at(r-1,q)==='.')col=L[ch];else if(D[ch]&&at(r+1,q)==='.')col=D[ch]}x.fillStyle=col;x.fillRect(q,r,1,1)}return c}
+const evoText=sp=>sp.legend?'Legendary':sp.next==null?(SP.some(x=>x.next===sp.id)?'Final form':'Does not evolve'):sp.evl?`Evolves at Lv ${sp.evl}`:`Evolves with a ${ITEMS[sp.evs].n}`;
+const SPAWN={meadow:[[0,'c'],[27,'c'],[33,'c'],[61,'c'],[58,'u'],[65,'u'],[21,'u'],[12,'r'],[63,'r'],[60,'v']],
+ lake:[[27,'c'],[12,'c'],[15,'c'],[30,'c'],[52,'u'],[65,'u'],[61,'u'],[67,'r'],[1,'r'],[68,'v']],
+ lakeShore:[[55,'c'],[15,'u'],[21,'u'],[57,'r'],[68,'v']],
+ ridge:[[36,'c'],[24,'c'],[18,'c'],[48,'u'],[37,'u'],[25,'u'],[69,'r'],[54,'r'],[52,'r'],[71,'v']],
+ cavern:[[36,'c'],[39,'c'],[24,'c'],[48,'u'],[45,'u'],[72,'r'],[75,'r'],[42,'v']],
+ hollow:[[39,'c'],[45,'c'],[21,'c'],[30,'u'],[40,'u'],[22,'u'],[63,'u'],[73,'r'],[74,'r'],[70,'r'],[42,'v']],
+ summit:[[28,'c'],[16,'c'],[66,'c'],[31,'u'],[43,'u'],[49,'u'],[68,'r'],[67,'r'],[57,'r'],[42,'v']]};
+const TIERW={c:30,u:12,r:3,v:.4},TIERN={c:'common',u:'uncommon',r:'rare',v:'very rare'};
+const PLACE={meadow:'Meadow Trail',lake:'Lakeshore Trail',lakeShore:'Lakeshore shoreline',ridge:'Ridge Trail',cavern:'Ridge Cavern',hollow:'Hollow Trail',summit:'Summit Trail'};
+
 const stageOk=(e,lv)=>e===0||(e===1&&lv>=18)||(e===2&&lv>=38);
 const SPR={};
 const spr=(id,back,shiny)=>{const k=id+(back?'b':'')+(shiny?'s':'');return SPR[k]||(SPR[k]=makeSprite(SP[id],back,shiny))};
@@ -760,7 +805,7 @@ const mk=(sid,lvl,sh)=>{const m={uid:S.uid++,sid,lvl,xp:0,hp:0};if(sh)m.sh=1;rol
 function moves(m){const s=SP[m.sid],L=[['normal',0]];if(m.lvl>=6)L.push([s.type,0]);if(m.lvl>=9)L.push([s.cov,0]);if(m.lvl>=14)L.push([s.type,1]);if(m.lvl>=26)L.push([s.cov,1]);if(m.lvl>=40)L.push([s.type,2]);const seen=new Set();return L.filter(k=>{const id=k.join();if(seen.has(id))return false;seen.add(id);return true}).slice(-4).map(([t,i])=>({t,n:MV[t][i][0],p:MV[t][i][1]}))}
 const lead=()=>S.party.find(m=>m.hp>0);
 const nm=m=>(m.sh?'✦':'')+SP[m.sid].name;
-const ITEMS={cap:{n:'Pocket Capsule',d:'Catches wild Wildkin. Weaken them first.',p:20,lv:1},pot:{n:'Tonic',d:'Restores 40 HP to one Wildkin.',p:30,lv:1,heal:40},gcap:{n:'Sturdy Capsule',d:'A stronger capsule. Much better catch rate.',p:60,lv:2},spot:{n:'Mega Tonic',d:'Restores 120 HP to one Wildkin.',p:80,lv:2,heal:120},rev:{n:'Rally Seed',d:'Brings a fainted Wildkin back with half its HP.',p:150,lv:3},charm:{n:'Lucky Charm',d:"Juno's gift. Fully heals your whole team, once.",p:0,lv:99}};
+const ITEMS={cap:{n:'Pocket Capsule',d:'Catches wild Wildkin. Weaken them first.',p:20,lv:1},pot:{n:'Tonic',d:'Restores 40 HP to one Wildkin.',p:30,lv:1,heal:40},gcap:{n:'Sturdy Capsule',d:'A stronger capsule. Much better catch rate.',p:60,lv:2},spot:{n:'Mega Tonic',d:'Restores 120 HP to one Wildkin.',p:80,lv:2,heal:120},rev:{n:'Rally Seed',d:'Brings a fainted Wildkin back with half its HP.',p:150,lv:3},kstone:{n:'Kindle Stone',d:'A warm, glowing stone. Makes certain Fire Wildkin evolve.',p:900,lv:3,stone:1},charm:{n:'Lucky Charm',d:"Juno's gift. Fully heals your whole team, once.",p:0,lv:99}};
 const icon=k=>`<span class="ico ico-${k}" aria-hidden="true"></span>`;
 const fresh=()=>({v:5,editAt:0,syncedAt:0,name:'',started:false,starter:3,flags:{},shiny:{},steps:0,party:[],box:[],items:{cap:0,pot:2,gcap:0,spot:0,rev:0},money:150,map:'home',x:4,y:4,dir:2,rest:{map:'home',x:4,y:4},seen:{},caught:{},uid:1});
 let saveT;function save(edit=true){if(edit)S.editAt=Date.now();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('pocketwilds2',JSON.stringify(S))}catch(e){}},200);if(edit&&user&&cloudReady){clearTimeout(cloudT);cloudT=setTimeout(cloudPush,4000)}}
@@ -849,13 +894,14 @@ const nearPath=(map,frac,off)=>{const m=WORLD[map],p=m.path[Math.floor(m.path.le
  gateNPC('fernbrook','e',{id:'rangerF',look:RANGER_L,show:()=>!F().fern,talk:()=>talk(["Ranger: The Lakeshore Trail is only open to trainers with the Meadow Seal.","Warden Fern's hall is the big building on the left. Good luck!"])});
  gateNPC('marisport','n',{id:'grunt1',look:GRUNT,show:()=>!F().grunt1,trainer:1,name:'Stormcaller Captain',flag:'grunt1',gate:()=>F().marina,gateLines:["Stormcaller Captain: Nobody climbs the Ridge. Orders from Vex.","Hmph. Come back when you've got a Seal worth bragging about."],team:()=>[[22,15],[45,15],[46,17]],pre:["Stormcaller Captain: The Lakeshore Seal, huh? So you're the kid messing with our plans.","Vex says the storm Wildkin will make the Stormcallers unstoppable. You won't get in our way!"],win:"Stormcaller Captain: Fall back! Everyone, fall back!",onWin:()=>talk(["~The Stormcallers scattered. The road north to the Ridge Trail is open!","~Someone said Rico the mechanic, in the harbor house, was waiting on stolen parts..."])});
  gateNPC('stonereach','e',{id:'junoS',look:JUNO,show:()=>!F().juno2,trainer:1,name:'Juno',flag:'juno2',team:()=>[[(RIVAL[S.starter]||6)+1,24],[28,22],[36,23]],pre:["Juno: There you are! I heard you chased the Stormcallers out of Marisport.","I've been training nonstop. This time I'm not going easy on you!"],win:"Juno: Argh! You're really good.",onWin:()=>scene(["Juno: Wait, before you go. Something happened.","Juno: The Prof gave me a Wildkin egg to look after. Last night the Stormcallers broke into the lab and stole it.","Juno: They went to Duskhollow. I'm going after them right now. Alone, if I have to!","~You tell Juno that charging in alone is exactly what Vex wants.","Juno: ...You're right. Rushing in would just get us both hurt.","Juno: Okay. You get the Hollow Seal, and I'll scout ahead near Duskhollow.","Juno: Here, I bought matching Ridge scarves. So we can spot each other in the dark. Ha. ...Mostly kidding."],"Stonereach: The Stormcallers stole the egg Juno was looking after. I talked her out of going after Vex alone."),after:"Juno: Be careful in the Hollow. It's dark and the Stormcallers went that way."});
- gateNPC('duskhollow','n',{id:'vex1',look:VEX,show:()=>!F().vex1,trainer:1,name:'Vex',flag:'vex1',gate:()=>F().nyx,gateLines:["Vex: So you're the kid who keeps scattering my Stormcallers.","Come back when you've earned Nyx's Seal. I don't waste time on beginners."],team:()=>[[46,31],[22,31],[43,33]],pre:["Vex: I am Vex, leader of the Stormcallers.","The storm over the Summit is the breath of Aurorath, the oldest Wildkin there is. When it wakes, it will answer to me!","Let's see if you can even slow me down."],win:"Vex: ...Not bad. But you're too late. I'm heading for the peak.",onWin:()=>scene(["~Juno runs up behind you, out of breath.","Juno: You did it! The Stormcallers dropped the egg when Vex ran. It's safe!","Juno: Thank you. Really. I'll take it back to the lab.","~Vex vanished up the mountain road. The way to the Summit Trail is open."],"Duskhollow: After I beat Vex, the Stormcallers dropped the stolen egg. Juno took it home safe.")});
+ gateNPC('duskhollow','n',{id:'vex1',look:VEX,show:()=>!F().vex1,trainer:1,name:'Vex',flag:'vex1',gate:()=>F().nyx,gateLines:["Vex: So you're the kid who keeps scattering my Stormcallers.","Come back when you've earned Nyx's Seal. I don't waste time on beginners."],team:()=>[[46,31],[22,31],[43,33]],pre:["Vex: I am Vex, leader of the Stormcallers.","Years ago I found a scale from Vaelstrix, the guardian of these skies. From it, I grew a Wildkin of my own: Vaelshade. The storm over the Summit is its doing, and soon it will answer only to me!","Let's see if you can even slow me down."],win:"Vex: ...Not bad. But you're too late. I'm heading for the peak.",onWin:()=>scene(["~Juno runs up behind you, out of breath.","Juno: You did it! The Stormcallers dropped the egg when Vex ran. It's safe!","Juno: Thank you. Really. I'll take it back to the lab.","~Vex vanished up the mountain road. The way to the Summit Trail is open."],"Duskhollow: After I beat Vex, the Stormcallers dropped the stolen egg. Juno took it home safe.")});
  gateNPC('galecrest','n',{id:'elder',look:ELDER_L,show:()=>sealCount()<5,talk:()=>talk([`Elder: Only a trainer with all five Seals may climb to the peak. You have ${sealCount()}.`,"The Warden Hall is on the left. Warden Gale guards the last Seal."])});
  gateNPC('galecrest','n',{id:'junoG',look:JUNO,show:()=>sealCount()===5&&!F().juno3,trainer:1,name:'Juno',flag:'juno3',team:()=>[[(RIVAL[S.starter]||6)+2,42],[29,40],[37,40],[43,41]],pre:["Juno: All five Seals... you really did it.","Before you go up there, one last battle. I need to know you're ready to face Vex!"],win:"Juno: ...Yeah. I knew you'd win.",onWin:async()=>{await scene(["Juno: No holding back, and you still won. You're ready.","Juno: Here. This is my Lucky Charm. My mom gave it to me on my first day as a trainer.","Juno: It'll patch up your whole team once, when you need it most. Take it up there with you.","Juno: I'm proud to call you my rival. Now go stop Vex!"],"Galecrest: Juno gave me her Lucky Charm and said she's proud to call me her rival.");S.items.charm=(S.items.charm||0)+1;sfx('item');await say('You got the Lucky Charm!',1800)},after:"Juno: Go!"});
- ent('peak',{id:'vex2',x:7,y:6,dir:2,sight:4,look:VEX,show:()=>!F().vex2,trainer:1,name:'Vex',flag:'vex2',team:()=>[[47,46],[23,45],[44,47],[17,45]],pre:["Vex: You followed me all the way up here? Fine.","Listen to that thunder. Aurorath is waking, and I will be the one to claim it!","Out of my way!"],win:"Vex: No... the storm doesn't answer to me at all...",onWin:()=>talk(["Vex: Do what you want. I'm done.","The clouds above the peak begin to swirl..."])});
+ ent('peak',{id:'vex2',x:7,y:6,dir:2,sight:4,look:VEX,show:()=>!F().vex2,trainer:1,name:'Vex',flag:'vex2',team:()=>[[47,46],[23,45],[44,47],[17,45]],pre:["Vex: You followed me all the way up here? Fine.","Listen to that thunder. Vaelshade is at full power, and once it bows to me, no one can stop the Stormcallers!","Out of my way!"],win:"Vex: No... the storm doesn't answer to me at all...",onWin:()=>talk(["Vex: Do what you want. I'm done.","The clouds above the peak begin to swirl..."])});
  ent('town',{id:'junoR',x:7,y:8,dir:2,look:JUNO,show:()=>F().legend&&!F().junoR,trainer:1,name:'Juno',flag:'junoR',team:()=>[[(RIVAL[S.starter]||6)+2,55],[29,53],[37,53],[43,54],[17,54]],pre:["Juno: Hey, champ! The Prof told me everything.","Juno: You know what that means. Rematch, full strength. No excuses!"],win:"Juno: Ha! Still the best rival ever.",onWin:()=>scene(["Juno: One day I'll beat you. And when I do, I'm telling everyone.","Juno: Until then... thanks for everything. Really."],"Linden Town: Juno challenged me to a full-strength rematch after the storm. She's still my favorite rival."),after:"Juno: Next time, I'm winning!"});
  ent('marisport_house2',{id:'rico',x:5,y:3,dir:2,look:RICO_L,talk:async()=>{if(F().bike){await talk(["Rico: How's the bike treating you? Tap the Walk button or press X to switch modes."]);return}if(!F().grunt1){await talk(["Rico: I'm Rico. I fix bikes for the whole harbor.","Rico: Those Stormcallers on the north road stole my delivery parts! Nothing gets through.","Rico: Run them off and I'll make it worth your while."]);return}await talk(["Rico: You ran off the Stormcallers! My parts got through this morning.","Rico: So I built this one just for you. Dark red frame, navy seat. Take it!"]);F().bike=1;S.move='bike';sfx('item');await say("You got the Bike! Tap the Walk button or press X to switch modes. Bikes can't go indoors or through tall grass.",3400);save();updMove()}});
- ent('peak',{id:'aurorath',x:7,y:2,dir:2,legend:1,show:()=>F().vex2&&!F().legend,talk:()=>meetLegend()});
+ ent('peak',{id:'aurorath2',x:7,y:2,dir:2,legend:1,sid:51,show:()=>F().legend&&!F().aurorath,talk:async()=>{mode='talk';await talk(['~With the storm gone, an ancient Wildkin of light and thunder rests on the peak.','~Aurorath, the oldest Wildkin there is, turns to face you!']);startBattle({legend:true,sid:51,lv:55,flag:'aurorath'})}});
+ ent('peak',{id:'aurorath',x:7,y:2,dir:2,legend:1,sid:77,show:()=>F().vex2&&!F().legend,talk:()=>meetLegend()});
  // halls
  const HALL=[{id:'fern',name:'Warden Fern',look:FERN_L,types:['grass','bug','normal'],lv:[7,9],team:()=>[[33,8],[0,9],[10,11]],pre:["Warden Fern: Welcome to the Fernbrook Warden Hall! You beat my students, so you clearly have potential.","I'm Fern. I've watched these meadows my whole life, and lately the Wildkin have been so restless.","Show me that you and your partner trust each other!"],win:"Warden Fern: Beautiful teamwork! The Meadow Seal is yours.",after:"Warden Fern: Marisport is east along the Lakeshore Trail. Watch out for those Stormcallers."},
   {id:'marina',name:'Warden Marina',look:MARINA_L,types:['water','ice','psychic'],lv:[12,14],team:()=>[[15,14],[30,15],[7,17]],pre:["Warden Marina: The harbor's been choppy ever since that storm rolled over the Summit.","And now Stormcallers are camping on our north road. I can't leave the hall to deal with them myself.","Beat me and take the Lakeshore Seal. Maybe then they'll listen to you!"],win:"Warden Marina: You go with the flow! The Lakeshore Seal is yours.",after:"Warden Marina: Go clear out those Stormcallers on the north road!"},
@@ -868,7 +914,7 @@ const nearPath=(map,frac,off)=>{const m=WORLD[map],p=m.path[Math.floor(m.path.le
   for(let k=0;k<n;k++){const[x,y,dir]=tpos[k];ent(I.id,{id:h.id+'_ht'+k,x,y,dir,sight:4,look:LOOKS[(i*3+k)%LOOKS.length],trainer:1,name:['Hall Student','Hall Trainer','Hall Ace'][k]+' '+FIRST[(i*3+k)%FIRST.length],team:()=>genTeam(hash(h.id+k),h.types,1+Math.min(2,k+Math.floor(i/2)),h.lv[0],h.lv[1]),pre:[k===0?`Welcome to the ${WORLD[c].name} Warden Hall! You'll have to get past us first.`:`${h.name} only battles trainers who make it this far!`],win:'Not bad at all!',after:`${h.name} is waiting at the end of the hall.`})}
   ent(I.id,{id:h.id,x:5,y:2,dir:2,look:h.look,trainer:1,name:h.name,seal:i,flag:h.id,team:h.team,pre:h.pre,win:h.win,after:h.after,onWin:async()=>{flash('#ffd23f');sfx('seal');await say(`You earned the ${SEALS[i].seal} Seal! (${sealCount()} of 5)`,2600);if(i===0&&!F().shoes){await talk(["Warden Fern: Oh, one more thing! Take these Running Shoes.","Warden Fern: Hold Shift, or tap the Walk button on the map to switch to Run. Your legs will thank me!"]);F().shoes=1;S.move='run';sfx('item');await say('You got the Running Shoes!',1800);updMove()}await talk(PROFCALL[i])}})});
  // houses lore
- const LORE=[["Girl: My big sister has the Meadow Seal. She says Fern's Thornox is super tough!"],["Man: Wildkin learn new moves as they level up. Check your Team to see what yours know!"],["Woman: Every Wildkin has a temperament. Mine is Restless: fast, but a bit fragile."],["Sailor: Sturdy Capsules from the Rest Center work way better on tough Wildkin."],["Kid: I saw a radiant Wildkin once! It sparkled when it appeared."],["Miner: Rock and Steel types are slow, but they can take a beating."],["Old woman: The Stormcallers came through here last week. They kept staring at the Summit."],["Lantern maker: The Hollow is dark, but the fireflies will light your way."],["Scholar: Aurorath only appears when the storm reaches its peak. Legend says it can't be tamed by force."],["Climber: The wind up here could knock you right off the mountain!"],["Elder's grandson: Grandpa won't let anyone up the peak without all five Seals."]];
+ const LORE=[["Girl: My big sister has the Meadow Seal. She says Fern's Thornox is super tough!"],["Man: Wildkin learn new moves as they level up. Check your Team to see what yours know!"],["Woman: Every Wildkin has a temperament. Mine is Restless: fast, but a bit fragile."],["Sailor: Sturdy Capsules from the Rest Center work way better on tough Wildkin."],["Kid: I saw a radiant Wildkin once! It sparkled when it appeared."],["Miner: Rock and Steel types are slow, but they can take a beating."],["Old woman: The Stormcallers came through here last week. They kept staring at the Summit."],["Lantern maker: The Hollow is dark, but the fireflies will light your way."],["Scholar: The old tales speak of Vaelstrix, a green crystal dragon that guards the skies. Some say there's a darker one now, born from the storm."],["Climber: The wind up here could knock you right off the mountain!"],["Elder's grandson: Grandpa won't let anyone up the peak without all five Seals."]];
  Object.values(WORLD).forEach(m=>{if(!m.interior||m.hall!=null||m.shop||['home','lab','town_h0'].includes(m.id))return;const c=m.id.split('_')[0],b=WORLD[c].bld.find(b=>b.int===m.id);const v=b&&b.v!=null?b.v:0;ent(m.id,{id:m.id+'_npc',x:2,y:4,dir:1,look:LOOKS[v%LOOKS.length],talk:()=>talk(LORE[v%LORE.length])})});
  Object.values(WORLD).forEach(m=>{if(!m.shop)return;ent(m.id,{id:m.id+'_n',x:4,y:1,dir:2,look:NURSE_L,deco:1});ent(m.id,{id:m.id+'_c',x:6,y:1,dir:2,look:CLERK_L,deco:1})});
 })();
@@ -903,7 +949,7 @@ function arrive(){const m=M(),w=m.warps[S.x+','+S.y];if(w){if(w.out)sfx('door');
  const it=m.items.find(i=>i.x===S.x&&i.y===S.y&&!F()[i.id]);if(it){held=null;pickupItem(it);return}
  const c=gc(m,S.x,S.y);
  if(checkSight())return;
- if(c==='g'&&m.enc&&S.steps>=6&&(S.map!=='meadow'||F().tutStart)&&!DEV.noEnc&&Math.random()<.075){held=null;startBattle()}}
+ if((c==='g'||(m.cave&&!SOLID.includes(c)&&c!=='.'))&&m.enc&&S.steps>=6&&(S.map!=='meadow'||F().tutStart)&&!DEV.noEnc&&Math.random()<(m.cave?.06:.075)){held=null;startBattle()}}
 function checkSight(){const p=[S.x,S.y];for(const e of visEnts()){if(!e.trainer||!e.sight||F()[e.flag||e.id])continue;const d=[[0,-1],[1,0],[0,1],[-1,0]][e.dir];for(let k=1;k<=e.sight;k++){const X=e.x+d[0]*k,Y=e.y+d[1]*k;if(SOLID.includes(gc(M(),X,Y))||(entAt(X,Y)&&entAt(X,Y)!==e))break;if(X===p[0]&&Y===p[1]){held=null;e.alert=performance.now();sfx('alert');mode='talk';setTimeout(()=>interact(e,true),700);return true}}}return false}
 async function interact(e,spotted){mode='talk';held=null;talker=e.look||null;
  if(e.deco){mode='walk';return}
@@ -919,11 +965,12 @@ function counter(k){if(k==='nurse')nurse();else shopPanel()}
 async function nurse(){mode='talk';await talk(["Nurse: Welcome to the Rest Center! Let me take care of your team."]);healAll();sfx('heal');S.rest={map:S.map,x:5,y:4};save();await say('Your team is fully healed. Come back any time!',2200);mode='walk';hideMsg();status()}
 function healAll(){S.party.forEach(m=>m.hp=stats(m).hp)}
 async function meadowLesson(){mode='talk';if(!F().tutStart){await talk(["Prof. Linden: There you are! Welcome to Trail 1.","Wild Wildkin hide in tall grass like that. Walk through it and one will jump out.","The trick is to weaken it first, then throw a Pocket Capsule. Don't knock it out!","Here, take these five Pocket Capsules. Go on, catch your first Wildkin!"]);S.items.cap+=5;sfx('item');await say('You got 5 Pocket Capsules!',1800);F().tutStart=1;save();goalUpdated()}else await talk(["Prof. Linden: Walk into the tall grass until a Wildkin appears. Weaken it, then throw a capsule from the Bag!"]);mode='walk';hideMsg()}
-async function meetLegend(){mode='talk';await talk(["The wind howls, and lightning splits the clouds!","A great Wildkin of light and thunder descends from the storm!"]);startBattle({legend:true})}
+async function meetLegend(){mode='talk';await talk(["~The wind howls, and violet lightning splits the clouds!","~A dark dragon with cracked crystal wings dives out of the storm!","~It is Vaelshade, the clone Vex grew from a stolen scale. And it is out of control!"]);startBattle({legend:true,sid:77,lv:50})}
 async function pickupItem(it){F()[it.id]=1;S.items[it.item]=(S.items[it.item]||0)+it.n;sfx('item');mode='talk';await say(`You found ${it.n>1?it.n+' ':''}${ITEMS[it.item].n}${it.n>1?'s':''}!`,1800);mode='walk';hideMsg();save()}
 
 // ---------- wild ----------
-function wild(){const m=M(),lvl=m.lv[0]+Math.floor(Math.random()*(m.lv[1]-m.lv[0]+1));const pool=[];SP.forEach(s=>{if(s.legend||!m.types.includes(s.type)||!stageOk(s.evo,lvl))return;const w=s.evo===0?(RARE.includes(s.type)?1:3):s.evo===1?1.2:.6;pool.push([s.id,w])});let tot=pool.reduce((a,p)=>a+p[1],0),q=Math.random()*tot,sh=Math.random()<.01;for(const[id,w]of pool){q-=w;if(q<=0)return mk(id,lvl,sh)}return mk(pool[0][0],lvl,sh)}
+const nearWater=(m,x,y)=>{for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++)if(gc(m,x+i,y+j)==='w')return true;return false};
+function wild(){const m=M(),lvl=m.lv[0]+Math.floor(Math.random()*(m.lv[1]-m.lv[0]+1)),sh=Math.random()<.01;if(F().legend&&!S.caught[76]&&!(S.map==='meadow')&&Math.random()<.04){const v=mk(76,50,sh);v.roam=1;return v}const key=S.map==='lake'&&nearWater(m,S.x,S.y)?'lakeShore':S.map;const tbl=SPAWN[key]||SPAWN.meadow;let q=Math.random()*tbl.reduce((a,e)=>a+TIERW[e[1]],0);for(const[id,t]of tbl){q-=TIERW[t];if(q<=0)return mk(id,lvl,sh)}return mk(tbl[0][0],lvl,sh)}
 
 // ---------- attack effects ----------
 const fxc=$('fxc'),fx=fxc.getContext('2d');
@@ -949,7 +996,7 @@ const paintFoe=()=>paint($('esp'),B.foe.sid,{shiny:B.foe.sh});
 const paintMe=()=>paint($('msp'),B.me.sid,{back:true,shiny:B.me.sh});
 async function startBattle(opt={}){
  mode='battle';B={me:lead(),busy:true,tr:opt.npc||null,legend:!!opt.legend,queue:[]};
- if(B.tr){B.queue=B.tr.team().map(([sid,lv])=>mk(sid,lv));B.foe=B.queue.shift()}else if(B.legend)B.foe=mk(51,50);else{B.foe=wild();B.tut=F().tutStart&&!F().tut}
+ if(B.tr){B.queue=B.tr.team().map(([sid,lv])=>mk(sid,lv));B.foe=B.queue.shift()}else if(B.legend){B.foe=mk(opt.sid||77,opt.lv||50);B.lflag=opt.flag||'legend'}else{B.foe=wild();B.tut=F().tutStart&&!F().tut}
  S.seen[B.foe.sid]=1;
  playMusic(B.legend||(B.tr&&B.tr.seal!=null)?'seal':'battle');sfx('start');
  pad.classList.add('off');bact.classList.remove('off');lock();
@@ -957,7 +1004,7 @@ async function startBattle(opt={}){
  flash('#000');await wait(150);bt.style.display='block';$('cap').style.display='none';
  const es=$('esp'),ms=$('msp');es.classList.remove('gone');ms.classList.remove('gone');paintFoe();paintMe();refresh();cls(es,'inE',550);cls(ms,'inM',550);
  if(B.tr){await say(`${B.tr.name} wants to battle!`,1400);await say(`${B.tr.name} sent out ${nm(B.foe)}!`,1100)}
- else if(B.legend)await say('Aurorath, the storm Wildkin, blocks the peak!',1800);
+ else if(B.legend)await say(B.foe.sid===77?'Vaelshade, the storm Wildkin, blocks the peak!':`${SP[B.foe.sid].name} descends from the clouds!`,1800);
  else{await wait(300);if(B.foe.sh){playFX('sparkle',true);await say(`Whoa! A radiant ${SP[B.foe.sid].name} appeared! ✦`,2200)}else await say(`A wild ${SP[B.foe.sid].name} appeared!`)}
  await say(`Go, ${nm(B.me)}!`,800);
  if(B.tut)await talk(["Prof. Linden: Here's your chance! Attack once or twice to weaken it, but don't knock it out.","When its HP bar turns yellow or red, open the Bag and throw a Pocket Capsule!"]);
@@ -981,19 +1028,19 @@ async function attack(att,def,mv,mine){if(!B)return;
  def.hp=Math.max(0,def.hp-dmg);refresh();await wait(450);
  if(crit)await say('A critical hit!',800);
  if(e>1)await say("It's super effective!",900);else if(e<1)await say("It's not very effective...",900)}
-async function foeTurn(){if(!B)return;const mv=moves(B.foe),sc=b=>b.p*eff(b.t,SP[B.me.sid].type)*(b.t===SP[B.foe.sid].type?1.5:1);const smart=B.tut?0:B.tr||B.legend?.8:.6;const pick=Math.random()<smart?mv.reduce((a,b)=>sc(b)>sc(a)?b:a):mv[Math.floor(Math.random()*mv.length)];await attack(B.foe,B.me,pick,false)}
+async function foeTurn(){if(!B)return;if(B.foe.roam){await say(`${SP[B.foe.sid].name} soared away into the clouds!`,1700);endBattle();return}const mv=moves(B.foe),sc=b=>b.p*eff(b.t,SP[B.me.sid].type)*(b.t===SP[B.foe.sid].type?1.5:1);const smart=B.tut?0:B.tr||B.legend?.8:.6;const pick=Math.random()<smart?mv.reduce((a,b)=>sc(b)>sc(a)?b:a):mv[Math.floor(Math.random()*mv.length)];await attack(B.foe,B.me,pick,false)}
 async function checkFaint(){if(!B)return true;
  if(B.foe.hp<=0){$('esp').classList.add('gone');sfx('faint');await say(`${B.tr?'Foe':B.legend?'':'Wild'} ${nm(B.foe)} fainted!`.trim());await gainXP(B.me,B.foe);
   if(B.tr&&B.queue.length){B.foe=B.queue.shift();S.seen[B.foe.sid]=1;const es=$('esp');paintFoe();es.classList.remove('gone');cls(es,'inE',550);refresh();await say(`${B.tr.name} sent out ${nm(B.foe)}!`,1100);menu();return true}
   if(B.tr){const n=B.tr,cash=n.team().reduce((a,x)=>a+x[1],0)*(n.seal!=null?20:12);await say(`You defeated ${n.name}!`,1400);if(n.win)await say(n.win,talkMs(n.win));S.money+=cash;sfx('buy');await say(`You got $${cash} for winning.`,1100);F()[n.flag||n.id]=1;endBattle();if(n.onWin){mode='talk';await n.onWin();if(mode==='talk'){mode='walk';hideMsg()}}goalUpdated();save();return true}
-  if(B.legend){await say('Aurorath fades back into the clouds, and the storm begins to clear...',3000);F().legend=1;endBattle();ending(false);return true}
+  if(B.legend){const fl=B.lflag;if(fl==='legend'){await say('Vaelshade crashes into the clouds, and the storm begins to clear...',3000);F().legend=1;endBattle();ending(false)}else{await say(`${SP[B.foe.sid].name} fades back into the sky...`,2400);F()[fl]=1;endBattle();save()}return true}
   const cash=B.foe.lvl*8;S.money+=cash;await say(`You found $${cash}.`,800);const tut=B.tut;endBattle();if(tut){mode='talk';await talk(["Prof. Linden: Oops! You knocked it out. That's okay, try again with the next one.","Remember: weaken it, then throw a capsule while it's still standing."]);mode='walk';hideMsg()}return true}
  if(B.me.hp<=0){$('msp').classList.add('gone');sfx('faint');await say(`${nm(B.me)} fainted!`);const nx=lead();if(nx){B.me=nx;const ms=$('msp');paintMe();ms.classList.remove('gone');cls(ms,'inM',550);refresh();await say(`Go, ${nm(nx)}!`,800);menu()}else if(B.tr&&B.tr.id==='junoLab'){await say(`${nm(B.me)} is worn out!`,1000);healAll();endBattle();mode='talk';F().juno1=1;await talk(["Juno: Ha! I win! ...But you almost had me, you know.","Prof. Linden: A fine first battle, both of you! Losing is part of learning.","Prof. Linden: Now, a trainer needs to know how to catch Wildkin. Meet me at the start of Trail 1, just north of town!"]);F().lab=1;S.money+=0;mode='walk';hideMsg();goalUpdated();save();status()}else{await say('Your team is out of strength...');await say('You hurry back to safety.');S.money=Math.floor(S.money/2);healAll();const r=S.rest||{map:'home',x:4,y:4};endBattle();S.map=r.map;S.x=r.x;S.y=r.y;onEnter()}return true}
  return false}
 async function levelUps(m,quiet){
  while(m.xp>=need(m.lvl)&&m.lvl<100){const before=stats(m).hp,oldMv=moves(m).map(x=>x.n);m.xp-=need(m.lvl);m.lvl++;m.hp=Math.max(0,m.hp+stats(m).hp-before);if(m===B.me)refresh();sfx('level');await say(`${nm(m)} grew to level ${m.lvl}!`,quiet?800:1000);
   for(const mv of moves(m))if(!oldMv.includes(mv.n))await say(`${nm(m)} learned ${mv.n}!`,1000);
-  if(SP[m.sid].evo<2&&!SP[m.sid].legend&&m.lvl>=EVO[SP[m.sid].evo]){const old=SP[m.sid].name;await say(`What? ${old} is evolving!`,1200);for(let k=0;k<4;k++){flash('#fff');sfx('click');await wait(220)}const hpf=m.hp/stats(m).hp;m.sid++;m.hp=Math.round(stats(m).hp*hpf);if(m===B.me)paintMe();S.seen[m.sid]=S.caught[m.sid]=1;if(m.sh)S.shiny[m.sid]=1;refresh();sfx('catch');await say(`${old} evolved into ${SP[m.sid].name}!`,1400)}}}
+  if(SP[m.sid].next!=null&&SP[m.sid].evl&&m.lvl>=SP[m.sid].evl){const old=SP[m.sid].name;await say(`What? ${old} is evolving!`,1200);for(let k=0;k<4;k++){flash('#fff');sfx('click');await wait(220)}const hpf=m.hp/stats(m).hp;m.sid=SP[m.sid].next;m.hp=Math.round(stats(m).hp*hpf);if(m===B.me)paintMe();S.seen[m.sid]=S.caught[m.sid]=1;if(m.sh)S.shiny[m.sid]=1;refresh();sfx('catch');await say(`${old} evolved into ${SP[m.sid].name}!`,1400)}}}
 async function gainXP(m,foe){
  const g=Math.floor(foe.lvl*7*(1+.3*SP[foe.sid].evo)*(B.tr?1.5:1));m.xp+=g;await say(`${nm(m)} gained ${g} XP!`,900);await levelUps(m);
  const rest=S.party.filter(x=>x!==m&&x.hp>0);if(rest.length){const h=Math.max(1,Math.floor(g/2));rest.forEach(x=>x.xp+=h);await say(`The rest of your team gained ${h} XP.`,900);for(const x of rest)await levelUps(x,true)}
@@ -1013,9 +1060,9 @@ async function doCatch(k){
  sfx('throw');await say(`You threw a ${ITEMS[k].n}!`,700);flash('#ffd23f');es.classList.add('gone');cap.style.display='block';await wait(400);
  const s=stats(B.foe),sp=SP[B.foe.sid];let rate=sp.legend?.03+.25*(1-B.foe.hp/s.hp):.08+.6*(1-.75*B.foe.hp/s.hp)*(RARE.includes(sp.type)?.55:1)*(sp.evo?(sp.evo===2?.45:.65):1);if(k==='gcap')rate=Math.min(1,rate*1.7);if(B.tut)rate=Math.max(rate,B.foe.hp/s.hp<.7?.97:.6);
  let ok=true;for(let i=0;i<3;i++){sfx('wobble');await cls(cap,'wob',500);await wait(250);if(Math.random()>Math.pow(rate,1/3)){ok=false;break}}
- if(ok){flash('#ffffff');sfx('catch');await say(`Gotcha! ${nm(B.foe)} was caught!`,1400);B.foe.hp=Math.max(1,B.foe.hp);S.caught[B.foe.sid]=1;if(B.foe.sh)S.shiny[B.foe.sid]=1;if(S.party.length<6)S.party.push(B.foe);else{S.box.push(B.foe);await say(`${nm(B.foe)} was sent to the box.`,1000)}const lg=B.legend,tut=B.tut;endBattle();
+ if(ok){flash('#ffffff');sfx('catch');await say(`Gotcha! ${nm(B.foe)} was caught!`,1400);B.foe.hp=Math.max(1,B.foe.hp);S.caught[B.foe.sid]=1;if(B.foe.sh)S.shiny[B.foe.sid]=1;if(S.party.length<6)S.party.push(B.foe);else{S.box.push(B.foe);await say(`${nm(B.foe)} was sent to the box.`,1000)}const lg=B.legend?B.lflag:null,tut=B.tut;endBattle();
   if(tut){F().tut=1;mode='talk';await talk(["Prof. Linden: Splendid! That's your very first catch!","Your Codex records every Wildkin you catch, and the Quest menu always shows your next goal.","Fernbrook is at the north end of this trail. Its Warden, Fern, guards the first of five Seals.","Take these Tonics, and good luck. I'll call you on your Trail Comm now and then!"]);S.items.pot+=3;sfx('item');await say('You got 3 Tonics!',1600);mode='walk';hideMsg();goalUpdated();save()}
-  if(lg){F().legend=1;ending(true)}return}
+  if(lg==='legend'){F().legend=1;ending(true)}else if(lg){F()[lg]=1;save()}return}
  cap.style.display='none';es.classList.remove('gone');await say('Oh no! It broke free!',900);await foeTurn();if(!await checkFaint())menu()}
 async function act(a){
  if(!B||B.busy)return;sfx('click');
@@ -1044,14 +1091,14 @@ pn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 pn.addEventListener('input',e=>{const t=e.target;if(t.id==='vmus'){SET.mus=+t.value;$('vmusv').textContent=t.value;saveSet()}if(t.id==='vsfx'){SET.sfx=+t.value;$('vsfxv').textContent=t.value;saveSet()}});
 pn.addEventListener('change',e=>{if(e.target.id==='vsfx')sfx('buy')});
 
-function rowHTML(m,attr){const s=stats(m),sp=SP[m.sid];return`<button class="row" ${attr}><canvas data-sp="${m.sid}" data-sh="${m.sh?1:0}" width="32" height="32"></canvas><span class="t"><b>${esc(nm(m))}</b> Lv${m.lvl} ${badge(sp.type)}<span class="bar" style="display:block"><i style="width:${m.hp/s.hp*100}%"></i></span><small>${m.hp}/${s.hp} HP · ${moves(m).map(x=>x.n).join(', ')}${sp.evo<2&&!sp.legend?` · evolves at ${EVO[sp.evo]}`:''}</small></span></button>`}
+function rowHTML(m,attr){const s=stats(m),sp=SP[m.sid];return`<button class="row" ${attr}><canvas data-sp="${m.sid}" data-sh="${m.sh?1:0}" width="32" height="32"></canvas><span class="t"><b>${esc(nm(m))}</b> Lv${m.lvl} ${badge(sp.type)}<span class="bar" style="display:block"><i style="width:${m.hp/s.hp*100}%"></i></span><small>${m.hp}/${s.hp} HP · ${moves(m).map(x=>x.n).join(', ')}${sp.next!=null?' · '+evoText(sp).toLowerCase():''}</small></span></button>`}
 const paintAll=()=>pn.querySelectorAll('canvas[data-sp]').forEach(c=>paint(c,+c.dataset.sp,{sil:c.dataset.sil==='1',shiny:c.dataset.sh==='1'}));
 function teamPanel(inBattle){openPanel(`<h2>Team</h2><p>${inBattle?'Tap a Wildkin to send it in. Switching uses your turn.':'Tap a Wildkin to see its stats, temperament and moves.'}</p>`+S.party.map((m,i)=>rowHTML(m,inBattle?`data-lead="${i}"`:`data-sum="p${i}"`)).join('')+(!inBattle&&S.box.length?`<h3>Box (${S.box.length})</h3>`+S.box.map((m,i)=>rowHTML(m,`data-sum="b${i}"`)).join(''):''));paintAll()}
 function summary(key){const inBox=key[0]==='b',i=+key.slice(1),m=(inBox?S.box:S.party)[i];if(!m)return teamPanel(false);const sp=SP[m.sid],st=stats(m),n=NATS[m.nat==null?6:m.nat],pot=potential(m),iv=m.iv||{};
  const maxv=k=>k==='hp'?Math.floor((150*2+15)*m.lvl/100)+m.lvl+10:Math.floor((Math.floor((150*2+15)*m.lvl/100)+5)*1.1);
  const row=k=>`<div class="srow"><span>${STN[k]}</span><b>${st[k]}</b><div class="bar"><i style="width:${Math.min(100,st[k]/maxv(k)*100)}%;background:${n[1]===k?'#7ee2a0':n[2]===k?'#ff8a8a':'#5aa9ff'}"></i></div><span>${n[1]===k?'<span class="up">▲</span>':n[2]===k?'<span class="dn">▼</span>':''}</span></div>`;
  openPanel(`<div class="sum"><div class="hero" style="background:linear-gradient(160deg,${mix(TC[sp.type],'#141a2b',.35)},#141a2b)"><canvas data-sp="${m.sid}" data-sh="${m.sh?1:0}" width="32" height="32"></canvas><h2>${esc(nm(m))} ${gsym(m)}</h2>${badge(sp.type)}</div><div>
- <div class="kv"><span>Level</span><b>${m.lvl}${m.lvl<100?` <small style="color:var(--mute)">(${need(m.lvl)-m.xp} XP to next)</small>`:''}</b><span>Gender</span><b>${m.g===1?'Male ♂':m.g===2?'Female ♀':'Unknown'}</b><span>Temperament</span><b>${n[0]}${n[1]?` <small style="color:var(--mute)">(raises ${STN[n[1]]}, lowers ${STN[n[2]]})</small>`:' <small style="color:var(--mute)">(no stat changes)</small>'}</b><span>Specialty</span><b>${STN[specialty(sp)]}</b><span>Potential</span><b class="stars">${'★'.repeat(pot)}${'☆'.repeat(5-pot)}</b><span>HP now</span><b>${m.hp} / ${st.hp}</b>${sp.evo<2&&!sp.legend?`<span>Evolves</span><b>at level ${EVO[sp.evo]}</b>`:''}</div>
+ <div class="kv"><span>Level</span><b>${m.lvl}${m.lvl<100?` <small style="color:var(--mute)">(${need(m.lvl)-m.xp} XP to next)</small>`:''}</b><span>Gender</span><b>${m.g===1?'Male ♂':m.g===2?'Female ♀':'Unknown'}</b><span>Temperament</span><b>${n[0]}${n[1]?` <small style="color:var(--mute)">(raises ${STN[n[1]]}, lowers ${STN[n[2]]})</small>`:' <small style="color:var(--mute)">(no stat changes)</small>'}</b><span>Specialty</span><b>${STN[specialty(sp)]}</b><span>Potential</span><b class="stars">${'★'.repeat(pot)}${'☆'.repeat(5-pot)}</b><span>HP now</span><b>${m.hp} / ${st.hp}</b>${sp.next!=null?`<span>Evolves</span><b>${sp.evl?'at level '+sp.evl:'with a '+ITEMS[sp.evs].n}</b>`:''}</div>
  ${['hp','atk','def','spd'].map(row).join('')}
  <h3>Moves</h3>${moves(m).map(v=>`<div class="mv">${badge(v.t)} ${v.n}<small>Power ${v.p}${v.t===sp.type?' · STAB ×1.5':''}</small></div>`).join('')}
  <p style="margin-top:14px">${inBox?`<button class="btn pri" data-box="${i}">Move to team</button>`:i>0?`<button class="btn pri" data-lead="${i}">Make lead</button>`:'<span style="color:var(--mute)">This is your lead Wildkin.</span>'} <button class="btn" data-tm="1">◀ Team</button></p></div></div>`);paintAll()}
@@ -1061,7 +1108,7 @@ function drawProf(c){c.width=16;c.height=16;const x=c.getContext('2d');x.clearRe
 const INTRO=[
  "Ah, you made it! Come in, come in. Mind the boxes, the lab's a bit of a mess.",
  "I'm Professor Linden. I study the creatures of this valley, mostly by getting my boots muddy in the tall grass.",
- "This land is full of creatures we call Wildkin. We know of 51 kinds across 17 types... and old stories tell of one more.",
+ "This land is full of creatures we call Wildkin. We know of 78 kinds across 17 types, and old stories tell of a green crystal dragon, Vaelstrix, that guards our skies.",
  "Lately a strange storm has been swirling over the Summit, and the Wildkin are restless. I need someone brave to find out why.",
  "Before we go any further, what's your name?",
  "{n}, is it? That's a fine name!",
@@ -1088,13 +1135,13 @@ async function setLead(i){const m=S.party[i];
  if(mode==='battle'){if(m.hp<=0||m===B.me||B.busy)return;closePanel();B.busy=true;lock();await say(`Come back, ${nm(B.me)}!`,700);B.me=m;const ms=$('msp');paintMe();ms.classList.remove('gone');cls(ms,'inM',550);refresh();await say(`Go, ${nm(m)}!`,800);await foeTurn();if(!await checkFaint())menu();return}
  S.party.splice(i,1);S.party.unshift(m);save();status();summary('p0')}
 function fromBox(i){const m=S.box[i];if(S.party.length<6){S.box.splice(i,1);S.party.push(m)}else{S.box[i]=S.party[5];S.party[5]=m}save();status();teamPanel(false)}
-const whereFound=sid=>{const s=SP[sid];if(s.legend)return['Summit Peak'];return TRAIL_IDS.filter(k=>WORLD[k].types.includes(s.type)&&stageOk(s.evo,WORLD[k].lv[1])).map(k=>WORLD[k].short)};
-function dexInfo(id){const sp=SP[id],k=S.caught[id],v=S.seen[id],d=$('dxd');if(!d)return;if(!v){d.innerHTML='<span style="color:var(--mute)">Not seen yet. Explore the trails to find it.</span>';return}const w=whereFound(id);d.innerHTML=`<canvas data-sp="${id}" data-sil="${k?0:1}" data-sh="${S.shiny&&S.shiny[id]?1:0}" width="32" height="32"></canvas><div><b>#${String(id+1).padStart(2,'0')} ${sp.name}</b> ${badge(sp.type)} <span style="color:var(--mute)">${k?'Caught':'Seen'}</span><br><small>${sp.legend?'Legendary. ':sp.evo<2?`Evolves at Lv ${EVO[sp.evo]}. `:'Final form. '}Best stat: ${STN[specialty(sp)]}. ${w.length?'Found on '+w.join(', ')+'.':'Evolve to get it.'}</small></div>`;paintAll()}
+const whereFound=sid=>{if(sid===77)return['Summit Peak'];if(sid===76)return['the whole region, after the storm clears'];if(sid===51)return['Summit Peak, after the storm clears'];const o=[];for(const k in SPAWN){const e=SPAWN[k].find(x=>x[0]===sid);if(e)o.push(`${PLACE[k]} (${TIERN[e[1]]}${SP[sid].night?', at night':''})`)}return o};
+function dexInfo(id){const sp=SP[id],k=S.caught[id],v=S.seen[id],d=$('dxd');if(!d)return;if(!v){d.innerHTML='<span style="color:var(--mute)">Not seen yet. Explore the trails to find it.</span>';return}const w=whereFound(id);d.innerHTML=`<canvas data-sp="${id}" data-sil="${k?0:1}" data-sh="${S.shiny&&S.shiny[id]?1:0}" width="32" height="32"></canvas><div><b>#${String(id+1).padStart(2,'0')} ${sp.name}</b> ${badge(sp.type)} <span style="color:var(--mute)">${k?'Caught':'Seen'}</span><br><small>${evoText(sp)}. Best stat: ${STN[specialty(sp)]}. ${w.length?'Found on '+w.join(', ')+'.':'Evolve to get it.'}</small></div>`;paintAll()}
 let dexHooked=0;
 function dexPanel(){const c=Object.keys(S.caught).length,s=Object.keys(S.seen).length,sh=Object.keys(S.shiny||{}).length;openPanel(head('Codex',`Seen ${s} · Caught ${c}${sh?` · ✦ Radiant ${sh}`:''}`,`${c} / ${SP.length}`)+`<div id="dxd" class="dxd"><span style="color:var(--mute)">Tap a Wildkin to see where it lives and how it grows.</span></div><div class="dex">`+SP.map(sp=>{const k=S.caught[sp.id],v=S.seen[sp.id],sy=S.shiny&&S.shiny[sp.id];return`<button data-dx="${sp.id}" class="${sp.legend?'lg ':''}${k?'ct':v?'sn':''}">${v?`<canvas data-sp="${sp.id}" data-sil="${k?0:1}" data-sh="${sy?1:0}" width="32" height="32"></canvas>`:`<div class="unk">?</div>`}<span>#${String(sp.id+1).padStart(2,'0')}</span><b>${v?sp.name:'???'}${sy?' ✦':''}</b></button>`}).join('')+`</div>`);paintAll();if(!dexHooked){dexHooked=1;$('pn').addEventListener('click',e=>{const t=e.target.closest('[data-dx]');if(!t)return;$('pn').querySelectorAll('[data-dx].on').forEach(x=>x.classList.remove('on'));t.classList.add('on');dexInfo(+t.dataset.dx)})}}
-function bagPanel(){const it=S.items;const rows=Object.keys(ITEMS).filter(k=>it[k]>0);openPanel(head('Bag','Tap an item to use it.',`$${S.money}`)+(rows.length?`<div class="list">`+rows.map(k=>`<div class="item">${icon(k)}<div class="t"><b>${ITEMS[k].n}</b><small>${ITEMS[k].d}</small></div><span class="qty">×${it[k]}</span>${ITEMS[k].heal||k==='rev'||k==='charm'?`<button class="btn sm" data-use="${k}">Use</button>`:''}</div>`).join('')+`</div>`:'<p>Your bag is empty. Rest Centers sell supplies.</p>'))}
-function useOut(k){if(k==='charm'){if(!S.items.charm)return bagPanel();S.items.charm--;healAll();sfx('heal');save();status();closePanel();say('The Lucky Charm glows. Your whole team is fully healed!',2200).then(()=>{if(mode==='walk')hideMsg()});return}const ok=m=>k==='rev'?m.hp<=0:m.hp>0&&m.hp<stats(m).hp;openPanel(head(`Use ${ITEMS[k].n}`,'Choose a Wildkin.',`×${S.items[k]}`)+S.party.map((m,i)=>rowHTML(m,ok(m)?`data-on="${k}" data-i="${i}"`:'disabled style="opacity:.45"')).join('')+`<p><button class="btn" data-x>Done</button></p>`);paintAll()}
-function useOn(k,i){const m=S.party[i];if(!S.items[k])return bagPanel();S.items[k]--;if(k==='rev')m.hp=Math.floor(stats(m).hp/2);else m.hp=Math.min(stats(m).hp,m.hp+ITEMS[k].heal);sfx('heal');save();status();S.items[k]?useOut(k):bagPanel()}
+function bagPanel(){const it=S.items;const rows=Object.keys(ITEMS).filter(k=>it[k]>0);openPanel(head('Bag','Tap an item to use it.',`$${S.money}`)+(rows.length?`<div class="list">`+rows.map(k=>`<div class="item">${icon(k)}<div class="t"><b>${ITEMS[k].n}</b><small>${ITEMS[k].d}</small></div><span class="qty">×${it[k]}</span>${ITEMS[k].heal||k==='rev'||k==='charm'||ITEMS[k].stone?`<button class="btn sm" data-use="${k}">Use</button>`:''}</div>`).join('')+`</div>`:'<p>Your bag is empty. Rest Centers sell supplies.</p>'))}
+function useOut(k){if(ITEMS[k].stone){const ok=m=>SP[m.sid].evs===k;openPanel(head(`Use ${ITEMS[k].n}`,'Choose a Wildkin that can evolve with it.',`×${S.items[k]}`)+S.party.map((m,i)=>rowHTML(m,ok(m)?`data-on="${k}" data-i="${i}"`:'disabled style="opacity:.45"')).join('')+`<p><button class="btn" data-x>Done</button></p>`);paintAll();return}if(k==='charm'){if(!S.items.charm)return bagPanel();S.items.charm--;healAll();sfx('heal');save();status();closePanel();say('The Lucky Charm glows. Your whole team is fully healed!',2200).then(()=>{if(mode==='walk')hideMsg()});return}const ok=m=>k==='rev'?m.hp<=0:m.hp>0&&m.hp<stats(m).hp;openPanel(head(`Use ${ITEMS[k].n}`,'Choose a Wildkin.',`×${S.items[k]}`)+S.party.map((m,i)=>rowHTML(m,ok(m)?`data-on="${k}" data-i="${i}"`:'disabled style="opacity:.45"')).join('')+`<p><button class="btn" data-x>Done</button></p>`);paintAll()}
+function useOn(k,i){const m=S.party[i];if(!S.items[k])return bagPanel();if(ITEMS[k].stone){if(SP[m.sid].evs!==k)return;S.items[k]--;const old=SP[m.sid].name,f=m.hp/stats(m).hp;m.sid=SP[m.sid].next;m.hp=Math.max(1,Math.round(stats(m).hp*f));S.seen[m.sid]=S.caught[m.sid]=1;if(m.sh)S.shiny[m.sid]=1;closePanel();flash('#fff');sfx('catch');save();status();say(`${old} evolved into ${SP[m.sid].name}!`,2000).then(()=>{if(mode==='walk')hideMsg()});return}S.items[k]--;if(k==='rev')m.hp=Math.floor(stats(m).hp/2);else m.hp=Math.min(stats(m).hp,m.hp+ITEMS[k].heal);sfx('heal');save();status();S.items[k]?useOut(k):bagPanel()}
 function shopPanel(){const lv=M().shop||1;const stock=Object.keys(ITEMS).filter(k=>ITEMS[k].lv<=lv);openPanel(head('Rest Center shop','Supplies for the road. More items unlock in later towns.',`$${S.money}`)+`<div class="list">`+stock.map(k=>`<div class="item">${icon(k)}<div class="t"><b>${ITEMS[k].n}</b><small>${ITEMS[k].d}</small></div><span class="qty">$${ITEMS[k].p} · own ${S.items[k]||0}</span><button class="btn sm" data-buy="${k}" data-q="1"${S.money<ITEMS[k].p?' disabled':''}>Buy 1</button><button class="btn sm" data-buy="${k}" data-q="5"${S.money<ITEMS[k].p*5?' disabled':''}>Buy 5</button></div>`).join('')+`</div>`)}
 function buy(k,q){const c=ITEMS[k].p*q;if(S.money>=c){S.money-=c;S.items[k]=(S.items[k]||0)+q;sfx('buy');save();status()}shopPanel()}
 function objective(){const f=S.flags,c=Object.keys(S.caught).length;
@@ -1133,7 +1180,7 @@ function status(){hud();const l=S.party[0];$('stat').textContent=l?`${S.name?S.n
 function profTalk(){if(!S.started){ii=0;introPanel();return}const c=Object.keys(S.caught).length;openPanel(`<div class="prof"><canvas id="profc" width="16" height="24"></canvas><div class="bub"><b>Prof. Linden</b>${esc(S.name||'Trainer')}! You've caught ${c} of ${SP.length} Wildkin and earned ${sealCount()} of 5 Seals. Here's what I'd do next: ${esc(objective())}</div></div>`);drawProf($('profc'));if(mode==='talk')mode='walk'}
 function pickStarter(id){S.party=[mk(id,5)];S.starter=id;S.seen[id]=S.caught[id]=1;S.started=true;F().introDone=1;mode='walk';save();closePanel();status();sfx('catch');
  setTimeout(async()=>{mode='talk';await say(`You received ${SP[id].name}!`,1800);const j=WORLD.lab.ents.find(e=>e.id==='junoLab');interact(j)},300)}
-function ending(caught){mode='ending';const n=esc(S.name||'Trainer');playMusic('title');openPanel(`<div class="prof"><canvas id="profc" width="16" height="24"></canvas><div class="bub"><b>Prof. Linden</b>${n}, you did it! The storm over the Summit has cleared, and the Wildkin are calm again.<br><br>${caught?'And Aurorath chose to travel with you! The legend was true after all.':'Aurorath has returned to the sky. Maybe one day it will let you catch it.'}<br><br>Vex and the Stormcallers have disbanded, and Juno says she's proud to call you her rival. There's still more out there. Can you fill the whole Codex?</div></div><p class="end">The End... for now</p>`);drawProf($('profc'));save();goalUpdated()}
+function ending(caught){mode='ending';const n=esc(S.name||'Trainer');playMusic('title');openPanel(`<div class="prof"><canvas id="profc" width="16" height="24"></canvas><div class="bub"><b>Prof. Linden</b>${n}, you did it! The storm over the Summit has cleared, and the Wildkin are calm again.<br><br>${caught?'And Vaelshade is calm at last. It chose to travel with you!':'Vaelshade has flown off, calm at last. Maybe one day you will meet it again.'}<br><br>And there's more: people say the real Vaelstrix has been seen gliding over the trails. And something ancient is resting on Summit Peak...<br><br>Vex and the Stormcallers have disbanded, and Juno says she's proud to call you her rival. There's still more out there. Can you fill the whole Codex?</div></div><p class="end">The End... for now</p>`);drawProf($('profc'));save();goalUpdated()}
 function newGamePanel(){openPanel(head('Start a new game?','This erases your current save on this device, including your team and Codex. It cannot be undone.')+`<button class="btn danger" data-ngy="1">Yes, erase and start over</button><button class="btn" data-ngcancel="1">Keep my game</button>`);if(mode==='title')pn.querySelector('.x').style.display='none'}
 function newGame(){try{localStorage.removeItem('pocketwilds2');localStorage.removeItem('pocketwilds1')}catch(e){}S=fresh();window.claude?.hot?.snapshot?.(()=>S);try{history.replaceState(null,'',location.pathname)}catch(e){}if(B)endBattle();closePanel();hideTitle();mode='walk';onEnter();status();setTimeout(()=>{mode='talk';talk(["...","You wake up in your room in Linden Town. Today feels different.","(Walk with the arrow keys or the pad. Walk into people to talk to them.)"]).then(()=>{mode='walk';hideMsg()})},400)}
 // ---------- title ----------

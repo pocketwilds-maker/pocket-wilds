@@ -11,7 +11,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Juno cutscenes after each of her 4 battles (lab cocky → Fernbrook pond secret → Stonereach egg stolen + 2v2 grunt → Galecrest final, gives lucky charm) + post-game rematch. Her team evolves, scarf after scene 3, Journal in Quest panel.
 - Running shoes = first Seal gift from Warden Fern (2x speed, Run button/Shift). Bike = mid-game Marisport quest (3x, not indoors/grass), sprite matches player.
 
-## Session 2 – Wildkin
+## Session 2 – Wildkin (DONE Dec 19: 78 species, per-line evolution levels, Kindle Stone, SPAWN tables + shoreline + Ridge Cavern, Vaelshade final boss, Vaelstrix roams post-game, Aurorath post-game at peak, twins with angled front/back sprites. NOT DONE: hand-redraw of the original 51 sprites; night/location evolutions wait for day-night in session 3)
 - 78 species: Fire/Water/Grass 6 each; Normal/Bug/Flying 5; other 11 types 4 each; + legendaries.
 - Stars: Vaelstrix (green crystal Dragon/Psychic, use FIRST pixel concept: dragon head, horns, spiny neck, claws, big crystal wing; add forked crystal tail) and clone Vaelshade (emerald-black, violet cracks, jagged fins, made by Stormcallers from stolen scale; final boss at peak, catchable). Vaelstrix roams post-game. Aurorath = extra post-game legendary. Twins on title screen.
 - Evolution levels by strength: fast bugs 7/10, normal 16/36 (starters), early 2-stage ~20, late 2-stage 30-40, pseudo-legend 30/55, non-evolvers, stone/night/location evolutions.
