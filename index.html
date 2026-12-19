@@ -840,7 +840,7 @@ const nearPath=(map,frac,off)=>{const m=WORLD[map],p=m.path[Math.floor(m.path.le
  ent('town',{id:'aide',x:tg[0][0],y:1,dir:2,look:AIDE_L,block:[[tg[1][0],1]],show:()=>!S.started,talk:()=>talk(["Lab Aide: Hold on! The trail is dangerous without a Wildkin of your own.","Professor Linden is waiting in his lab. Green roof, you can't miss it!"])});
  ent('town_h0',{id:'oldman',x:2,y:3,dir:1,look:OLDMAN_L,talk:()=>talk(["Old man: When I was young, a storm like this one came over the Summit.","They say a great Wildkin sleeps inside it. Some folks want to wake it up. Foolish, if you ask me."])});
  ent('lab',{id:'prof',x:5,y:2,dir:2,look:PROFLOOK,talk:()=>profTalk()});
- ent('lab',{id:'junoLab',x:8,y:4,dir:3,look:JUNO,show:()=>!F().juno1,trainer:1,name:'Juno',team:()=>[[RIVAL[S.starter]||6,5]],pre:["Juno: Hey! I'm Juno, Professor Linden's grandkid.","I picked my partner right after you, and I picked the one that beats yours!","Come on, let's see what you've got!"],win:"Juno: No way! Beginner's luck, I bet.",flag:'juno1',onWin:async()=>{await scene(["Juno: Beginner's luck. That's all that was.","Juno: Next time I'm not holding back. Not even a little!","~Juno stomps toward the door, then stops.","Juno: ...Good battle, though."],"Linden Lab: I beat Juno in our first battle. She called it beginner's luck, but she still said it was a good battle.");await talk(["Prof. Linden: What a battle! You two are going to push each other to greatness.","Now, a trainer needs to know how to catch Wildkin. Meet me at the start of Trail 1, just north of town!"]);F().lab=1;goalUpdated()},after:"Juno: See you on the trail!"});
+ ent('lab',{id:'junoLab',x:8,y:4,dir:3,look:JUNO,show:()=>!F().juno1,trainer:1,name:'Juno',team:()=>[[RIVAL[S.starter]||6,4]],pre:["Juno: Hey! I'm Juno, Professor Linden's grandkid.","I picked my partner right after you, and I picked the one that beats yours!","Come on, let's see what you've got!"],win:"Juno: No way! Beginner's luck, I bet.",flag:'juno1',onWin:async()=>{await scene(["Juno: Beginner's luck. That's all that was.","Juno: Next time I'm not holding back. Not even a little!","~Juno stomps toward the door, then stops.","Juno: ...Good battle, though."],"Linden Lab: I beat Juno in our first battle. She called it beginner's luck, but she still said it was a good battle.");await talk(["Prof. Linden: What a battle! You two are going to push each other to greatness.","Now, a trainer needs to know how to catch Wildkin. Meet me at the start of Trail 1, just north of town!"]);F().lab=1;goalUpdated()},after:"Juno: See you on the trail!"});
  const pp=nearPath('meadow',.06,[[3,0],[-2,0],[3,1],[-2,-1]]);
  ent('meadow',{id:'profM',x:pp[0],y:pp[1],dir:3,look:PROFLOOK,show:()=>F().lab&&!F().tut,talk:()=>meadowLesson()});
  // cities
@@ -944,7 +944,7 @@ function playFX(type,mine){if(reduce)return wait(200);const[kind,cols]=FXT[type]
 
 // ---------- battle ----------
 function card(el,m,me){const s=stats(m),sp=SP[m.sid];const pct=Math.max(0,m.hp/s.hp*100),col=pct>50?'#46d36a':pct>20?'#ffc531':'#ff5a5a';el.innerHTML=`<div class="nm"><b>${esc(nm(m))}</b>${gsym(m)}<span class="lv">Lv ${m.lvl}</span></div><div class="hp"><span>HP</span><div class="bar"><i style="width:${pct}%;background:${col}"></i></div></div>`+(me?`<div class="hpn">${m.hp} / ${s.hp}</div><div class="bar xp"><i style="width:${Math.min(100,m.xp/need(m.lvl)*100)}%"></i></div>`:(B&&B.tr?`<div class="balls">${'●'.repeat(B.queue.length+1)}</div>`:`<div class="hpn">${cap1(sp.type)}</div>`))}
-function refresh(){card($('ecard'),B.foe,0);card($('mcard'),B.me,1)}
+function refresh(){if(!B)return;card($('ecard'),B.foe,0);card($('mcard'),B.me,1)}
 const paintFoe=()=>paint($('esp'),B.foe.sid,{shiny:B.foe.sh});
 const paintMe=()=>paint($('msp'),B.me.sid,{back:true,shiny:B.me.sh});
 async function startBattle(opt={}){
@@ -968,7 +968,7 @@ function menu(){B.busy=false;msg.style.display='block';msg.classList.remove('wai
 function fightMenu(){bact.innerHTML=moves(B.me).map((m,i)=>{const e=eff(m.t,SP[B.foe.sid].type),st=m.t===SP[B.me.sid].type;return`<button data-m="${i}" style="${tyStyle(m.t)}">${m.n}<small>${cap1(m.t)} · ${m.p}${st?' · STAB':''}${e>1?' · strong':e<1?(e?' · weak':' · no effect'):''}</small></button>`}).join('')+`<button class="w" data-a="back">Back</button>`}
 function bagMenu(){const it=S.items,list=[];if(!B.tr){if(it.cap)list.push(['cap',`Pocket Capsule<small>×${it.cap}</small>`]);if(it.gcap)list.push(['gcap',`Great Capsule<small>×${it.gcap}</small>`])}if(it.pot)list.push(['pot',`Potion<small>×${it.pot} · +40 HP</small>`]);if(it.spot)list.push(['spot',`Super Potion<small>×${it.spot} · +120 HP</small>`]);if(it.rev)list.push(['rev',`Revive<small>×${it.rev}</small>`]);if(it.charm)list.push(['charm',`Lucky Charm<small>Heals whole team</small>`]);
  bact.innerHTML=(list.length?list.map(([k,l])=>`<button data-u="${k}">${l}</button>`).join(''):'<button disabled>Nothing usable</button>')+`<button class="w" data-a="back">Back</button>`}
-async function attack(att,def,mv,mine){
+async function attack(att,def,mv,mine){if(!B)return;
  const as=mine?$('msp'):$('esp'),ds=mine?$('esp'):$('msp');
  await say(`${mine?'':(B.tr?'Foe ':'Wild ')}${nm(att)} used ${mv.n}!`,800);
  cls(as,mine?'lunge':'lungeE',300);
@@ -981,14 +981,14 @@ async function attack(att,def,mv,mine){
  def.hp=Math.max(0,def.hp-dmg);refresh();await wait(450);
  if(crit)await say('A critical hit!',800);
  if(e>1)await say("It's super effective!",900);else if(e<1)await say("It's not very effective...",900)}
-async function foeTurn(){const mv=moves(B.foe),sc=b=>b.p*eff(b.t,SP[B.me.sid].type)*(b.t===SP[B.foe.sid].type?1.5:1);const smart=B.tut?0:B.tr||B.legend?.8:.6;const pick=Math.random()<smart?mv.reduce((a,b)=>sc(b)>sc(a)?b:a):mv[Math.floor(Math.random()*mv.length)];await attack(B.foe,B.me,pick,false)}
-async function checkFaint(){
+async function foeTurn(){if(!B)return;const mv=moves(B.foe),sc=b=>b.p*eff(b.t,SP[B.me.sid].type)*(b.t===SP[B.foe.sid].type?1.5:1);const smart=B.tut?0:B.tr||B.legend?.8:.6;const pick=Math.random()<smart?mv.reduce((a,b)=>sc(b)>sc(a)?b:a):mv[Math.floor(Math.random()*mv.length)];await attack(B.foe,B.me,pick,false)}
+async function checkFaint(){if(!B)return true;
  if(B.foe.hp<=0){$('esp').classList.add('gone');sfx('faint');await say(`${B.tr?'Foe':B.legend?'':'Wild'} ${nm(B.foe)} fainted!`.trim());await gainXP(B.me,B.foe);
   if(B.tr&&B.queue.length){B.foe=B.queue.shift();S.seen[B.foe.sid]=1;const es=$('esp');paintFoe();es.classList.remove('gone');cls(es,'inE',550);refresh();await say(`${B.tr.name} sent out ${nm(B.foe)}!`,1100);menu();return true}
   if(B.tr){const n=B.tr,cash=n.team().reduce((a,x)=>a+x[1],0)*(n.seal!=null?20:12);await say(`You defeated ${n.name}!`,1400);if(n.win)await say(n.win,talkMs(n.win));S.money+=cash;sfx('buy');await say(`You got $${cash} for winning.`,1100);F()[n.flag||n.id]=1;endBattle();if(n.onWin){mode='talk';await n.onWin();if(mode==='talk'){mode='walk';hideMsg()}}goalUpdated();save();return true}
   if(B.legend){await say('Aurorath fades back into the clouds, and the storm begins to clear...',3000);F().legend=1;endBattle();ending(false);return true}
   const cash=B.foe.lvl*8;S.money+=cash;await say(`You found $${cash}.`,800);const tut=B.tut;endBattle();if(tut){mode='talk';await talk(["Prof. Linden: Oops! You knocked it out. That's okay, try again with the next one.","Remember: weaken it, then throw a capsule while it's still standing."]);mode='walk';hideMsg()}return true}
- if(B.me.hp<=0){$('msp').classList.add('gone');sfx('faint');await say(`${nm(B.me)} fainted!`);const nx=lead();if(nx){B.me=nx;const ms=$('msp');paintMe();ms.classList.remove('gone');cls(ms,'inM',550);refresh();await say(`Go, ${nm(nx)}!`,800);menu()}else{await say('Your team is out of strength...');await say('You hurry back to safety.');S.money=Math.floor(S.money/2);healAll();const r=S.rest||{map:'home',x:4,y:4};endBattle();S.map=r.map;S.x=r.x;S.y=r.y;onEnter()}return true}
+ if(B.me.hp<=0){$('msp').classList.add('gone');sfx('faint');await say(`${nm(B.me)} fainted!`);const nx=lead();if(nx){B.me=nx;const ms=$('msp');paintMe();ms.classList.remove('gone');cls(ms,'inM',550);refresh();await say(`Go, ${nm(nx)}!`,800);menu()}else if(B.tr&&B.tr.id==='junoLab'){await say(`${nm(B.me)} is worn out!`,1000);healAll();endBattle();mode='talk';F().juno1=1;await talk(["Juno: Ha! I win! ...But you almost had me, you know.","Prof. Linden: A fine first battle, both of you! Losing is part of learning.","Prof. Linden: Now, a trainer needs to know how to catch Wildkin. Meet me at the start of Trail 1, just north of town!"]);F().lab=1;S.money+=0;mode='walk';hideMsg();goalUpdated();save();status()}else{await say('Your team is out of strength...');await say('You hurry back to safety.');S.money=Math.floor(S.money/2);healAll();const r=S.rest||{map:'home',x:4,y:4};endBattle();S.map=r.map;S.x=r.x;S.y=r.y;onEnter()}return true}
  return false}
 async function levelUps(m,quiet){
  while(m.xp>=need(m.lvl)&&m.lvl<100){const before=stats(m).hp,oldMv=moves(m).map(x=>x.n);m.xp-=need(m.lvl);m.lvl++;m.hp=Math.max(0,m.hp+stats(m).hp-before);if(m===B.me)refresh();sfx('level');await say(`${nm(m)} grew to level ${m.lvl}!`,quiet?800:1000);
@@ -1027,9 +1027,9 @@ async function act(a){
 async function useMove(i){
  if(!B||B.busy)return;sfx('click');B.busy=true;const mv=moves(B.me)[i];lock();
  const sm=stats(B.me).spd,sf=stats(B.foe).spd,meFirst=sm>sf||(sm===sf&&Math.random()<.5);
- if(meFirst){await attack(B.me,B.foe,mv,true);if(await checkFaint())return;await foeTurn();if(await checkFaint())return}
- else{await foeTurn();if(await checkFaint())return;await attack(B.me,B.foe,mv,true);if(await checkFaint())return}
- if(B.tut&&B.foe.hp/stats(B.foe).hp<.7)await say('Prof. Linden: It looks weak! Open the Bag and throw a capsule!',2200);
+ if(meFirst){await attack(B.me,B.foe,mv,true);if(await checkFaint())return;await foeTurn();if(!B)return;if(await checkFaint())return}
+ else{await foeTurn();if(await checkFaint())return;if(!B)return;await attack(B.me,B.foe,mv,true);if(await checkFaint())return}
+ if(!B)return;if(B.tut&&B.foe.hp/stats(B.foe).hp<.7)await say('Prof. Linden: It looks weak! Open the Bag and throw a capsule!',2200);
  menu()}
 bact.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.m)useMove(+b.dataset.m);else if(b.dataset.u){if(!B||B.busy)return;sfx('click');useItem(b.dataset.u)}else act(b.dataset.a)});
 
