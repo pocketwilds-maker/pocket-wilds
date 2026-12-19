@@ -31,3 +31,8 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - No names, lines, items, moves, characters or designs copied from the other franchise. Renamed Dec 19: Potion→Tonic, Super Potion→Mega Tonic, Revive→Rally Seed, Great Capsule→Sturdy Capsule, Pocket Comm→Trail Comm, Shiny→Radiant, Tackle→Rush, Ember→Cinder, Gust→Breeze Cut, Bite→Snap, Spark→Static Jab, Night Slash→Shade Slash, Dragon Claw→Drake Talon, Sky Dive→Sky Strike, Frost Bite→Rime Nip. Prof intro rewritten. Juno is no longer the Prof's grandkid (neighbor/lab helper). Nurse wears teal scrubs.
 - Every new Wildkin sprite gets a side-by-side check so none resemble an existing franchise monster.
 - Consider renaming the game away from "Pocket" before a commercial/Roblox release.
+
+## Future Roblox version (notes only)
+- 3D walkable world; Wildkin hidden in tall grass with area-specific spawns (same tables as web version); battles on a separate turn-based screen with our own GUI and sprites; catching via the battle menu only.
+- Avoid patent-risk mechanics: no aim-and-throw capture in the overworld, no real-time creatures fighting while the player moves, no creature mount switching.
+- Rename the game (drop "Pocket") and the Pocket Capsule before release.
