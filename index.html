@@ -131,7 +131,7 @@ header{padding:6px 12px 0}h1{font-size:26px}header p{display:none}
 .con{max-width:1400px;display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,calc((100svh - 150px)*4/3)) minmax(150px,1fr);grid-template-areas:'l s r';align-items:center;gap:20px;border-radius:44px;padding:16px 20px}
 .bez{grid-area:s;width:100%}.dp{grid-template-columns:repeat(3,clamp(44px,4.5vw,64px));grid-template-rows:repeat(3,clamp(44px,4.5vw,64px))}.ab button{min-width:0;width:clamp(130px,13vw,160px)}
 .ctl,#pad{display:contents;margin:0}.dp{grid-area:l;justify-self:center}.ab{grid-area:r;justify-self:center}.bp{grid-area:r;grid-template-columns:minmax(0,1fr);width:100%}
-#pn{border-radius:41px}}
+}
 @media(max-width:420px){header{padding:12px 12px 4px}h1{font-size:32px}header p{font-size:18px}.wrap{padding:6px 6px 20px}.con{padding:12px 12px 20px;border-radius:18px 18px 48px 18px}.dp{grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,54px)}.ab button{min-width:100px}}
 </style>
  <div class="ctl">
@@ -154,7 +154,8 @@ header{padding:6px 12px 0}h1{font-size:26px}header p{display:none}
  </div>
 
 <style>
-#pn{position:absolute;inset:0;background:var(--paper);color:#22172a;border-radius:19px 19px 61px 19px;padding:16px;overflow:auto;overscroll-behavior:contain;display:none;z-index:9}
+#pn{position:fixed;top:50%;left:50%;translate:-50% -50%;max-height:calc(100dvh - 20px);width:min(900px,calc(100vw - 20px));background:var(--paper);color:#22172a;border:4px solid #22172a;border-radius:20px;outline:100vmax solid rgba(20,12,30,.55);padding:16px;overflow:auto;overscroll-behavior:contain;display:none;z-index:50}
+.prof canvas{width:min(120px,13vh*1.1)!important;height:min(180px,20vh)!important}
 #pn h2{margin:0 0 4px;font-size:24px;line-height:1.1}
 #pn h3{font-family:'Pixelify Sans',sans-serif;font-size:19px;margin:16px 0 4px}
 #pn p{margin:4px 0 10px;font-size:19px}
