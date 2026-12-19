@@ -303,13 +303,15 @@ function refresh(){card($('ecard'),B.foe,0);card($('mcard'),B.me,1)}
 
 async function startBattle(){
  mode='battle';const foe=wild();S.seen[foe.sid]=1;B={foe,me:lead(),busy:true};
- pad.classList.add('off');bact.classList.remove('off');bact.innerHTML='';
+ pad.classList.add('off');bact.classList.remove('off');lock();
  flash('#000');await wait(150);bt.style.display='block';$('cap').style.display='none';
  const es=$('esp'),ms=$('msp');es.classList.remove('gone');ms.classList.remove('gone');paint(es,foe.sid);paint(ms,B.me.sid);refresh();
  await say(`A wild ${SP[foe.sid].name} appeared!`);await say(`Go, ${SP[B.me.sid].name}!`,800);menu();
 }
 function menu(){B.busy=false;msg.style.display='block';msg.textContent=`What will ${SP[B.me.sid].name} do?`;
- bact.innerHTML=`<button data-a="fight">Fight</button><button data-a="team">Team</button><button data-a="cap">Capsule<small>×${S.capsules}</small></button><button data-a="pot">Potion<small>×${S.potions}</small></button><button class="w" data-a="run">Run</button>`}
+ bact.innerHTML=menuHTML()}
+const menuHTML=()=>`<button data-a="fight">Fight</button><button data-a="team">Team</button><button data-a="cap">Capsule<small>×${S.capsules}</small></button><button data-a="pot">Potion<small>×${S.potions}</small></button><button class="w" data-a="run">Run</button>`;
+function lock(){if(!bact.querySelector('button'))bact.innerHTML=menuHTML();bact.querySelectorAll('button').forEach(b=>b.disabled=true)}
 function fightMenu(){bact.innerHTML=moves(B.me).map((m,i)=>{const e=eff(m.t,SP[B.foe.sid].type);return`<button data-m="${i}" style="${tyStyle(m.t)}">${m.n}<small>${m.t} · pow ${m.p}${e>1?' · strong':e<1?(e?' · weak':' · no effect'):''}</small></button>`}).join('')+`<button class="w" data-a="back">Back</button>`}
 
 async function attack(att,def,mv,mine){
@@ -340,7 +342,7 @@ function endBattle(){bt.style.display='none';bact.classList.add('off');pad.class
 
 async function doCatch(){
  if(S.capsules<1){await say('You are out of capsules!',900);return menu()}
- S.capsules--;B.busy=true;bact.innerHTML='';const es=$('esp'),cap=$('cap');
+ S.capsules--;B.busy=true;lock();const es=$('esp'),cap=$('cap');
  await say('You threw a capsule!',700);flash('#ffd23f');es.classList.add('gone');cap.style.display='block';await wait(400);
  const s=stats(B.foe),sp=SP[B.foe.sid];const rate=.08+.6*(1-.75*B.foe.hp/s.hp)*(RARE.includes(sp.type)?.55:1)*(sp.evo?(sp.evo===2?.45:.65):1);
  let ok=true;for(let k=0;k<3;k++){await cls(cap,'wob',500);await wait(250);if(Math.random()>Math.pow(rate,1/3)){ok=false;break}}
@@ -353,11 +355,11 @@ async function act(a){
  if(a==='back')return menu();
  if(a==='team')return teamPanel(true);
  if(a==='cap')return doCatch();
- if(a==='pot'){if(S.potions<1){await say('No potions left!',900);return}const s=stats(B.me);if(B.me.hp>=s.hp){await say('HP is already full.',900);return}B.busy=true;bact.innerHTML='';S.potions--;B.me.hp=Math.min(s.hp,B.me.hp+40);refresh();await say(`${SP[B.me.sid].name} recovered HP!`,900);await foeTurn();if(!await checkFaint())menu();return}
- if(a==='run'){B.busy=true;bact.innerHTML='';if(stats(B.me).spd>=stats(B.foe).spd||Math.random()<.6){await say('Got away safely!',900);endBattle()}else{await say("Couldn't get away!",900);await foeTurn();if(!await checkFaint())menu()}}
+ if(a==='pot'){if(S.potions<1){await say('No potions left!',900);return}const s=stats(B.me);if(B.me.hp>=s.hp){await say('HP is already full.',900);return}B.busy=true;lock();S.potions--;B.me.hp=Math.min(s.hp,B.me.hp+40);refresh();await say(`${SP[B.me.sid].name} recovered HP!`,900);await foeTurn();if(!await checkFaint())menu();return}
+ if(a==='run'){B.busy=true;lock();if(stats(B.me).spd>=stats(B.foe).spd||Math.random()<.6){await say('Got away safely!',900);endBattle()}else{await say("Couldn't get away!",900);await foeTurn();if(!await checkFaint())menu()}}
 }
 async function useMove(i){
- if(!B||B.busy)return;B.busy=true;bact.innerHTML='';const mv=moves(B.me)[i];
+ if(!B||B.busy)return;B.busy=true;lock();const mv=moves(B.me)[i];
  const meFirst=stats(B.me).spd>=stats(B.foe).spd;
  if(meFirst){await attack(B.me,B.foe,mv,true);if(await checkFaint())return;await foeTurn();if(await checkFaint())return}
  else{await foeTurn();if(await checkFaint())return;await attack(B.me,B.foe,mv,true);if(await checkFaint())return}
@@ -372,7 +374,7 @@ const paintAll=()=>pn.querySelectorAll('canvas[data-sp]').forEach(c=>paint(c,+c.
 function teamPanel(inBattle){
  openPanel(`<h2>Team</h2><p>${inBattle?'Tap a monster to send it in. Switching uses your turn.':'Tap a monster to make it your lead. Evolutions happen at levels 16 and 36. Tap one in the box to swap it with your last team slot.'}</p>`+S.party.map((m,i)=>rowHTML(m,`data-lead="${i}"`)).join('')+(!inBattle&&S.box.length?`<h2 style="margin-top:14px">Box (${S.box.length})</h2>`+S.box.map((m,i)=>rowHTML(m,`data-box="${i}"`)).join(''):''));paintAll()}
 async function setLead(i){const m=S.party[i];
- if(mode==='battle'){if(m.hp<=0||m===B.me||B.busy)return;closePanel();B.busy=true;bact.innerHTML='';await say(`Come back, ${SP[B.me.sid].name}!`,700);B.me=m;const ms=$('msp');paint(ms,m.sid);ms.classList.remove('gone');refresh();await say(`Go, ${SP[m.sid].name}!`,800);await foeTurn();if(!await checkFaint())menu();return}
+ if(mode==='battle'){if(m.hp<=0||m===B.me||B.busy)return;closePanel();B.busy=true;lock();await say(`Come back, ${SP[B.me.sid].name}!`,700);B.me=m;const ms=$('msp');paint(ms,m.sid);ms.classList.remove('gone');refresh();await say(`Go, ${SP[m.sid].name}!`,800);await foeTurn();if(!await checkFaint())menu();return}
  S.party.splice(i,1);S.party.unshift(m);save();teamPanel(false)}
 function fromBox(i){const m=S.box[i];if(S.party.length<6){S.box.splice(i,1);S.party.push(m)}else{S.box[i]=S.party[5];S.party[5]=m}save();teamPanel(false)}
 function dexPanel(){const c=Object.keys(S.caught).length,s=Object.keys(S.seen).length;openPanel(`<h2>Codex</h2><p>Caught ${c} of ${SP.length} · seen ${s}</p><div class="dex">`+SP.map(sp=>{const k=S.caught[sp.id],v=S.seen[sp.id];return`<div>${v?`<canvas data-sp="${sp.id}" data-sil="${k?0:1}" width="24" height="24"></canvas>`:`<div style="height:64px;line-height:64px;border:0;font-size:24px">?</div>`}#${String(sp.id+1).padStart(2,'0')} ${v?sp.name:'—'}<br>${badge(sp.type)}${sp.evo<2&&v?`<br><small>evolves at ${EVO[sp.evo]}</small>`:''}</div>`}).join('')+`</div>`);paintAll()}
