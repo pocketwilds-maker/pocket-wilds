@@ -366,7 +366,7 @@ bact.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
 
 function openPanel(h){pn.innerHTML=`<button class="x" data-x aria-label="Close">✕</button>`+h;pn.style.display='block';pn.scrollTop=0}
 function closePanel(){pn.style.display='none';if(mode==='walk')status()}
-pn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x!==undefined){if(mode==='start')return;closePanel();return}if(b.dataset.next)introNext();if(b.dataset.pk)starterPanel(+b.dataset.pk||null);if(b.dataset.st)pickStarter(+b.dataset.st);if(b.dataset.lead)setLead(+b.dataset.lead);if(b.dataset.box)fromBox(+b.dataset.box);if(b.dataset.buy)buy(b.dataset.buy);if(b.dataset.heal)healParty()});
+pn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x!==undefined){if(mode==='start')return;closePanel();return}if(b.dataset.next)introNext();if(b.dataset.ng)newGamePanel();if(b.dataset.ngy)newGame();if(b.dataset.pk)starterPanel(+b.dataset.pk||null);if(b.dataset.st)pickStarter(+b.dataset.st);if(b.dataset.lead)setLead(+b.dataset.lead);if(b.dataset.box)fromBox(+b.dataset.box);if(b.dataset.buy)buy(b.dataset.buy);if(b.dataset.heal)healParty()});
 function rowHTML(m,attr){const s=stats(m),sp=SP[m.sid];return`<button class="row" ${attr}><canvas data-sp="${m.sid}" width="24" height="24"></canvas><span class="t"><b>${sp.name}</b> Lv${m.lvl} ${badge(sp.type)}<span class="bar" style="display:block"><i style="width:${m.hp/s.hp*100}%"></i></span><small>${m.hp}/${s.hp} HP · ${moves(m).map(x=>x.n).join(', ')}</small></span></button>`}
 const paintAll=()=>pn.querySelectorAll('canvas[data-sp]').forEach(c=>paint(c,+c.dataset.sp,c.dataset.sil==='1'));
 function teamPanel(inBattle){
@@ -376,7 +376,9 @@ async function setLead(i){const m=S.party[i];
  S.party.splice(i,1);S.party.unshift(m);save();teamPanel(false)}
 function fromBox(i){const m=S.box[i];if(S.party.length<6){S.box.splice(i,1);S.party.push(m)}else{S.box[i]=S.party[5];S.party[5]=m}save();teamPanel(false)}
 function dexPanel(){const c=Object.keys(S.caught).length,s=Object.keys(S.seen).length;openPanel(`<h2>Codex</h2><p>Caught ${c} of ${SP.length} · seen ${s}</p><div class="dex">`+SP.map(sp=>{const k=S.caught[sp.id],v=S.seen[sp.id];return`<div>${v?`<canvas data-sp="${sp.id}" data-sil="${k?0:1}" width="24" height="24"></canvas>`:`<div style="height:64px;line-height:64px;border:0;font-size:24px">?</div>`}#${String(sp.id+1).padStart(2,'0')} ${v?sp.name:'—'}<br>${badge(sp.type)}${sp.evo<2&&v?`<br><small>evolves at ${EVO[sp.evo]}</small>`:''}</div>`}).join('')+`</div>`);paintAll()}
-function bagPanel(){const l=S.party[0];openPanel(`<h2>Bag</h2><p>$${S.money} · Capsules ×${S.capsules} · Potions ×${S.potions}</p>${S.potions&&l?`<button class="btn" data-heal="1">Use potion on ${SP[l.sid].name}</button>`:''}<p>Capsules catch wild monsters. Weaken them first for a better chance. Rest stops (the red roof) heal your team and sell supplies.</p>`)}
+function bagPanel(){const l=S.party[0];openPanel(`<h2>Bag</h2><p>$${S.money} · Capsules ×${S.capsules} · Potions ×${S.potions}</p>${S.potions&&l?`<button class="btn" data-heal="1">Use potion on ${SP[l.sid].name}</button>`:''}<p>Capsules catch wild monsters. Weaken them first for a better chance. Rest stops (the red roof) heal your team and sell supplies.</p><p style="margin-top:18px"><button class="btn" data-ng="1">New game</button></p>`)}
+function newGamePanel(){mode=S.started?mode:'start';openPanel(`<h2>Start a new game?</h2><p>This erases your current save on this device, including your team and codex. It can't be undone.</p><button class="btn" data-ngy="1" style="background:#fde2df">Yes, erase and start over</button><button class="btn" data-x>Keep my game</button>`)}
+function newGame(){try{localStorage.removeItem('pocketwilds2');localStorage.removeItem('pocketwilds1')}catch(e){}S=fresh();window.claude?.hot?.snapshot?.(()=>S);try{history.replaceState(null,'',location.pathname)}catch(e){}if(B)endBattle();status();ii=0;introPanel()}
 function healParty(){const l=S.party[0],s=stats(l);if(S.potions<1||l.hp>=s.hp){bagPanel();return}S.potions--;l.hp=Math.min(s.hp,l.hp+40);save();bagPanel()}
 function restStop(){S.party.forEach(m=>m.hp=stats(m).hp);save();openPanel(`<h2>Rest stop</h2><p>Your team is fully healed. You have $${S.money}.</p><button class="btn" data-buy="cap">Capsule · $20</button><button class="btn" data-buy="pot">Potion · $30</button><p>Capsules ×${S.capsules} · Potions ×${S.potions}</p>`)}
 function buy(k){const c=k==='cap'?20:30;if(S.money>=c){S.money-=c;if(k==='cap')S.capsules++;else S.potions++;save()}restStop()}
@@ -425,6 +427,7 @@ function start(d){
  window.claude?.hot?.snapshot?.(()=>S);
  status();
  if(!S.started||!S.party.length){ii=0;introPanel()}
+ else if(/[?&]newgame/.test(location.search))newGamePanel();
  requestAnimationFrame(loop);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
