@@ -2,7 +2,7 @@
 
 Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, cutscene pose and battle intro. Same pixel style, palette, outline and menu panels everywhere. Full playthrough + PC/tablet/phone check before every release.
 
-## Session 1 – Characters & story
+## Session 1 – Characters & story (DONE Dec 19: looks, portraits, Juno scenes + journal + Lucky Charm + rematch, shoes, bike from Rico, dev menu at ?dev. Not done: Juno 2v2 → session 3 double battles)
 - Unique look for every NPC (no cap clones). Player = Carlos look (curly dark hair w/ fade, tan skin, navy hoodie, no beard). Juno = girlfriend look (long wavy red hair, fair rosy skin, black top). Already in game.
 - Prof. Linden: gray swept hair, glasses, lab coat, green vest — map sprite must match intro portrait.
 - Mom: hair tied back, apron, sweater. Vex: long dark high-collar coat, silver hair, storm-blue scarf. Grunts: hoods w/ lightning badge.
