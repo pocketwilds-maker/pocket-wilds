@@ -411,7 +411,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stats=m=>{const b=SP[m.sid].b;return{hp:Math.floor(b.hp*2*m.lvl/100)+m.lvl+10,atk:Math.floor(b.atk*2*m.lvl/100)+5,def:Math.floor(b.def*2*m.lvl/100)+5,spd:Math.floor(b.spd*2*m.lvl/100)+5}};
 const need=l=>Math.floor(10+l*l*.8);
 const mk=(sid,lvl,sh)=>{const m={uid:S.uid++,sid,lvl,xp:0,hp:0};if(sh)m.sh=1;m.hp=stats(m).hp;return m};
-function moves(m){const s=SP[m.sid],L=[['normal',0],[s.type,0]];if(m.lvl>=7)L.push([s.cov,0]);if(m.lvl>=12)L.push([s.type,1]);if(m.lvl>=26)L.push([s.cov,1]);if(m.lvl>=40)L.push([s.type,2]);const seen=new Set();return L.filter(k=>{const id=k.join();if(seen.has(id))return false;seen.add(id);return true}).slice(-4).map(([t,i])=>({t,n:MV[t][i][0],p:MV[t][i][1]}))}
+function moves(m){const s=SP[m.sid],L=[['normal',0]];if(m.lvl>=6)L.push([s.type,0]);if(m.lvl>=9)L.push([s.cov,0]);if(m.lvl>=14)L.push([s.type,1]);if(m.lvl>=26)L.push([s.cov,1]);if(m.lvl>=40)L.push([s.type,2]);const seen=new Set();return L.filter(k=>{const id=k.join();if(seen.has(id))return false;seen.add(id);return true}).slice(-4).map(([t,i])=>({t,n:MV[t][i][0],p:MV[t][i][1]}))}
 const lead=()=>S.party.find(m=>m.hp>0);
 const nm=m=>(m.sh?'✦':'')+SP[m.sid].name;
 
