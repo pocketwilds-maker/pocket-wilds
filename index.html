@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Pocket Wilds</title>
-<meta name="claude:search" content="A handheld-console style monster-catching game with 51 original pixel-art creatures across 17 elemental types. Walk through tall grass, fight wild monsters in turn-based battles, catch them with capsules, level up, evolve them and fill the codex. A retro creature-collector RPG.">
+<meta name="claude:search" content="A handheld-console style monster-catching game that opens with a professor's welcome with 51 original pixel-art creatures across 17 elemental types. Walk through tall grass, fight wild monsters in turn-based battles, catch them with capsules, level up, evolve them and fill the codex. A retro creature-collector RPG.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=VT323&display=swap" rel="stylesheet">
 <style>
@@ -140,6 +140,15 @@ header{padding:6px 12px 0}h1{font-size:26px}header p{display:none}
 .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .st button{border:3px solid #22172a;border-radius:12px;background:#fff;color:#22172a;padding:8px 4px;font-weight:600}
 .st canvas{width:80px;height:80px;image-rendering:pixelated;display:block;margin:0 auto}
+.prof{display:flex;gap:14px;align-items:flex-start;margin-top:8px}
+.prof canvas{width:120px;height:180px;image-rendering:pixelated;flex:none;background:#e7f1dc;border:3px solid #22172a;border-radius:12px;padding:6px}
+.bub{flex:1;background:#fff;border:3px solid #22172a;border-radius:12px;padding:10px 12px;font-size:23px;line-height:1.2;min-height:120px}
+.bub b{font-family:'Pixelify Sans',sans-serif;font-size:18px;display:block;margin-bottom:4px}
+#pname{font:inherit;font-size:22px;width:100%;max-width:280px;min-height:46px;border:3px solid #22172a;border-radius:10px;padding:4px 10px;margin-top:10px;background:#fff;color:#22172a}
+.capbig{display:block;width:46px;height:68px;margin:8px auto;border-radius:40%;background:linear-gradient(#7c3aed 50%,#ffd23f 50%);border:3px solid #22172a;position:relative}
+.capbig::after{content:'';position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff;border:3px solid #22172a}
+.st button.sel{background:#fff6d6;outline:4px solid #ffd23f}
+.err{color:#b3261e;font-size:19px;margin:4px 0 0}
 .btn{min-height:46px;border:3px solid #22172a;border-radius:12px;background:#fff;color:#22172a;font-weight:600;padding:4px 14px;margin:4px 6px 4px 0}
 </style>
  <div id="pn" role="dialog" aria-modal="true"></div>
@@ -242,7 +251,7 @@ const tile=(x,y)=>(MAP[y]||'')[x]||'T';
 const solid=c=>c==='T'||c==='w';
 
 let S;
-const fresh=()=>({v:2,started:false,party:[],box:[],capsules:5,potions:3,money:100,x:8,y:4,dir:2,seen:{},caught:{},uid:1});
+const fresh=()=>({v:2,name:'',started:false,party:[],box:[],capsules:5,potions:3,money:100,x:8,y:4,dir:2,seen:{},caught:{},uid:1});
 const $=i=>document.getElementById(i);
 const cv=$('map'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;
 const msg=$('msg'),pn=$('pn'),bt=$('bt'),bact=$('bact'),pad=$('pad');
@@ -357,7 +366,7 @@ bact.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
 
 function openPanel(h){pn.innerHTML=`<button class="x" data-x aria-label="Close">✕</button>`+h;pn.style.display='block';pn.scrollTop=0}
 function closePanel(){pn.style.display='none';if(mode==='walk')status()}
-pn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x!==undefined){if(mode==='start')return;closePanel();return}if(b.dataset.st)pickStarter(+b.dataset.st);if(b.dataset.lead)setLead(+b.dataset.lead);if(b.dataset.box)fromBox(+b.dataset.box);if(b.dataset.buy)buy(b.dataset.buy);if(b.dataset.heal)healParty()});
+pn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x!==undefined){if(mode==='start')return;closePanel();return}if(b.dataset.next)introNext();if(b.dataset.pk)starterPanel(+b.dataset.pk||null);if(b.dataset.st)pickStarter(+b.dataset.st);if(b.dataset.lead)setLead(+b.dataset.lead);if(b.dataset.box)fromBox(+b.dataset.box);if(b.dataset.buy)buy(b.dataset.buy);if(b.dataset.heal)healParty()});
 function rowHTML(m,attr){const s=stats(m),sp=SP[m.sid];return`<button class="row" ${attr}><canvas data-sp="${m.sid}" width="24" height="24"></canvas><span class="t"><b>${sp.name}</b> Lv${m.lvl} ${badge(sp.type)}<span class="bar" style="display:block"><i style="width:${m.hp/s.hp*100}%"></i></span><small>${m.hp}/${s.hp} HP · ${moves(m).map(x=>x.n).join(', ')}</small></span></button>`}
 const paintAll=()=>pn.querySelectorAll('canvas[data-sp]').forEach(c=>paint(c,+c.dataset.sp,c.dataset.sil==='1'));
 function teamPanel(inBattle){
@@ -371,10 +380,35 @@ function bagPanel(){const l=S.party[0];openPanel(`<h2>Bag</h2><p>$${S.money} · 
 function healParty(){const l=S.party[0],s=stats(l);if(S.potions<1||l.hp>=s.hp){bagPanel();return}S.potions--;l.hp=Math.min(s.hp,l.hp+40);save();bagPanel()}
 function restStop(){S.party.forEach(m=>m.hp=stats(m).hp);save();openPanel(`<h2>Rest stop</h2><p>Your team is fully healed. You have $${S.money}.</p><button class="btn" data-buy="cap">Capsule · $20</button><button class="btn" data-buy="pot">Potion · $30</button><p>Capsules ×${S.capsules} · Potions ×${S.potions}</p>`)}
 function buy(k){const c=k==='cap'?20:30;if(S.money>=c){S.money-=c;if(k==='cap')S.capsules++;else S.potions++;save()}restStop()}
-function status(){const l=S.party[0];$('stat').textContent=l?`${SP[l.sid].name} Lv${l.lvl} · $${S.money} · Capsules ${S.capsules} · Codex ${Object.keys(S.caught).length}/${SP.length}`:'Choose your first monster'}
+function status(){const l=S.party[0];$('stat').textContent=l?`${S.name?S.name+' · ':''}${SP[l.sid].name} Lv${l.lvl} · $${S.money} · Capsules ${S.capsules} · Codex ${Object.keys(S.caught).length}/${SP.length}`:'Choose your first monster'}
 
-function starterPanel(){mode='start';openPanel(`<h2>Choose your partner</h2><p>Your first monster joins you at level 5.</p><div class="st">`+[3,6,9].map(id=>`<button data-st="${id}"><canvas data-sp="${id}" width="24" height="24"></canvas>${SP[id].name}<br>${badge(SP[id].type)}</button>`).join('')+`</div>`);pn.querySelector('.x').style.display='none';paintAll()}
-function pickStarter(id){S.party=[mk(id,5)];S.seen[id]=S.caught[id]=1;S.started=true;mode='walk';save();closePanel();say(`${SP[id].name} joined you! Walk into the tall grass to find wild monsters.`,3500)}
+const PROF=[".....HHHHHH.....","....HHHHHHHH....","...HHHHHHHHHH...","...HHSSSSSSHH...","...HSSSSSSSSH...","...SGGGSSGGGS...","...SGSGSSGSGS...","...SSSSSSSSSS...","....SSSmmSSS....","....SSSSSSSS....",".....SSSSSS.....","...WWWTTTTWWW...","..WWWWWTTWWWWW..",".WWWLWWTTWWWWWW.",".WWWWWWTTWWWWWW.",".SWWWWWTTWWWWWS.",".SWWWWWTTWWWWWS.","..WWWWWWWWWWWW..","..WwwwwPPwwwwW..","...WWPPPPPPWW...","....PPP..PPP....","....PPP..PPP....","....KKK..KKK....","...KKKK..KKKK..."];
+function drawProf(c){const x=c.getContext('2d'),C={H:'#c9c4bd',S:'#f2c9a0',G:'#22172a',m:'#b5735a',W:'#f7f5ee',w:'#cfc8bb',L:'#3f9a3a',T:'#2f8f86',P:'#4a3d55',K:'#22172a'};x.clearRect(0,0,16,24);PROF.forEach((row,j)=>{for(let i=0;i<16;i++){const ch=row[i];if(ch!=='.'){x.fillStyle=C[ch];x.fillRect(i,j,1,1)}}})}
+const INTRO=[
+ "Well, hello there! Welcome to the world of Pocket Wilds!",
+ "I'm Professor Linden. Folks around here call me the Wild Prof, on account of how much time I spend in the tall grass.",
+ "This land is full of creatures we call wilds. So far we know of 51 kinds, spread across 17 types.",
+ "Some people raise wilds as friends. Others train them for battle. Me? I study them, and I could really use a hand.",
+ "Before we go any further, what's your name?",
+ "{n}, is it? That's a fine name!",
+ "Wilds hide in tall grass. Weaken one in battle, then throw a capsule to catch it. Wilds that are tired out are easier to catch.",
+ "Your wilds grow stronger with every battle. Reach level 16 and they evolve, and at level 36 they evolve again!",
+ "If your team gets worn out, head to the rest stop with the red roof. It heals everyone for free and sells supplies.",
+ "Now then, {n}, your own adventure starts today. Pick a partner to take with you!"];
+let ii=0,tyT=null,full='';
+function introPanel(){mode='start';const line=INTRO[ii].replaceAll('{n}',S.name||'Trainer'),ask=ii===4;
+ openPanel(`<div class="prof"><canvas id="profc" width="16" height="24"></canvas><div class="bub"><b>Prof. Linden</b><span id="pt"></span>${ask?`<input id="pname" maxlength="12" autocomplete="off" placeholder="Your name" aria-label="Your name"><div class="err" id="perr"></div>`:''}</div></div><p style="text-align:right;margin-top:12px"><button class="btn" data-next="1">${ii===INTRO.length-1?'Choose a partner':'Next ▶'}</button></p>`);
+ pn.querySelector('.x').style.display='none';drawProf($('profc'));
+ const el=$('pt');full=line;let k=0;clearInterval(tyT);tyT=setInterval(()=>{k+=2;el.textContent=full.slice(0,k);if(k>=full.length){clearInterval(tyT);tyT=null}},28);
+ if(ask){const inp=$('pname');inp.value=S.name||'';inp.addEventListener('input',()=>{$('perr').textContent=''});inp.addEventListener('keydown',e=>{if(e.key==='Enter')introNext()})}}
+function introNext(){if(tyT){clearInterval(tyT);tyT=null;$('pt').textContent=full;return}
+ if(ii===4){const v=$('pname').value.trim();if(!v){$('perr').textContent='Type a name first.';return}S.name=v.slice(0,12);save()}
+ ii++;if(ii>=INTRO.length){starterPanel();return}introPanel()}
+function starterPanel(sel){mode='start';const sp=sel?SP[sel]:null;
+ const line=sp?`Ah, this capsule holds ${sp.name}, a ${sp.type} type wild. Will you choose ${sp.name} as your partner?`:`On the table are three pocket capsules, and each one has a wild sleeping inside. Tap a capsule to take a peek!`;
+ openPanel(`<div class="prof"><canvas id="profc" width="16" height="24"></canvas><div class="bub"><b>Prof. Linden</b>${line}</div></div><div class="st" style="margin-top:14px">`+[3,6,9].map(id=>`<button data-pk="${id}" class="${sel===id?'sel':''}" aria-label="${sel===id?SP[id].name:'Pocket capsule'}">${sel===id?`<canvas data-sp="${id}" width="24" height="24"></canvas>${SP[id].name}<br>${badge(SP[id].type)}`:`<span class="capbig"></span>Capsule`}</button>`).join('')+`</div>`+(sp?`<p style="text-align:center;margin-top:12px"><button class="btn" data-st="${sel}">Yes, choose ${sp.name}</button><button class="btn" data-pk="0">No, look again</button></p>`:''));
+ pn.querySelector('.x').style.display='none';drawProf($('profc'));paintAll()}
+function pickStarter(id){S.party=[mk(id,5)];S.seen[id]=S.caught[id]=1;S.started=true;mode='walk';save();closePanel();say(`Prof. Linden: ${SP[id].name} looks happy to be with you, ${S.name||'Trainer'}! Head into the tall grass and good luck!`,4500)}
 
 document.querySelectorAll('.dp button').forEach(b=>{const d=b.dataset.d.split(',').map(Number);b.addEventListener('pointerdown',e=>{e.preventDefault();held=d;tryMove(d)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{if(held===d)held=null}))});
 const KEYS={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
@@ -390,7 +424,7 @@ function start(d){
  S=(d&&d.party)?migrate(d):(saved&&saved.party?saved:fresh());
  window.claude?.hot?.snapshot?.(()=>S);
  status();
- if(!S.started||!S.party.length)starterPanel();
+ if(!S.started||!S.party.length){ii=0;introPanel()}
  requestAnimationFrame(loop);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
