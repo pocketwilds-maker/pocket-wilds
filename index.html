@@ -100,8 +100,8 @@ header p{margin:6px 0 0;font-size:20px;opacity:.8}
 @media (orientation:landscape) and (min-width:700px) and (max-height:1000px){
 header{padding:6px 12px 0}h1{font-size:26px}header p{display:none}
 .wrap{padding:6px 12px 16px}
-.con{max-width:1400px;display:grid;grid-template-columns:minmax(170px,1fr) auto minmax(170px,1fr);grid-template-areas:'l s r';align-items:center;gap:20px;border-radius:44px;padding:16px 20px}
-.bez{grid-area:s;width:min(62vw,calc((100svh - 150px)*4/3))}
+.con{max-width:1400px;display:grid;grid-template-columns:minmax(200px,1fr) auto minmax(200px,1fr);grid-template-areas:'l s r';align-items:center;gap:20px;border-radius:44px;padding:16px 20px}
+.bez{grid-area:s;width:min(calc(100vw - 540px),calc((100svh - 150px)*4/3))}
 .ctl,#pad{display:contents;margin:0}.dp{grid-area:l;justify-self:center}.ab{grid-area:r;justify-self:center}.bp{grid-area:r;grid-template-columns:minmax(0,1fr);width:100%}
 #pn{border-radius:41px}}
 @media(max-width:420px){header{padding:12px 12px 4px}h1{font-size:32px}header p{font-size:15px}.wrap{padding:6px 6px 20px}.con{padding:12px 12px 20px;border-radius:18px 18px 48px 18px}.dp{grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,54px)}.ab button{min-width:100px}}
