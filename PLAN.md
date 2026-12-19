@@ -19,10 +19,15 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Full sprite redraw: 32px, 1px outline, top-left light, family resemblance, type traits, front+back, idle + attack anim, hand-picked shiny palettes. Review full sheet before release.
 
 ## Session 3 (+4 if needed) – Systems
-- Split stats: HP/Atk/Def/SpA/SpD/Spe. Moves overhaul (~100): power, accuracy, PP, category, effects, status moves; burn/poison/paralysis/sleep/freeze. Ember 45, Tackle 40, etc.
+- Split stats: HP/Atk/Def/SpA/SpD/Spe. Moves overhaul (~100): power, accuracy, PP, category, effects, status moves; burn/poison/paralysis/sleep/freeze. Use ORIGINAL move names (Rush 40, Cinder 45...). Status moves like Growl/Leer must get original names too (e.g. Snarl, Glare).
 - Abilities, held items, berries, status heal items, Repel, Escape Rope.
-- Capsules: Pocket x1, Great x1.5, Ultra x2, Dusk x3 (night/Hollow), Net x3 (water/bug), Quick x4 turn 1, Master (1, story).
+- Capsules (original names, no franchise names): Pocket x1, Sturdy x1.5, Prime x2, Twilight x3 (night/Hollow), Tide x3 (water/bug), Swift x4 turn 1, Apex (always catches, 1, story).
 - Summary screen 4 tabs: Info / Stats / Moves / Memo.
 - Wildkin Storage (PC in Rest Centers), auto-save, move tutors, nicknames, faint switch prompt, forget-move prompt, town map, fast travel, field abilities (cut trees, surf).
 - Day/night cycle, battle weather, eggs/daycare, double battles, trainer rematches.
 - Summit League post-game, Codex rewards (25/50/100%), achievements (e.g. catch all Fire types), trainer card.
+
+## Originality rules (for a possible Roblox release)
+- No names, lines, items, moves, characters or designs copied from the other franchise. Renamed Dec 19: Potion→Tonic, Super Potion→Mega Tonic, Revive→Rally Seed, Great Capsule→Sturdy Capsule, Pocket Comm→Trail Comm, Shiny→Radiant, Tackle→Rush, Ember→Cinder, Gust→Breeze Cut, Bite→Snap, Spark→Static Jab, Night Slash→Shade Slash, Dragon Claw→Drake Talon, Sky Dive→Sky Strike, Frost Bite→Rime Nip. Prof intro rewritten. Juno is no longer the Prof's grandkid (neighbor/lab helper). Nurse wears teal scrubs.
+- Every new Wildkin sprite gets a side-by-side check so none resemble an existing franchise monster.
+- Consider renaming the game away from "Pocket" before a commercial/Roblox release.
