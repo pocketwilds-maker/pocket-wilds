@@ -38,3 +38,13 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - 3D walkable world; Wildkin hidden in tall grass with area-specific spawns (same tables as web version); battles on a separate turn-based screen with our own GUI and sprites; catching via the battle menu only.
 - Avoid patent-risk mechanics: no aim-and-throw capture in the overworld, no real-time creatures fighting while the player moves, no creature mount switching.
 - Rename the game (drop "Pocket") and the Pocket Capsule before release.
+
+## Session 3c status: DONE
+- Physical/special now follow each Wildkin's specialty (higher of Attack or Sp. Atk), 39 physical / 39 special. Summary shows Fighting style.
+- Day/night from the device clock (dawn, day, dusk, night tint). Night-only spawns (Lanternis, Duskprowl, Mothlet in Meadow). Mothlet evolves at night. Twilight Capsule works at night.
+- Weather by area: rain (Lakeshore/Marisport), sun (Meadow/Fernbrook), sandstorm (Ridge/Stonereach), snow (Summit/Galecrest). Rain/sun boost or weaken water/fire; sand/snow chip damage.
+- Double battles; Juno + player vs Stormcaller Duo at the Duskhollow entrance (flag tag1).
+- Daycare in Fernbrook house 2: two Wildkin make an Egg every 200 steps; eggs hatch after 300 steps at Lv 5.
+- Summit League in Galecrest house 2 after the storm: 4 Elites + Champion Aria back to back (flag champ).
+- Warden rematches once per day after the storm, with stronger evolved teams.
+- 31 achievements, Codex rewards at 20/39/78 caught (Radiant Charm at 78), trainer card with play time. Dev menu: time and weather switches.
