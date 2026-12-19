@@ -19,6 +19,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Full sprite redraw: 32px, 1px outline, top-left light, family resemblance, type traits, front+back, idle + attack anim, hand-picked shiny palettes. Review full sheet before release.
 
 ## Session 3 (+4 if needed) – Systems
+(3a DONE Dec 19: 6 stats + new temperaments, 102 original moves w/ power/acc/PP/category/effects, learnsets, stat stages, burn/poison/paralysis/sleep/freeze, priority, faint-switch prompt, forget-move prompt, capsules Sturdy/Tide/Prime/Twilight/Swift/Apex, status cures, 4-tab summary, armored twins at 96px. NEXT 3b: storage PC, nicknames, fast travel, town map, field abilities, abilities, held items/berries, move tutors, Repel/Escape Rope, auto-save. 3c: day/night, weather, eggs, doubles (Juno 2v2), Summit League, achievements, trainer card, Codex rewards, rematches)
 - Split stats: HP/Atk/Def/SpA/SpD/Spe. Moves overhaul (~100): power, accuracy, PP, category, effects, status moves; burn/poison/paralysis/sleep/freeze. Use ORIGINAL move names (Rush 40, Cinder 45...). Status moves like Growl/Leer must get original names too (e.g. Snarl, Glare).
 - Abilities, held items, berries, status heal items, Repel, Escape Rope.
 - Capsules (original names, no franchise names): Pocket x1, Sturdy x1.5, Prime x2, Twilight x3 (night/Hollow), Tide x3 (water/bug), Swift x4 turn 1, Apex (always catches, 1, story).
