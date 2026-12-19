@@ -188,6 +188,7 @@ textarea.code{width:100%;min-height:90px;font:16px/1.2 ui-monospace,monospace;bo
  <div class="tc" id="tc"></div>
 </section>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 {
 const TYPES=['normal','fire','water','grass','electric','ice','fighting','poison','ground','flying','psychic','bug','rock','ghost','dragon','dark','steel'];
@@ -297,7 +298,7 @@ const spr=id=>SPR[id]||(SPR[id]=makeSprite(SP[id]));
 function paint(cv,id,sil){const x=cv.getContext('2d');cv.width=cv.height=24;x.imageSmoothingEnabled=false;x.clearRect(0,0,24,24);x.globalAlpha=SP[id].type==='ghost'&&!sil?.88:1;x.filter=sil?'brightness(0)':'none';x.drawImage(spr(id),0,0);x.filter='none';x.globalAlpha=1}
 
 let S;
-const fresh=()=>({v:3,name:'',started:false,party:[],box:[],capsules:5,potions:3,money:100,map:'town',x:4,y:3,dir:2,rest:{map:'town',x:10,y:7},seen:{},caught:{},uid:1});
+const fresh=()=>({editAt:0,syncedAt:0,v:3,name:'',started:false,party:[],box:[],capsules:5,potions:3,money:100,map:'town',x:4,y:3,dir:2,rest:{map:'town',x:10,y:7},seen:{},caught:{},uid:1});
 const $=i=>document.getElementById(i);
 const cv=$('map'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;
 const msg=$('msg'),pn=$('pn'),bt=$('bt'),bact=$('bact'),pad=$('pad'),banner=$('banner');
@@ -311,7 +312,40 @@ const need=l=>Math.floor(10+l*l*.8);
 const mk=(sid,lvl)=>{const m={uid:S.uid++,sid,lvl,xp:0,hp:0};m.hp=stats(m).hp;return m};
 function moves(m){const s=SP[m.sid],L=[['normal',0],[s.type,0]];if(m.lvl>=7)L.push([s.cov,0]);if(m.lvl>=12)L.push([s.type,1]);if(m.lvl>=26)L.push([s.cov,1]);if(m.lvl>=40)L.push([s.type,2]);const seen=new Set();return L.filter(k=>{const id=k.join();if(seen.has(id))return false;seen.add(id);return true}).slice(-4).map(([t,i])=>({t,n:MV[t][i][0],p:MV[t][i][1]}))}
 const lead=()=>S.party.find(m=>m.hp>0);
-let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('pocketwilds2',JSON.stringify(S))}catch(e){}},200)}
+let saveT;function save(edit=true){if(edit)S.editAt=Date.now();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('pocketwilds2',JSON.stringify(S))}catch(e){}},200);if(edit&&user&&cloudReady){clearTimeout(cloudT);cloudT=setTimeout(cloudPush,4000)}}
+const SB_URL='https://ciorciprbaesvgiwqlwe.supabase.co',SB_KEY='sb_publishable_5PIpuIXxOdn_Zt2EB124cQ_nkUFdF4l';
+let sb=null,user=null,cloudT=null,cloudReady=false,cloudErr='';
+try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'implicit',persistSession:true,detectSessionInUrl:true,autoRefreshToken:true}})}catch(e){sb=null}
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function cloudPush(){if(!sb||!user||!S.started)return;clearTimeout(cloudT);S.syncedAt=Date.now();try{localStorage.setItem('pocketwilds2',JSON.stringify(S))}catch(e){}const{error}=await sb.from('saves').upsert({user_id:user.id,data:S,updated_at:new Date(S.syncedAt).toISOString()});cloudErr=error?error.message:''}
+function applySave(n){S=n;save(false);window.claude?.hot?.snapshot?.(()=>S);if(B)endBattle();mode='walk';closePanel();status();showBanner()}
+const sumOf=o=>{const l=o.party&&o.party[0];return`${esc(o.name||'Trainer')}, ${l?esc(SP[l.sid].name)+' Lv'+l.lvl:'no team'}, codex ${Object.keys(o.caught||{}).length}/51`};
+async function syncOnSignIn(){if(!sb||!user)return;try{if(location.hash.includes('access_token'))history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ const{data,error}=await sb.from('saves').select('data,updated_at').eq('user_id',user.id).maybeSingle();
+ if(error){cloudErr=error.message;say("Signed in, but the cloud save couldn't be reached. Your progress is still saved on this device.",4000);return}
+ if(!data||!data.data||!data.data.party){cloudReady=true;if(S.started){await cloudPush();say('Signed in! Your progress now saves to the cloud.',3000)}return}
+ const c=migrate(data.data),cu=Date.parse(data.updated_at)||0,ls=S.syncedAt||0,le=S.editAt||0;
+ c.syncedAt=cu;
+ if(!S.started||!S.party.length){cloudReady=true;applySave(c);say(`Welcome back, ${c.name||'Trainer'}! Your cloud save is loaded.`,3500);return}
+ if(cu<=ls+2000){cloudReady=true;await cloudPush();return}
+ if(le<=ls+2000){cloudReady=true;applySave(c);say('Loaded your latest progress from the cloud.',3000);return}
+ openPanel(`<h2>Which save should we keep?</h2><p>Your cloud save and this device's save are different.</p><button class="btn" data-keep="cloud">Cloud: ${sumOf(c)}</button><br><button class="btn" data-keep="here">This device: ${sumOf(S)}</button>`);pn.querySelector('.x').style.display='none';mode='start';pendingCloud=c}
+let pendingCloud=null;
+async function keepSave(k){cloudReady=true;if(k==='cloud'&&pendingCloud){applySave(pendingCloud)}else{mode='walk';closePanel()}pendingCloud=null;await cloudPush();say('Your save is synced to the cloud.',2500)}
+if(sb)sb.auth.onAuthStateChange((ev,session)=>{const u=session&&session.user||null;if(u&&(!user||user.id!==u.id)){user=u;cloudReady=false;setTimeout(syncOnSignIn,0)}else if(!u){user=null;cloudReady=false}});
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&user&&cloudReady)cloudPush()});
+function accountPanel(fromIntro){
+ let h=`<h2>Cloud save</h2>`;
+ if(!sb)h+=`<p>Cloud saves only work on the Pocket Wilds website: pocketwilds-maker.github.io/pocket-wilds</p>`;
+ else if(user)h+=`<p>Signed in as <b>${esc(user.email||'')}</b>. Your progress saves to the cloud automatically, so you can sign in on any device and keep playing.</p>${cloudErr?`<div class="err">Last cloud save failed: ${esc(cloudErr)}</div>`:''}<button class="btn" data-push="1">Save to cloud now</button><button class="btn" data-out="1">Sign out</button><div class="ok" id="amsg"></div>`;
+ else h+=`<p>Sign in with your email to save your progress online and continue on any device. No password needed: we email you a sign-in link.</p><input id="email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email" style="font:inherit;font-size:22px;width:100%;max-width:340px;min-height:46px;border:3px solid #22172a;border-radius:10px;padding:4px 10px;background:#fff;color:#22172a"><div class="err" id="aerr"></div><button class="btn" data-mail="1" style="margin-top:8px">Email me a sign-in link</button><div class="ok" id="amsg"></div>`;
+ if(fromIntro)h+=`<p style="margin-top:14px"><button class="btn" data-back="1">◀ Back</button></p>`;
+ openPanel(h);if(fromIntro)pn.querySelector('.x').style.display='none';
+ const em=$('email');if(em){em.addEventListener('input',()=>{$('aerr').textContent=''});em.addEventListener('keydown',e=>{if(e.key==='Enter')sendLink()})}}
+async function sendLink(){const v=$('email').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){$('aerr').textContent='Enter a valid email address.';return}
+ $('amsg').textContent='Sending...';const{error}=await sb.auth.signInWithOtp({email:v,options:{emailRedirectTo:location.origin+location.pathname}});
+ if(error){$('amsg').textContent='';$('aerr').textContent=/rate|seconds|limit/i.test(error.message)?'Too many emails sent. Wait a few minutes and try again.':'Could not send the email: '+error.message;return}
+ $('amsg').textContent='Check your email for a sign-in link and open it on this device. It may take a minute, and check spam too.'}
 
 function say(t,ms=1100){return new Promise(res=>{msg.style.display='block';msg.textContent=t;msg.classList.add('wait');let done=false;const f=()=>{if(done)return;done=true;msg.classList.remove('wait');msg.removeEventListener('pointerdown',f);res()};msg.addEventListener('pointerdown',f);setTimeout(f,ms)})}
 const hideMsg=()=>{msg.style.display='none'};
@@ -436,7 +470,7 @@ bact.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.di
 function openPanel(h){pn.innerHTML=`<button class="x" data-x aria-label="Close">✕</button>`+h;pn.style.display='block';pn.scrollTop=0;held=null}
 function closePanel(){pn.style.display='none';if(mode==='walk')status()}
 pn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.x!==undefined){if(mode==='start')return;closePanel();return}
- if(d.next)introNext();if(d.pk)starterPanel(+d.pk||null);if(d.st)pickStarter(+d.st);if(d.lead)setLead(+d.lead);if(d.box)fromBox(+d.box);if(d.buy)buy(d.buy);if(d.heal)healParty();if(d.ng)newGamePanel();if(d.ngy)newGame();if(d.cp)copySave();if(d.ld)loadSave()});
+ if(d.next)introNext();if(d.pk)starterPanel(+d.pk||null);if(d.st)pickStarter(+d.st);if(d.lead)setLead(+d.lead);if(d.box)fromBox(+d.box);if(d.buy)buy(d.buy);if(d.heal)healParty();if(d.ng)newGamePanel();if(d.ngy)newGame();if(d.cp)copySave();if(d.ld)loadSave();if(d.acct)accountPanel(false);if(d.acin)accountPanel(true);if(d.back){introPanel()}if(d.mail)sendLink();if(d.out){sb.auth.signOut().then(()=>{user=null;cloudReady=false;accountPanel(false)})}if(d.push){cloudReady=true;cloudPush().then(()=>{const m=$('amsg');if(m)m.textContent=cloudErr?'':'Saved to the cloud.';if(cloudErr)accountPanel(false)})}if(d.keep)keepSave(d.keep)});
 function rowHTML(m,attr){const s=stats(m),sp=SP[m.sid];return`<button class="row" ${attr}><canvas data-sp="${m.sid}" width="24" height="24"></canvas><span class="t"><b>${sp.name}</b> Lv${m.lvl} ${badge(sp.type)}<span class="bar" style="display:block"><i style="width:${m.hp/s.hp*100}%"></i></span><small>${m.hp}/${s.hp} HP · ${moves(m).map(x=>x.n).join(', ')}${sp.evo<2?` · evolves at ${EVO[sp.evo]}`:''}</small></span></button>`}
 const paintAll=()=>pn.querySelectorAll('canvas[data-sp]').forEach(c=>paint(c,+c.dataset.sp,c.dataset.sil==='1'));
 function teamPanel(inBattle){
@@ -447,7 +481,8 @@ async function setLead(i){const m=S.party[i];
 function fromBox(i){const m=S.box[i];if(S.party.length<6){S.box.splice(i,1);S.party.push(m)}else{S.box[i]=S.party[5];S.party[5]=m}save();teamPanel(false)}
 function dexPanel(){const c=Object.keys(S.caught).length,s=Object.keys(S.seen).length;openPanel(`<h2>Codex</h2><p>Caught ${c} of ${SP.length} Wildkin · seen ${s}</p><div class="dex">`+SP.map(sp=>{const k=S.caught[sp.id],v=S.seen[sp.id],w=whereFound(sp.id);return`<div>${v?`<canvas data-sp="${sp.id}" data-sil="${k?0:1}" width="24" height="24"></canvas>`:`<div style="height:72px;line-height:72px;border:0;font-size:28px">?</div>`}#${String(sp.id+1).padStart(2,'0')} ${v?sp.name:'—'}<br>${badge(sp.type)}${v?`<small>${sp.evo<2?`Evolves at ${EVO[sp.evo]}. `:''}${w.length?'Found on '+w.join(', '):'Evolve to get it'}</small>`:''}</div>`}).join('')+`</div>`);paintAll()}
 function bagPanel(){const l=S.party[0];openPanel(`<h2>Bag</h2><p>$${S.money} · Capsules ×${S.capsules} · Potions ×${S.potions}</p>${S.potions&&l?`<button class="btn" data-heal="1">Use potion on ${SP[l.sid].name}</button>`:''}<p>Pocket capsules catch wild Wildkin. Weaken them first for a better chance. Rest stops (red roofs) heal your team and sell supplies.</p>
- <h3>Move your save to another device</h3><p>Copy your save code here, then paste it into the Bag on your other device.</p><button class="btn" data-cp="1">Copy save code</button><textarea class="code off" id="ocode" readonly aria-label="Your save code"></textarea><div class="ok" id="cmsg"></div>
+ <h3>Cloud save</h3><p>${user?'Signed in. Progress saves to the cloud automatically.':'Sign in to save online and play on any device.'}</p><button class="btn" data-acct="1">${user?'Cloud save settings':'Sign in to save online'}</button>
+ <h3>Move your save with a code</h3><p>Copy your save code here, then paste it into the Bag on your other device.</p><button class="btn" data-cp="1">Copy save code</button><textarea class="code off" id="ocode" readonly aria-label="Your save code"></textarea><div class="ok" id="cmsg"></div>
  <p style="margin-top:12px">Got a code from another device? Paste it here:</p><textarea class="code" id="lcode" aria-label="Paste a save code"></textarea><div class="err" id="lerr"></div><button class="btn" data-ld="1">Load save code</button>
  <h3>Start over</h3><button class="btn" data-ng="1">New game</button>`);
  const lc=$('lcode');lc.addEventListener('input',()=>{$('lerr').textContent=''})}
@@ -476,7 +511,7 @@ const INTRO=[
 const ASK=4;
 let ii=0,tyT=null,full='';
 function introPanel(){mode='start';const line=INTRO[ii].replaceAll('{n}',S.name||'Trainer'),ask=ii===ASK;
- openPanel(`<div class="prof"><canvas id="profc" width="16" height="24"></canvas><div class="bub"><b>Prof. Linden</b><span id="pt"></span>${ask?`<input id="pname" maxlength="12" autocomplete="off" placeholder="Your name" aria-label="Your name"><div class="err" id="perr"></div>`:''}</div></div><p style="text-align:right;margin-top:12px"><button class="btn" data-next="1">${ii===INTRO.length-1?'Choose a partner':'Next ▶'}</button></p>`);
+ openPanel(`<div class="prof"><canvas id="profc" width="16" height="24"></canvas><div class="bub"><b>Prof. Linden</b><span id="pt"></span>${ask?`<input id="pname" maxlength="12" autocomplete="off" placeholder="Your name" aria-label="Your name"><div class="err" id="perr"></div>`:''}</div></div><p style="text-align:right;margin-top:12px">${ii===0&&sb?'<button class="btn" data-acin="1">I have a cloud save</button>':''}<button class="btn" data-next="1">${ii===INTRO.length-1?'Choose a partner':'Next ▶'}</button></p>`);
  pn.querySelector('.x').style.display='none';drawProf($('profc'));
  const el=$('pt');full=line;let k=0;clearInterval(tyT);tyT=setInterval(()=>{k+=2;el.textContent=full.slice(0,k);if(k>=full.length){clearInterval(tyT);tyT=null}},28);
  if(ask){const inp=$('pname');inp.value=S.name||'';inp.addEventListener('input',()=>{$('perr').textContent=''});inp.addEventListener('keydown',e=>{if(e.key==='Enter')introNext()})}}
