@@ -292,13 +292,13 @@ function makeSprite(sp,back,shiny){
  const ft=sp.ft||[t],has=k=>ft.includes(k);let base=leg?'#36b8ad':(sp.col?sp.col[0]:TC[t]);base=hue>0?mix(base,'#ffffff',hue):mix(base,'#000000',-hue);if(e&&!leg)base=mix(base,'#000000',e*.07);
  let a0=leg?'#ffd166':(sp.col?sp.col[1]:ACC[t][0]),a1=leg?'#fff3b0':(sp.col?sp.col[2]:ACC[t][1]);
  if(shiny){base=hueShift(base,leg?140:(has('normal')||has('steel')||has('rock')||has('ground')?200:150));if(has('normal')||has('steel'))base=mix(base,'#d9b3ff',.45);a0=hueShift(a0,120);a1=hueShift(a1,120)}
- const ramp=c=>[mix(c,'#ffffff',.38),c,mix(c,'#000000',.24),mix(c,'#1a1024',.52)];
+ const ramp=c=>[mix(mix(c,'#fff4d6',.42),'#ffffff',.08),c,mix(c,'#3b2a6e',.3),mix(c,'#170f2e',.6)];
  const RB=ramp(base),RL=ramp(mix(base,'#ffffff',.62)),A0=ramp(a0),A1=ramp(a1),BONE=ramp('#efe6d2'),DK=ramp('#3a3040'),PINK=ramp('#ff9fb5'),YEL=ramp('#ffcf3d'),RED=ramp('#ff5a4f'),GRY=ramp('#8f8a80'),WHT=ramp('#f6f3ec');
  const K='#1a1024',W='#ffffff';
  const idx=(x,y)=>y*G+x;
  const P=(x,y,c)=>{x=Math.floor(x);y=Math.floor(y);if(x>=0&&x<G&&y>=0&&y<G)pix[idx(x,y)]=c};
  const P2=(x,y,c)=>{P(x,y,c);P(31-Math.floor(x),y,c)};
- function E(cx,cy,rx,ry,R,o={}){if(rx<.5||ry<.5)return;const x0=Math.max(0,Math.floor(cx-rx)),x1=Math.min(G-1,Math.ceil(cx+rx)),y0=Math.max(0,Math.floor(cy-ry)),y1=Math.min(G-1,Math.ceil(cy+ry));for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const dx=(x+.5-cx)/rx,dy=(y+.5-cy)/ry,d=dx*dx+dy*dy;if(d>1)continue;const i=idx(x,y);if(o.under&&pix[i])continue;if(o.over&&!pix[i])continue;let tn;if(o.flat!=null)tn=o.flat;else{const l=-(dx*.55+dy*.8);tn=l>.42?0:l>-.18?1:l>-.62?2:3}if(o.rim&&d>.8&&pix[i])tn=3;pix[i]=R[tn]}}
+ function E(cx,cy,rx,ry,R,o={}){if(rx<.5||ry<.5)return;const x0=Math.max(0,Math.floor(cx-rx)),x1=Math.min(G-1,Math.ceil(cx+rx)),y0=Math.max(0,Math.floor(cy-ry)),y1=Math.min(G-1,Math.ceil(cy+ry));for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const dx=(x+.5-cx)/rx,dy=(y+.5-cy)/ry,d=dx*dx+dy*dy;if(d>1)continue;const i=idx(x,y);if(o.under&&pix[i])continue;if(o.over&&!pix[i])continue;let tn;if(o.flat!=null)tn=o.flat;else{const l=-(dx*.55+dy*.8)+(((x^y)&1)?.07:-.07);tn=l>.42?0:l>-.18?1:l>-.62?2:3}if(o.rim&&d>.8&&pix[i])tn=3;pix[i]=R[tn]}}
  const E2=(cx,cy,rx,ry,R,o)=>{E(cx,cy,rx,ry,R,o);E(32-cx,cy,rx,ry,R,o)};
  function Tri(ax,ay,bx,by,cx,cy,R,o={}){const x0=Math.max(0,Math.floor(Math.min(ax,bx,cx))),x1=Math.min(G-1,Math.ceil(Math.max(ax,bx,cx))),y0=Math.max(0,Math.floor(Math.min(ay,by,cy))),y1=Math.min(G-1,Math.ceil(Math.max(ay,by,cy)));const ar=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);if(Math.abs(ar)<.01)return;for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const px=x+.5,py=y+.5;const w0=((bx-px)*(cy-py)-(by-py)*(cx-px))/ar,w1=((cx-px)*(ay-py)-(cy-py)*(ax-px))/ar,w2=1-w0-w1;if(w0<-.02||w1<-.02||w2<-.02)continue;const i=idx(x,y);if(o.under&&pix[i])continue;if(o.over&&!pix[i])continue;const tt=(py-y0)/Math.max(1,y1-y0+1);pix[i]=R[o.flat!=null?o.flat:tt<.3?0:tt<.72?1:2]}}
  const T2=(ax,ay,bx,by,cx,cy,R,o)=>{Tri(ax,ay,bx,by,cx,cy,R,o);Tri(32-ax,ay,32-bx,by,32-cx,cy,R,o)};
@@ -373,28 +373,43 @@ function makeSprite(sp,back,shiny){
  if(has('ghost')&&e===2)T2(16+2*s,top+1.5*s,16+5*s,top+2*s,16+4*s,top-3.6*s,A0);
  if(leg){T2(16+1*s,top+1.6*s,16+3*s,top+1.6*s,16+2.4*s,top-3.6*s,A0);Tri(16-1*s,top+1.6*s,16+1*s,top+1.6*s,16,top-5*s,A0)}
  if(has('fighting')){const by=(plan==='biped'?hy-hry*.45:ty-trY*.6);E(16,by,(plan==='biped'?hrx:trx)+.6,1.1*s,A1,{over:true,flat:1});Tri(16+hrx*.7,by,16+hrx+1,by+1,16+hrx+4*s,by+4*s,A1)}
+ // final-form details
+ if(e===2&&!leg){
+  if((plan==='biped'||plan==='quad')&&['fire','normal','dark','fighting','ground','electric','dragon'].some(has)){const MC=has('fire')||has('electric')?A0:RB;for(let k=0;k<=6;k++){const a=Math.PI*(1+k/6),c1=Math.cos(a),s1=Math.sin(a),bx=16+c1*hrx*.8,by=hy+s1*hry*.8,tx2=16+c1*(hrx+4*s),ty2=hy+s1*(hry+4*s),px=-s1*1.7*s,py=c1*1.7*s;Tri(bx-px,by-py,bx+px,by+py,tx2,ty2,MC,{under:true})}}
+  if(plan==='biped'||plan==='quad')E2(16+trx*.8,ty-trY*.5,2.4*s,1.9*s,A0,{rim:true});
+  if(!back){const cy0=ty-trY*(plan==='blob'||plan==='float'?.02:.15);Tri(16-2.4*s,cy0,16+2.4*s,cy0,16,cy0+3.8*s,A0,{over:true,flat:1});Tri(16-1.2*s,cy0+.4,16+1.2*s,cy0+.4,16,cy0+2*s,A1,{over:true,flat:0})}
+ }
+ if(e>=1&&!leg&&(plan==='biped'||plan==='float'))E2(16+trx+.4*s,ty+.6*s,2.4*s,.8*s,A0,{over:true,flat:1});
+ // shine
+ if(!back&&!leg){const sx=(plan==='blob'||plan==='float')?16-trx*.42:16-hrx*.42,sy=(plan==='blob'||plan==='float')?ty-trY*.62:hy-hry*.58,i0=idx(Math.round(sx),Math.round(sy));if(pix[i0]){P(sx,sy,mix(RB[0],'#ffffff',.65));P(sx+1,sy,mix(RB[0],'#ffffff',.3));P(sx,sy+1,mix(RB[0],'#ffffff',.3))}}
  // face
  if(!back){
   const fy=(plan==='blob'||plan==='float')?ty-trY*.45:hy,fry=(plan==='blob'||plan==='float')?7*s:hry,frx=(plan==='blob'||plan==='float')?8*s:hrx;
   const ex=Math.max(2.2,frx*.44),ey=fy+fry*.02;
   const lx=Math.round(16-ex)-1,y0=Math.round(ey)-1;
   const iris=leg?'#ffb000':has('dark')?'#ff3b3b':has('ghost')?'#ffe066':mix(base,K,.55);
-  const style=e===2&&!leg?'fierce':['big','round','happy'][eyeS];
+  const fh=hash((sp.fam||sp.name)+'face'),FIERCE=has('dark')||has('dragon')||has('fighting'),b3=['big','round','happy','sleepy','calm'][fh%5];
+  const style=leg?'sharp':e===2?(FIERCE?'fierce':{big:'sharp',round:'determined',happy:'sharp',sleepy:'calm',calm:'determined'}[b3]):e===1&&b3==='happy'?'round':b3;
+  const mouth=leg?'line':FIERCE&&e>0?'fang':['smile','open','cat','line','smile'][(fh>>3)%5];
   if(has('normal')&&blush)E2(16+frx*.62,fy+fry*.42,1.5*s,1.3*s,PINK,{flat:1,over:true});
   if(has('electric'))for(let k=0;k<2+e;k++){const a=k*2.1+.4;Ln(16+Math.cos(a)*trx*.5,ty+Math.sin(a)*trY*.4,16+Math.cos(a)*trx*.5+2*s,ty+Math.sin(a)*trY*.4+1,'#fff6a8')}
   if(style==='big'){P2(lx,y0,K);P2(lx+1,y0,K);P2(lx,y0+1,W);P2(lx+1,y0+1,K);P2(lx,y0+2,K);P2(lx+1,y0+2,iris)}
   else if(style==='round'){P2(lx,y0,W);P2(lx+1,y0,K);P2(lx,y0+1,K);P2(lx+1,y0+1,iris)}
   else if(style==='happy'){P2(lx-1,y0+1,K);P2(lx,y0,K);P2(lx+1,y0+1,K)}
+  else if(style==='sleepy'){P2(lx-1,y0,K);P2(lx,y0,K);P2(lx+1,y0,K);P2(lx,y0+1,iris);P2(lx+1,y0+1,iris)}
+  else if(style==='calm'){P2(lx,y0,K);P2(lx+1,y0,K);P2(lx,y0+1,W);P2(lx+1,y0+1,iris)}
+  else if(style==='sharp'||style==='determined'){P2(lx-1,y0,K);P2(lx,y0,K);P2(lx+1,y0,K);P2(lx+2,y0,K);P2(lx,y0+1,W);P2(lx+1,y0+1,iris);if(style==='determined'){P2(lx-1,y0-2,K);P2(lx,y0-2,K);P2(lx+1,y0-2,K)}}
   else{P2(lx-1,y0-1,K);P2(lx,y0-1,K);P2(lx,y0,K);P2(lx+1,y0,K);P2(lx,y0+1,iris);P2(lx+1,y0+1,K)}
-  if(e===1&&style!=='fierce'){P2(lx-1,y0-1,K);P2(lx,y0-2,K)}
+  if(e===1&&style==='big'){P2(lx-1,y0-1,K)}
+  if(e>=1&&!leg){const cx=Math.round(16-frx*.86),cy=Math.round(fy+fry*.28);P2(cx,cy,A0[2]);P2(cx+1,cy+1,A0[2])}
   if(blush&&!has('normal'))P2(lx-1,y0+3,PINK[1]);
   const my=Math.round(fy+fry*.5);
   if(has('flying'))Tri(16-1.9*s,fy+fry*.18,16+1.9*s,fy+fry*.18,16,fy+fry*.7,YEL);
-  else{P2(15,my,K);if(e>0){P2(14,my-1,K)}if(e===2||has('dark'))P2(14,my+1,W);if(has('bug')&&e>0)T2(16+2*s,my,16+3.6*s,my,16+1.6*s,my+3*s,BONE)}
+  else{if(mouth==='line')P2(15,my,K);else if(mouth==='open'){P2(15,my,K);P2(15,my+1,PINK[1])}else if(mouth==='cat'){P2(13,my-1,K);P2(14,my,K);P2(15,my-1,K)}else{P2(15,my,K);P2(14,my-1,K);if(mouth==='fang')P2(14,my+1,W)}if(has('bug')&&e>0)T2(16+2*s,my,16+3.6*s,my,16+1.6*s,my+3*s,BONE)}
   if(has('psychic'))E(16,fy-fry*.58,1.4*s,1.4*s,A1,{flat:1});
  }
  // outline
- const out=[];for(let y=0;y<G;y++)for(let x=0;x<G;x++){if(pix[idx(x,y)])continue;let c=null;for(const[a,b]of[[0,1],[1,0],[-1,0],[0,-1]]){const xx=x+a,yy=y+b;if(xx<0||yy<0||xx>=G||yy>=G)continue;const v=pix[idx(xx,yy)];if(v){c=v;break}}if(c)out.push([x,y,mix(c,'#120a18',.74)])}
+ const out=[];for(let y=0;y<G;y++)for(let x=0;x<G;x++){if(pix[idx(x,y)])continue;let c=null,lit=false;for(const[a,b]of[[0,1],[1,0],[-1,0],[0,-1]]){const xx=x+a,yy=y+b;if(xx<0||yy<0||xx>=G||yy>=G)continue;const v=pix[idx(xx,yy)];if(v){c=v;lit=(a===1||b===1);break}}if(c)out.push([x,y,mix(c,'#120a18',lit?.56:.8)])}
  out.forEach(([x,y,c])=>pix[idx(x,y)]=c);
  const cnv=document.createElement('canvas');cnv.width=cnv.height=G;const cx=cnv.getContext('2d');
  for(let y=0;y<G;y++)for(let x=0;x<G;x++){const v=pix[idx(x,y)];if(v){cx.fillStyle=v;cx.fillRect(x,y,1,1)}}
