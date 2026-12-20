@@ -52,3 +52,9 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 ## Renamed to Galewild (Dec 20, 2026)
 - Game title is now Galewild; the starter capsule is the Kin Capsule. Save keys (pocketwilds2) and repo name kept so nobody loses progress.
 - Domain: galewild.com (registry check said not found on Dec 20; buy at Cloudflare or Porkbun). Still to do before Roblox: trademark search, Roblox name search, lawyer review.
+
+## Polish pass (Dec 20, 2026)
+- Balance: trail trainers now give XP, so mid-game bosses went up: Marina ace 19, Stormcaller Captain 19, Basalt ace 27, Juno (Stonereach) 28, Nyx ace 34, Vex (Duskhollow) 35. Simulated team of 3 stays 1-4 levels ahead; early game kept gentle.
+- Weather message once per area (chip still shows), night tint lighter (.30), tidier double-battle cards.
+- Home Screen app: manifest.webmanifest + icons (Vaelstrix), iPhone tip on first full-screen tap.
+- Dev menu: battle/add any Wildkin, win battle, fill Codex, reset trainers, instant egg, map problem scanner.
