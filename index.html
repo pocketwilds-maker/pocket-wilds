@@ -96,6 +96,18 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #title .tb{position:relative;display:flex;gap:3cqw}
 #title button{min-height:44px;font-size:max(15px,3.8cqw);font-weight:700;padding:1.2cqh 5cqw;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff}
 #title button#tNew{background:var(--gold);color:#1a1330;border-color:var(--gold)}
+#fsb{position:absolute;left:2.4%;bottom:3%;pointer-events:auto;padding:.5cqh 1.8cqw;border-radius:999px;color:#fff;font-size:clamp(11px,2.4cqw,14px);border:1px solid rgba(255,255,255,.18)}
+#scr[data-m=battle] #fsb{display:none}
+#joy{position:absolute;width:22cqw;height:22cqw;max-width:130px;max-height:130px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);translate:-50% -50%;display:none;pointer-events:none;z-index:5}
+#joy i{position:absolute;left:50%;top:50%;width:42%;height:42%;border-radius:50%;background:rgba(255,255,255,.45);translate:-50% -50%}
+#joy.on{display:block}
+.dp,.scr{touch-action:none}
+html.fs,html.fs body{overflow:hidden;overscroll-behavior:none;height:100%}
+html.fs body{position:fixed;inset:0;touch-action:none}
+html.fs .top,html.fs .ref,html.fs #stat{display:none!important}
+html.fs .game{padding-top:6px}
+html.fs .stage{width:min(100%,calc((100svh - 220px)*4/3))}
+@media (orientation:landscape){html.fs .stage{width:min(calc(100vw - 440px),calc((100svh - 16px)*4/3))}}
 #stat{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:8px}
 </style>
 <div class="top"><h1>Pocket Wilds</h1><span>The storm over the Summit</span></div>
@@ -104,7 +116,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <div class="scr" id="scr" data-m="title">
    <canvas id="map" width="256" height="192"></canvas>
    <canvas id="amb" width="768" height="576"></canvas>
-   <div class="hud"><div id="loc" class="glass">Linden Town</div><button id="mv" class="glass" aria-label="Movement mode">Walk</button><div id="svt" class="glass" aria-hidden="true">Saved ✓</div><div id="achT" class="glass" aria-live="polite"></div><div id="party" class="glass"></div></div>
+   <div class="hud"><div id="loc" class="glass">Linden Town</div><button id="mv" class="glass" aria-label="Movement mode">Walk</button><button id="fsb" class="glass" aria-label="Full screen">⛶ Full screen</button><div id="joy" aria-hidden="true"><i></i></div><div id="svt" class="glass" aria-hidden="true">Saved ✓</div><div id="achT" class="glass" aria-live="polite"></div><div id="party" class="glass"></div></div>
    <div id="banner" class="glass" aria-live="polite"></div>
    <div id="bt">
     <canvas id="bbg" width="640" height="480"></canvas>
@@ -1375,14 +1387,33 @@ function pickStarter(id){S.party=[mk(id,5)];S.starter=id;S.seen[id]=S.caught[id]
  setTimeout(async()=>{mode='talk';await say(`You received ${SP[id].name}!`,1800);const j=WORLD.lab.ents.find(e=>e.id==='junoLab');interact(j)},300)}
 function ending(caught){mode='ending';const n=esc(S.name||'Trainer');playMusic('title');openPanel(`<div class="prof"><canvas id="profc" width="16" height="24"></canvas><div class="bub"><b>Prof. Linden</b>${n}, you did it! The storm over the Summit has cleared, and the Wildkin are calm again.<br><br>${caught?'And Vaelshade is calm at last. It chose to travel with you!':'Vaelshade has flown off, calm at last. Maybe one day you will meet it again.'}<br><br>And there's more: people say the real Vaelstrix has been seen gliding over the trails. And something ancient is resting on Summit Peak...<br><br>Vex and the Stormcallers have disbanded, and Juno says she's proud to call you her rival. There's still more out there. Can you fill the whole Codex?</div></div><p class="end">The End... for now</p>`);drawProf($('profc'));save();goalUpdated()}
 function newGamePanel(){openPanel(head('Start a new game?','This erases your current save on this device, including your team and Codex. It cannot be undone.')+`<button class="btn danger" data-ngy="1">Yes, erase and start over</button><button class="btn" data-ngcancel="1">Keep my game</button>`);if(mode==='title')pn.querySelector('.x').style.display='none'}
-function newGame(){try{localStorage.removeItem('pocketwilds2');localStorage.removeItem('pocketwilds1')}catch(e){}S=fresh();window.claude?.hot?.snapshot?.(()=>S);try{history.replaceState(null,'',location.pathname)}catch(e){}if(B)endBattle();closePanel();hideTitle();mode='walk';onEnter();status();setTimeout(()=>{mode='talk';talk(["...","You wake up in your room in Linden Town. Today feels different.","(Walk with the arrow keys or the pad. Walk into people to talk to them.)"]).then(()=>{mode='walk';hideMsg()})},400)}
+function newGame(){try{localStorage.removeItem('pocketwilds2');localStorage.removeItem('pocketwilds1')}catch(e){}S=fresh();window.claude?.hot?.snapshot?.(()=>S);try{history.replaceState(null,'',location.pathname)}catch(e){}if(B)endBattle();closePanel();hideTitle();mode='walk';onEnter();status();setTimeout(()=>{mode='talk';talk(["...","You wake up in your room in Linden Town. Today feels different.","(Walk with the arrow keys or the pad, or drag your finger on the screen. Walk into people to talk to them.)"]).then(()=>{mode='walk';hideMsg()})},400)}
 // ---------- title ----------
 function showTitle(){mode='title';scr.dataset.m='title';title.classList.remove('off');pad.classList.add('off');$('tCont').classList.toggle('off',!(S.started&&S.party.length)&&!S.flags.mom);$('tNew').textContent=S.started||S.flags.mom?'New game':'Start';[['tp1',3],['tp2',6],['tp3',9]].forEach(([i,id])=>paint($(i),id))}
 function hideTitle(){title.classList.add('off');scr.dataset.m='walk';if(!B)pad.classList.remove('off')}
 $('tCont').onclick=()=>{audioInit();hideTitle();mode='walk';onEnter();if(/[?&]newgame/.test(location.search))newGamePanel()};
 $('tNew').onclick=()=>{audioInit();if(S.started||S.flags.mom)newGamePanel();else newGame()};
 // ---------- input ----------
-document.querySelectorAll('.dp button').forEach(b=>{const d=b.dataset.d.split(',').map(Number);b.addEventListener('pointerdown',e=>{e.preventDefault();held=d;tryMove(d)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{if(held===d)held=null}))});
+const dirOf=(dx,dy,dead)=>Math.hypot(dx,dy)<dead?null:Math.abs(dx)>Math.abs(dy)?[Math.sign(dx),0]:[0,Math.sign(dy)];
+function steer(d){if(!d){held=null;return}if(held&&held[0]===d[0]&&held[1]===d[1])return;held=d;if(mode==='walk')tryMove(d)}
+{const dp=document.querySelector('.dp');let pid=null;const go=e=>{const r=dp.getBoundingClientRect();steer(dirOf(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2),r.width*.12))};
+ dp.addEventListener('pointerdown',e=>{e.preventDefault();pid=e.pointerId;try{dp.setPointerCapture(pid)}catch(_){}audioInit();go(e)});
+ dp.addEventListener('pointermove',e=>{if(e.pointerId===pid){e.preventDefault();go(e)}});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>dp.addEventListener(ev,e=>{if(e.pointerId===pid){pid=null;held=null}}))}
+{const sc=$('scr'),joy=$('joy'),knob=joy.firstChild;let pid=null,ox=0,oy=0;
+ sc.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||mode!=='walk'||e.target.closest('button,#pn,.card'))return;e.preventDefault();pid=e.pointerId;try{sc.setPointerCapture(pid)}catch(_){}const r=sc.getBoundingClientRect();ox=e.clientX;oy=e.clientY;joy.style.left=(ox-r.left)+'px';joy.style.top=(oy-r.top)+'px';knob.style.translate='-50% -50%';joy.classList.add('on')});
+ sc.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;e.preventDefault();const dx=e.clientX-ox,dy=e.clientY-oy,R=joy.offsetWidth/2||50,k=Math.min(1,R/(Math.hypot(dx,dy)||1));knob.style.translate=`calc(-50% + ${dx*k}px) calc(-50% + ${dy*k}px)`;steer(dirOf(dx,dy,R*.25))});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>sc.addEventListener(ev,e=>{if(e.pointerId!==pid)return;pid=null;held=null;joy.classList.remove('on')}))}
+// full screen
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function setFS(on){document.documentElement.classList.toggle('fs',on);$('fsb').textContent=on?'✕ Exit':'⛶ Full screen';try{localStorage.setItem('pw_fs',on?1:0)}catch(_){}scrollTo(0,0)}
+$('fsb').addEventListener('click',async e=>{e.stopPropagation();sfx('click');const on=!document.documentElement.classList.contains('fs');const de=document.documentElement;
+ if(on){try{if(de.requestFullscreen)await de.requestFullscreen({navigationUI:'hide'});else if(de.webkitRequestFullscreen)de.webkitRequestFullscreen()}catch(_){}setFS(true)}
+ else{try{if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(_){}setFS(false)}});
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!fsEl()&&document.documentElement.classList.contains('fs')&&!window.__fsKeep)setFS(false)}));
+try{if(localStorage.getItem('pw_fs')==='1'){window.__fsKeep=1;setFS(true)}}catch(_){}
+document.addEventListener('touchmove',e=>{if(document.documentElement.classList.contains('fs')&&!e.target.closest('#pn'))e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.game')&&!e.target.closest('input,textarea'))e.preventDefault()});
 const KEYS={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
 addEventListener('keydown',e=>{const tg=e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;
  if((e.key==='Enter'||e.key===' ')&&msgDone&&(mode!=='battle'||(B&&B.busy))){e.preventDefault();msgDone();return}
