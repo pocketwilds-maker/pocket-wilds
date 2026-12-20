@@ -1,4 +1,4 @@
-# Pocket Wilds
+# Galewild
 
 A monster-catching browser game with 51 original pixel-art creatures across 17 types.
 

@@ -1,4 +1,4 @@
-# Pocket Wilds – build plan (agreed with Carlos, Dec 19 2026)
+# Galewild – build plan (agreed with Carlos, Dec 19 2026)
 
 Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, cutscene pose and battle intro. Same pixel style, palette, outline and menu panels everywhere. Full playthrough + PC/tablet/phone check before every release.
 
@@ -48,3 +48,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Summit League in Galecrest house 2 after the storm: 4 Elites + Champion Aria back to back (flag champ).
 - Warden rematches once per day after the storm, with stronger evolved teams.
 - 31 achievements, Codex rewards at 20/39/78 caught (Radiant Charm at 78), trainer card with play time. Dev menu: time and weather switches.
+
+## Renamed to Galewild (Dec 20, 2026)
+- Game title is now Galewild; the starter capsule is the Kin Capsule. Save keys (pocketwilds2) and repo name kept so nobody loses progress.
+- Domain: galewild.com (registry check said not found on Dec 20; buy at Cloudflare or Porkbun). Still to do before Roblox: trademark search, Roblox name search, lawyer review.

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0e18">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Pocket Wilds</title>
+<title>Galewild</title>
 <meta name="claude:search" content="A modern pixel-art monster-catching adventure. Pick a partner from Professor Linden, battle your rival Juno and five trail Wardens to earn Seals, and climb to the Summit to face a legendary storm Wildkin. 52 original Wildkin across 17 types with stats, temperaments, gender, shinies, evolutions, a codex and cloud saves. A creature-collector RPG with dynamic lighting and weather.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
@@ -110,7 +110,7 @@ html.fs .stage{width:min(100%,calc((100svh - 220px)*4/3))}
 @media (orientation:landscape){html.fs .stage{width:min(calc(100vw - 440px),calc((100svh - 16px)*4/3))}}
 #stat{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:8px}
 </style>
-<div class="top"><h1>Pocket Wilds</h1><span>The storm over the Summit</span></div>
+<div class="top"><h1>Galewild</h1><span>The storm over the Summit</span></div>
 <main class="game" id="con">
  <div class="stage">
   <div class="scr" id="scr" data-m="title">
@@ -128,7 +128,7 @@ html.fs .stage{width:min(100%,calc((100svh - 220px)*4/3))}
     <div class="card glass" id="mcard"></div>
    </div>
    <div id="fx"></div>
-   <div id="title" class="off"><div class="stars"></div><div class="logo">Pocket Wilds<small>The storm over the Summit</small></div><div class="par"><canvas id="tp1" width="32" height="32"></canvas><canvas id="tp2" width="32" height="32"></canvas><canvas id="tp3" width="32" height="32"></canvas></div><div class="tb"><button id="tCont" class="off">Continue</button><button id="tNew">Start</button></div></div>
+   <div id="title" class="off"><div class="stars"></div><div class="logo">Galewild<small>The storm over the Summit</small></div><div class="par"><canvas id="tp1" width="32" height="32"></canvas><canvas id="tp2" width="32" height="32"></canvas><canvas id="tp3" width="32" height="32"></canvas></div><div class="tb"><button id="tCont" class="off">Continue</button><button id="tNew">Start</button></div></div>
    <div id="msg" class="glass" aria-live="polite"></div>
   </div>
   <small id="stat"></small>
@@ -879,7 +879,7 @@ async function residual(){if(B&&(B.wx==='sand'||B.wx==='snow')){for(const m of[B
 async function doMove(att,def,mv,mine){if(!B||att.hp<=0)return;if(!await canAct(att,mine))return;await attack(att,def,mv,mine)}
 const lead=()=>S.party.find(m=>m.hp>0);
 const nm=m=>m.egg?'Egg':(m.sh?'✦':'')+(m.nick||SP[m.sid].name);
-const ITEMS={cap:{n:'Pocket Capsule',d:'Catches wild Wildkin. Weaken them first.',p:20,lv:1,cap:1},pot:{n:'Tonic',d:'Restores 40 HP to one Wildkin.',p:30,lv:1,heal:40},gcap:{n:'Sturdy Capsule',d:'A tougher capsule. 1.5× catch rate.',p:60,lv:2,cap:1},dcap:{n:'Tide Capsule',d:'3× catch rate on Water and Bug Wildkin.',p:80,lv:2,cap:1},pcap:{n:'Prime Capsule',d:'A high-grade capsule. 2× catch rate.',p:110,lv:3,cap:1},tcap:{n:'Twilight Capsule',d:'3× catch rate at night, and in the Hollow and caves.',p:90,lv:4,cap:1},scap:{n:'Swift Capsule',d:'4× catch rate if thrown on the first turn.',p:120,lv:5,cap:1},acap:{n:'Apex Capsule',d:'The ultimate capsule. It never fails.',p:0,lv:99,cap:1},purge:{n:'Purge Herb',d:'Cures poison.',p:25,lv:1,cure:'psn'},salve:{n:'Burn Salve',d:'Cures a burn.',p:25,lv:1,cure:'brn'},nerve:{n:'Nerve Tonic',d:'Cures paralysis.',p:25,lv:2,cure:'par'},wake:{n:'Wake Bell',d:'Wakes a sleeping Wildkin.',p:25,lv:2,cure:'slp'},thaw:{n:'Thaw Ember',d:'Thaws a frozen Wildkin.',p:25,lv:3,cure:'frz'},cureall:{n:'Cure-All',d:'Cures any status problem.',p:90,lv:4,cure:'all'},spot:{n:'Mega Tonic',d:'Restores 120 HP to one Wildkin.',p:80,lv:2,heal:120},rev:{n:'Rally Seed',d:'Brings a fainted Wildkin back with half its HP.',p:150,lv:3},kstone:{n:'Kindle Stone',d:'A warm, glowing stone. Makes certain Fire Wildkin evolve.',p:900,lv:3,stone:1},mend:{n:'Mendberry',d:'Held: restores 30% HP once when HP drops below half.',p:40,lv:1,hold:1},clear:{n:'Clearberry',d:'Held: cures a status problem once.',p:40,lv:2,hold:1},pband:{n:'Power Band',d:'Held: physical moves deal 10% more damage.',p:400,lv:3,hold:1},mband:{n:'Mind Band',d:'Held: special moves deal 10% more damage.',p:400,lv:3,hold:1},feather:{n:'Swift Feather',d:'Held: raises Speed by 10%.',p:400,lv:4,hold:1},spray:{n:'Trail Spray',d:'Keeps wild Wildkin away for 100 steps.',p:50,lv:2,use:1},cord:{n:'Warp Cord',d:'Warps you back to the last Rest Center you used.',p:60,lv:2,use:1},charm:{n:'Lucky Charm',d:"Juno's gift. Fully heals your whole team, once.",p:0,lv:99}};
+const ITEMS={cap:{n:'Kin Capsule',d:'Catches wild Wildkin. Weaken them first.',p:20,lv:1,cap:1},pot:{n:'Tonic',d:'Restores 40 HP to one Wildkin.',p:30,lv:1,heal:40},gcap:{n:'Sturdy Capsule',d:'A tougher capsule. 1.5× catch rate.',p:60,lv:2,cap:1},dcap:{n:'Tide Capsule',d:'3× catch rate on Water and Bug Wildkin.',p:80,lv:2,cap:1},pcap:{n:'Prime Capsule',d:'A high-grade capsule. 2× catch rate.',p:110,lv:3,cap:1},tcap:{n:'Twilight Capsule',d:'3× catch rate at night, and in the Hollow and caves.',p:90,lv:4,cap:1},scap:{n:'Swift Capsule',d:'4× catch rate if thrown on the first turn.',p:120,lv:5,cap:1},acap:{n:'Apex Capsule',d:'The ultimate capsule. It never fails.',p:0,lv:99,cap:1},purge:{n:'Purge Herb',d:'Cures poison.',p:25,lv:1,cure:'psn'},salve:{n:'Burn Salve',d:'Cures a burn.',p:25,lv:1,cure:'brn'},nerve:{n:'Nerve Tonic',d:'Cures paralysis.',p:25,lv:2,cure:'par'},wake:{n:'Wake Bell',d:'Wakes a sleeping Wildkin.',p:25,lv:2,cure:'slp'},thaw:{n:'Thaw Ember',d:'Thaws a frozen Wildkin.',p:25,lv:3,cure:'frz'},cureall:{n:'Cure-All',d:'Cures any status problem.',p:90,lv:4,cure:'all'},spot:{n:'Mega Tonic',d:'Restores 120 HP to one Wildkin.',p:80,lv:2,heal:120},rev:{n:'Rally Seed',d:'Brings a fainted Wildkin back with half its HP.',p:150,lv:3},kstone:{n:'Kindle Stone',d:'A warm, glowing stone. Makes certain Fire Wildkin evolve.',p:900,lv:3,stone:1},mend:{n:'Mendberry',d:'Held: restores 30% HP once when HP drops below half.',p:40,lv:1,hold:1},clear:{n:'Clearberry',d:'Held: cures a status problem once.',p:40,lv:2,hold:1},pband:{n:'Power Band',d:'Held: physical moves deal 10% more damage.',p:400,lv:3,hold:1},mband:{n:'Mind Band',d:'Held: special moves deal 10% more damage.',p:400,lv:3,hold:1},feather:{n:'Swift Feather',d:'Held: raises Speed by 10%.',p:400,lv:4,hold:1},spray:{n:'Trail Spray',d:'Keeps wild Wildkin away for 100 steps.',p:50,lv:2,use:1},cord:{n:'Warp Cord',d:'Warps you back to the last Rest Center you used.',p:60,lv:2,use:1},charm:{n:'Lucky Charm',d:"Juno's gift. Fully heals your whole team, once.",p:0,lv:99}};
 const icon=k=>`<span class="ico ico-${k}" aria-hidden="true"></span>`;
 const fresh=()=>({v:5,editAt:0,syncedAt:0,name:'',started:false,starter:3,flags:{},shiny:{},steps:0,party:[],box:[],items:{cap:0,pot:2,gcap:0,spot:0,rev:0},money:150,map:'home',x:4,y:4,dir:2,rest:{map:'home',x:4,y:4},seen:{},caught:{},uid:1});
 let saveT;function save(edit=true){if(edit)S.editAt=Date.now();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('pocketwilds2',JSON.stringify(S));const t=$('svt');if(t&&Date.now()-(window._svT||0)>45000){window._svT=Date.now();t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1400)}}catch(e){}},200);if(edit)setTimeout(checkAch,0);if(edit&&user&&cloudReady){clearTimeout(cloudT);cloudT=setTimeout(cloudPush,4000)}}
@@ -906,7 +906,7 @@ if(sb)sb.auth.onAuthStateChange((ev,session)=>{const u=session&&session.user||nu
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&user&&cloudReady)cloudPush()});
 function accountPanel(fromIntro){
  let h=`<h2>Cloud save</h2>`;
- if(!sb)h+=`<p>Cloud saves only work on the Pocket Wilds website: pocketwilds-maker.github.io/pocket-wilds</p>`;
+ if(!sb)h+=`<p>Cloud saves only work on the Galewild website: pocketwilds-maker.github.io/pocket-wilds</p>`;
  else if(user)h+=`<p>Signed in as <b>${esc(user.email||'')}</b>. Your progress saves to the cloud automatically, so you can sign in on any device and keep playing.</p>${cloudErr?`<div class="err">Last cloud save failed: ${esc(cloudErr)}</div>`:''}<button class="btn" data-push="1">Save to cloud now</button><button class="btn" data-out="1">Sign out</button><div class="ok" id="amsg"></div>`;
  else h+=`<p>Sign in with your email to save your progress online and continue on any device. No password needed: we email you a sign-in link.</p><input id="email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email" class="inp"><div class="err" id="aerr"></div><button class="btn" data-mail="1" style="margin-top:8px">Email me a sign-in link</button><div class="ok" id="amsg"></div>`;
  if(fromIntro)h+=`<p style="margin-top:14px"><button class="btn" data-back="1">◀ Back</button></p>`;
@@ -1047,7 +1047,7 @@ async function interact(e,spotted){mode='talk';held=null;talker=e.look||null;
 function counter(k){if(k==='nurse')nurse();else shopPanel()}
 async function nurse(){mode='talk';await talk(["Nurse: Welcome to the Rest Center! Let me take care of your team."]);healAll();sfx('heal');S.rest={map:S.map,x:5,y:4};save();await say('Your team is fully healed. Come back any time!',2200);mode='walk';hideMsg();status()}
 function healAll(){S.party.forEach(m=>{if(m.egg)return;m.hp=stats(m).hp;delete m.st;delete m.slp;moves(m);m.pp=m.mv.map(k=>MOVES[k].pp)})}
-async function meadowLesson(){mode='talk';if(!F().tutStart){await talk(["Prof. Linden: There you are! Welcome to Trail 1.","Wild Wildkin hide in tall grass like that. Walk through it and one will jump out.","The trick is to weaken it first, then throw a Pocket Capsule. Don't knock it out!","Here, take these five Pocket Capsules. Go on, catch your first Wildkin!"]);S.items.cap+=5;sfx('item');await say('You got 5 Pocket Capsules!',1800);F().tutStart=1;save();goalUpdated()}else await talk(["Prof. Linden: Walk into the tall grass until a Wildkin appears. Weaken it, then throw a capsule from the Bag!"]);mode='walk';hideMsg()}
+async function meadowLesson(){mode='talk';if(!F().tutStart){await talk(["Prof. Linden: There you are! Welcome to Trail 1.","Wild Wildkin hide in tall grass like that. Walk through it and one will jump out.","The trick is to weaken it first, then throw a Kin Capsule. Don't knock it out!","Here, take these five Kin Capsules. Go on, catch your first Wildkin!"]);S.items.cap+=5;sfx('item');await say('You got 5 Kin Capsules!',1800);F().tutStart=1;save();goalUpdated()}else await talk(["Prof. Linden: Walk into the tall grass until a Wildkin appears. Weaken it, then throw a capsule from the Bag!"]);mode='walk';hideMsg()}
 async function meetLegend(){mode='talk';await talk(["~The wind howls, and violet lightning splits the clouds!","~A dark dragon with cracked crystal wings dives out of the storm!","~It is Vaelshade, the clone Vex grew from a stolen scale. And it is out of control!"]);startBattle({legend:true,sid:77,lv:50})}
 async function pickupItem(it){F()[it.id]=1;S.items[it.item]=(S.items[it.item]||0)+it.n;sfx('item');mode='talk';await say(`You found ${it.n>1?it.n+' ':''}${ITEMS[it.item].n}${it.n>1?'s':''}!`,1800);mode='walk';hideMsg();save()}
 
@@ -1137,7 +1137,7 @@ async function startBattle(opt={}){
  if(B.tr){}else if(B.legend)await say(B.foe.sid===77?'Vaelshade, the storm Wildkin, blocks the peak!':`${SP[B.foe.sid].name} descends from the clouds!`,1800);
  else{await wait(300);if(B.foe.sh){playFX('sparkle',true);await say(`Whoa! A radiant ${SP[B.foe.sid].name} appeared! ✦`,2200)}else await say(`A wild ${SP[B.foe.sid].name} appeared!`)}
  await say(`Go, ${nm(B.me)}!`,800);
- if(B.tut)await talk(["Prof. Linden: Here's your chance! Attack once or twice to weaken it, but don't knock it out.","When its HP bar turns yellow or red, open the Bag and throw a Pocket Capsule!"]);
+ if(B.tut)await talk(["Prof. Linden: Here's your chance! Attack once or twice to weaken it, but don't knock it out.","When its HP bar turns yellow or red, open the Bag and throw a Kin Capsule!"]);
  menu()}
 const menuHTML=()=>`<button data-a="fight">Fight</button><button data-a="bag">Bag</button><button data-a="team">Team</button><button data-a="run"${B&&(B.tr||B.legend)?' class="dim"':''}>Run</button>`;
 function lock(){if(!bact.querySelector('button'))bact.innerHTML=menuHTML();bact.querySelectorAll('button').forEach(b=>b.disabled=true)}
@@ -1315,8 +1315,8 @@ function introNext(){if(tyT){clearInterval(tyT);tyT=null;$('pt').textContent=ful
  if(ii===ASK){const v=$('pname').value.trim();if(!v){$('perr').textContent='Type a name first.';return}S.name=v.slice(0,12);save()}
  ii++;if(ii>=INTRO.length){starterPanel();return}introPanel()}
 function starterPanel(sel){mode='start';const sp=sel?SP[sel]:null;
- const line=sp?`Ah, this capsule holds ${sp.name}, a ${sp.type} type Wildkin. Will you choose ${sp.name} as your partner?`:`On the table are three pocket capsules, and each one has a Wildkin sleeping inside. Tap a capsule to take a peek!`;
- openPanel(`<div class="prof"><canvas id="profc" width="16" height="24"></canvas><div class="bub"><b>Prof. Linden</b>${line}</div></div><div class="st" style="margin-top:14px">`+[3,6,9].map(id=>`<button data-pk="${id}" class="${sel===id?'sel':''}" aria-label="${sel===id?SP[id].name:'Pocket capsule'}">${sel===id?`<canvas data-sp="${id}" width="32" height="32"></canvas>${SP[id].name}<br>${badge(SP[id].type)}`:`<span class="capbig"></span>Capsule`}</button>`).join('')+`</div>`+(sp?`<p style="text-align:center;margin-top:12px"><button class="btn pri" data-st="${sel}">Yes, choose ${sp.name}</button><button class="btn" data-pk="0">No, look again</button></p>`:''));
+ const line=sp?`Ah, this capsule holds ${sp.name}, a ${sp.type} type Wildkin. Will you choose ${sp.name} as your partner?`:`On the table are three Kin Capsules, and each one has a Wildkin sleeping inside. Tap a capsule to take a peek!`;
+ openPanel(`<div class="prof"><canvas id="profc" width="16" height="24"></canvas><div class="bub"><b>Prof. Linden</b>${line}</div></div><div class="st" style="margin-top:14px">`+[3,6,9].map(id=>`<button data-pk="${id}" class="${sel===id?'sel':''}" aria-label="${sel===id?SP[id].name:'Kin Capsule'}">${sel===id?`<canvas data-sp="${id}" width="32" height="32"></canvas>${SP[id].name}<br>${badge(SP[id].type)}`:`<span class="capbig"></span>Capsule`}</button>`).join('')+`</div>`+(sp?`<p style="text-align:center;margin-top:12px"><button class="btn pri" data-st="${sel}">Yes, choose ${sp.name}</button><button class="btn" data-pk="0">No, look again</button></p>`:''));
  pn.querySelector('.x').style.display='none';drawProf($('profc'));paintAll()}
 
 async function setLead(i){const m=S.party[i];
@@ -1355,7 +1355,7 @@ function objective(){const f=S.flags,c=Object.keys(S.caught).length;
  if(!f.vex2)return'Climb to Summit Peak and stop Vex before he wakes the storm!';
  if(!f.legend)return'Face the storm Wildkin at the very top of the peak.';
  if(!f.champ)return'Take on the Summit League in Galecrest (League Herald, in a house there).';
- return c<SP.length?`The storm has passed. Keep filling the codex: ${c} of ${SP.length} caught.`:'You caught every Wildkin. You are a true Pocket Wilds champion!'}
+ return c<SP.length?`The storm has passed. Keep filling the codex: ${c} of ${SP.length} caught.`:'You caught every Wildkin. You are a true Galewild champion!'}
 function goalUpdated(){$('bQuest').classList.add('new');setTimeout(()=>{if(mode==='walk')showBanner('New goal! Check Quest')},400)}
 const nCaught=()=>Object.keys(S.caught).length;
 const ACH=[['first','First Catch','Catch your first Wildkin.',()=>[nCaught(),1]],['c10','Collector','Catch 10 different Wildkin.',()=>[nCaught(),10]],['c25','Researcher','Catch 25 different Wildkin.',()=>[nCaught(),25]],['c50','Expert','Catch 50 different Wildkin.',()=>[nCaught(),50]],['call','Codex Master',`Catch all ${SP.length} Wildkin.`,()=>[nCaught(),SP.length]],
