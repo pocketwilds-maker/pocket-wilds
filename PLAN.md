@@ -59,3 +59,4 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Weather message once per area (chip still shows), night tint lighter (.30), tidier double-battle cards.
 - Home Screen app: manifest.webmanifest + icons (Vaelstrix), iPhone tip on first full-screen tap.
 - Dev menu: battle/add any Wildkin, win battle, fill Codex, reset trainers, instant egg, map problem scanner.
+- Encounters (Dec 20): grass 11% per step, caves 8%, after a 3-step cooldown since the last battle (avg ~11 grass steps per encounter, was ~18). Meadow has no encounters until Prof. Linden's lesson (tutStart).

@@ -1044,7 +1044,7 @@ function arrive(){const m=M(),w=m.warps[S.x+','+S.y];if(S.party.some(x=>x.egg)||
  const it=m.items.find(i=>i.x===S.x&&i.y===S.y&&!F()[i.id]);if(it){held=null;pickupItem(it);return}
  const c=gc(m,S.x,S.y);
  if(checkSight())return;
- if((c==='g'||(m.cave&&!SOLID.includes(c)&&c!=='.'))&&m.enc&&S.steps>=6&&(S.map!=='meadow'||F().tutStart)&&!DEV.noEnc&&!(S.repel>0)&&Math.random()<(m.cave?.06:.075)){held=null;startBattle()}}
+ if((c==='g'||(m.cave&&!SOLID.includes(c)&&c!=='.'))&&m.enc&&S.steps>=3&&(S.map!=='meadow'||F().tutStart)&&!DEV.noEnc&&!(S.repel>0)&&Math.random()<(m.cave?.08:.11)){held=null;startBattle()}}
 function checkSight(){const p=[S.x,S.y];for(const e of visEnts()){if(!e.trainer||!e.sight||F()[e.flag||e.id])continue;const d=[[0,-1],[1,0],[0,1],[-1,0]][e.dir];for(let k=1;k<=e.sight;k++){const X=e.x+d[0]*k,Y=e.y+d[1]*k;if(SOLID.includes(gc(M(),X,Y))||(entAt(X,Y)&&entAt(X,Y)!==e))break;if(X===p[0]&&Y===p[1]){held=null;e.alert=performance.now();sfx('alert');mode='talk';setTimeout(()=>interact(e,true),700);return true}}}return false}
 async function interact(e,spotted){mode='talk';held=null;talker=e.look||null;
  if(e.deco){mode='walk';return}
