@@ -531,7 +531,7 @@ function makeTrail(id,o){const r=rng(hash(id)+5);const w=o.w,h=o.h,g=grid(w,h,'T
  // sign near entry
  const sp=pts[3]||a;for(const[ox,oy]of[[3,0],[-2,0],[0,3]]){const X=sp[0]+ox,Y=sp[1]+oy;if(!onPath.has(X+','+Y)&&X>0&&Y>0&&X<w-1&&Y<h-1){g[Y][X]='s';m.signs[X+','+Y]=o.sign;break}}
  // trainers
- (o.trainers||[]).forEach((tr,i)=>{const p=pts[Math.floor(pts.length*(.25+i*.22))];for(const[ox,oy,dir]of[[3,0,3],[-2,0,1],[0,3,0],[0,-2,2]]){const X=p[0]+ox,Y=p[1]+oy;if(X<1||Y<1||X>=w-1||Y>=h-1||onPath.has(X+','+Y))continue;g[Y][X]=o.style==='ridge'?'R':o.style==='summit'?'n':',';m.ents.push(Object.assign({id:id+'_t'+i,x:X,y:Y,dir,sight:4,look:LOOKS[(hash(id)+i)%LOOKS.length]},tr));break}});
+ (o.trainers||[]).forEach((tr,i)=>{const p=pts[Math.floor(pts.length*(.25+i*.22))];for(const[ox,oy,dir]of[[3,0,3],[-2,0,1],[0,3,0],[0,-2,2]]){const X=p[0]+ox,Y=p[1]+oy;if(X<1||Y<1||X>=w-1||Y>=h-1||onPath.has(X+','+Y))continue;const gch=o.style==='ridge'?'R':o.style==='summit'?'n':',';g[Y][X]=gch;{let cx=X,cy=Y;while(cx!==p[0]||cy!==p[1]){cx+=Math.sign(p[0]-cx)*(cx!==p[0]?1:0);if(cx===p[0])cy+=Math.sign(p[1]-cy)*(cy!==p[1]?1:0);if(onPath.has(cx+','+cy))break;if(SOLID.includes(g[cy][cx])||g[cy][cx]==='T')g[cy][cx]=gch}}m.ents.push(Object.assign({id:id+'_t'+i,x:X,y:Y,dir,sight:4,trainer:1,look:LOOKS[(hash(id)+i)%LOOKS.length]},tr));break}});
  // items
  for(let k=0;k<(o.loot||[]).length;k++){let X,Y,t=0;do{X=1+Math.floor(r()*(w-2));Y=1+Math.floor(r()*(h-2));t++}while((SOLID.includes(g[Y][X])||onPath.has(X+','+Y)||dist(X,Y)<3||m.ents.some(e=>e.x===X&&e.y===Y))&&t<200);if(t<200)m.items.push({id:id+'_i'+k,x:X,y:Y,item:o.loot[k][0],n:o.loot[k][1]})}
  return m}
