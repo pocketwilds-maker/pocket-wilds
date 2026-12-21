@@ -60,3 +60,14 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Home Screen app: manifest.webmanifest + icons (Vaelstrix), iPhone tip on first full-screen tap.
 - Dev menu: battle/add any Wildkin, win battle, fill Codex, reset trainers, instant egg, map problem scanner.
 - Encounters (Dec 20): grass 11% per step, caves 8%, after a 3-step cooldown since the last battle (avg ~11 grass steps per encounter, was ~18). Meadow has no encounters until Prof. Linden's lesson (tutStart).
+
+## Data overhaul (Dec 20, 2026)
+- Typings checked against the new sprites: only change was Ashwarden to Fire/Rock. One hand-picked coverage type per evolution line (DEXFIX table), no more random coverage (Embit line = Ground, so no more Mind Pulse at 12).
+- Hand-tuned 6-stat bases on a sensible scale: base ~300, middle ~405, final ~520, single-stage ~460, Apexwyrm 600, legends 600-655.
+- Moves have fixed Physical/Special categories now (no per-Wildkin override). 45 new moves (147 total) so every type has weak/mid/strong options in both categories, plus Second Wind (heal 50%). Learnsets built from type, second type, coverage and each Wildkin's stronger attack stat.
+- Every move has a description; Move info button in battle; descriptions in summary, tutor and forget-move lists.
+- Abilities hand-picked per species. New: Hover, Bedrock, Rain Dash, Sun Dash, Insulated, Volt Sink.
+- Capsule art (sprites/capsules/*.png) used for bag, shop and throw animation. New Bloom Capsule (Marisport+, fully heals what it catches). Tide Capsule now checks both types.
+- Shop: tabs (Capsules/Healing/Status/Held/Other/Sell), quantity stepper, locked items preview, sell for half price, buy 10 Kin Capsules get 1 free.
+- Starter lines only appear with the player and rival Juno: replaced on Scout Finn, Fisher Ray, Ranger Theo, Explorer Tom, Fern (Mossback ace), Marina (Shoalguard ace), Elite Torren, Champion Aria.
+- Battle remembers Fight/Bag menu between turns; Back returns to the main menu.
