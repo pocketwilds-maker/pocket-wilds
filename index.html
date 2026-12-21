@@ -1427,17 +1427,21 @@ try{if(localStorage.getItem('pw_fs')==='1'){window.__fsKeep=1;setFS(true)}}catch
 document.addEventListener('touchmove',e=>{if(document.documentElement.classList.contains('fs')&&!e.target.closest('#pn'))e.preventDefault()},{passive:false});
 document.addEventListener('contextmenu',e=>{if(e.target.closest('.game')&&!e.target.closest('input,textarea'))e.preventDefault()});
 const KEYS={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
+// Direction keys held right now, newest last. The newest one steers; letting go of it falls back to the one still held.
+let dirKeys=[];const kid=e=>KEYS[e.key]?(e.code||e.key.toLowerCase()):null;const kdir=id=>{const k=id&&id.startsWith('Key')?id.slice(3).toLowerCase():id;return KEYS[k]||null};
+const topDir=()=>dirKeys.length?kdir(dirKeys[dirKeys.length-1]):null;
+addEventListener('keydown',e=>{const tg=e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;const id=kid(e);if(id&&!dirKeys.includes(id))dirKeys.push(id)});
 addEventListener('keydown',e=>{const tg=e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;
  if((e.key==='Enter'||e.key===' ')&&msgDone&&(mode!=='battle'||(B&&B.busy))){e.preventDefault();msgDone();return}
  if((e.key==='Enter'||e.key===' '||e.key==='e'||e.key==='E')&&mode==='walk'&&pn.style.display!=='block'&&!anim){const v=[[0,-1],[1,0],[0,1],[-1,0]][S.dir],m=M(),x=S.x+v[0],y=S.y+v[1];if(m.ents.some(n=>(!n.show||n.show())&&n.x===x&&n.y===y)||m.talkAt[x+','+y]||m.signs[x+','+y]){e.preventDefault();tryMove(v);return}}
- if(KEYS[e.key]&&mode==='walk'&&pn.style.display!=='block'){e.preventDefault();held=KEYS[e.key];if(!e.repeat)tryMove(held);return}
+ if(KEYS[e.key]&&mode==='walk'&&pn.style.display!=='block'){e.preventDefault();held=topDir()||KEYS[e.key];if(!e.repeat)tryMove(held);return}
  if(mode==='battle'&&B&&!B.busy&&pn.style.display!=='block'){const btns=[...bact.querySelectorAll('button:not(:disabled)')];const n=parseInt(e.key,10);if(n>=1&&n<=btns.length){e.preventDefault();btns[n-1].click();return}if(e.key==='Escape'||e.key==='Backspace'){const bk=bact.querySelector('[data-a=back]');if(bk){e.preventDefault();bk.click()}return}}
  if(e.key==='Escape'&&pn.style.display==='block'&&mode!=='start')closePanel();
  if(mode==='walk'&&pn.style.display!=='block'){const k=e.key.toLowerCase();if(k==='t')teamPanel(false);if(k==='c')dexPanel();if(k==='b')bagPanel();if(k==='q')questPanel();if(k==='o')settingsPanel();if(k==='m')mapPanel()}});
-addEventListener('keyup',e=>{if(KEYS[e.key])held=null;if(e.key==='Shift')shiftHeld=false});
+addEventListener('keyup',e=>{const id=kid(e);if(id){dirKeys=dirKeys.filter(k=>k!==id);held=(mode==='walk'&&pn.style.display!=='block')?topDir():null};if(e.key==='Shift')shiftHeld=false});
 addEventListener('keydown',e=>{if(e.key==='Shift')shiftHeld=true;if((e.key==='x'||e.key==='X')&&mode==='walk'&&pn.style.display!=='block'&&!/INPUT|TEXTAREA/.test(e.target.tagName))cycleMove()});
 $('mv').addEventListener('click',e=>{e.stopPropagation();cycleMove()});
-addEventListener('blur',()=>{held=null});
+addEventListener('blur',()=>{held=null;dirKeys=[]});
 const gated=f=>()=>{if(mode!=='walk'&&mode!=='battle')return;sfx('click');f()};
 $('bTeam').onclick=gated(()=>teamPanel(mode==='battle'));$('bDex').onclick=gated(dexPanel);$('bBag').onclick=gated(bagPanel);$('bQuest').onclick=gated(questPanel);$('bSet').onclick=()=>{sfx('click');settingsPanel()};
 $('tc').innerHTML=TYPES.map(t=>`<div>${badge(t)}<span>→</span>${(CH[t].s||[]).map(badge).join('')||'<small>nothing</small>'}</div>`).join('');
