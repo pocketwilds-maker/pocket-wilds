@@ -27,7 +27,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Outfit',syste
 button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .off{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html.rmo *,html.rmo *::before,html.rmo *::after{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -936,10 +936,11 @@ const M=()=>WORLD[S.map]||WORLD.town;
 const cv=$('map'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;
 const scr=$('scr'),msg=$('msg'),pn=$('pn'),bt=$('bt'),bact=$('bact'),pad=$('pad'),banner=$('banner'),title=$('title');
 let mode='title',B=null,anim=null,held=null,lastBump=0,banT=null,msgDone=null;
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let reduce=false;
 
 // ---------- settings ----------
-let SET={text:1,mus:55,sfx:65,mute:false};try{Object.assign(SET,JSON.parse(localStorage.getItem('pw_settings'))||{})}catch(e){}
+let SET={text:1,mus:55,sfx:65,mute:false,anim:1};try{Object.assign(SET,JSON.parse(localStorage.getItem('pw_settings'))||{})}catch(e){}
+const applyAnim=()=>{reduce=!SET.anim;document.documentElement.classList.toggle('rmo',reduce)};applyAnim();
 const saveSet=()=>{try{localStorage.setItem('pw_settings',JSON.stringify(SET))}catch(e){}applyVol()};
 const TSPD=[1.5,1,.55,.25],TSTEP=[1,2,4,999];
 
@@ -1514,7 +1515,7 @@ function closePanel(){pn.style.display='none';if(mode==='walk')status()}
 pn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;sfx('click');if(d.x!==undefined){if(mode==='start')return;closePanel();if(mode==='ending')mode='walk';return}
  if(d.next)introNext();if(d.gen&&mode==='start'&&ii===GASK){if(tyT){clearInterval(tyT);tyT=null}S.gender=d.gen;save();ii++;introPanel()}if(d.pk)starterPanel(+d.pk||null);if(d.st)pickStarter(+d.st);if(d.lead)setLead(+d.lead);if(d.box)fromBox(+d.box);if(d.buy)buy(d.buy,+d.q||1);if(d.shopt)shopPanel(d.shopt);if(d.sq)shopQty(d.sq,+d.dq);if(d.sell)sell(d.sell,+d.q||1);if(d.use)useOut(d.use);if(d.on)useOn(d.on,+d.i);if(d.ng)newGamePanel();if(d.ngy)newGame();if(d.cp)copySave();if(d.ld)loadSave();
  if(d.sum)summary(d.sum);if(d.tm)teamPanel(false);if(d.acct)accountPanel(false);if(d.acin)accountPanel(true);if(d.back)introPanel();if(d.mail)sendLink();if(d.out){sb.auth.signOut().then(()=>{user=null;cloudReady=false;accountPanel(false)})}if(d.push){cloudReady=true;cloudPush().then(()=>{const m=$('amsg');if(m)m.textContent=cloudErr?'':'Saved to the cloud.';if(cloudErr)accountPanel(false)})}if(d.keep)keepSave(d.keep);if(d.ngcancel){closePanel();if(mode==='title')showTitle()}
- if(d.ts!=null){SET.text=+d.ts;saveSet();settingsPanel()}if(d.mute){SET.mute=!SET.mute;saveSet();settingsPanel()}});
+ if(d.ts!=null){SET.text=+d.ts;saveSet();settingsPanel()}if(d.anim!=null){SET.anim=+d.anim;applyAnim();saveSet();settingsPanel()}if(d.mute){SET.mute=!SET.mute;saveSet();settingsPanel()}});
 pn.addEventListener('input',e=>{const t=e.target;if(t.id==='vmus'){SET.mus=+t.value;$('vmusv').textContent=t.value;saveSet()}if(t.id==='vsfx'){SET.sfx=+t.value;$('vsfxv').textContent=t.value;saveSet()}});
 pn.addEventListener('change',e=>{if(e.target.id==='vsfx')sfx('buy')});
 
@@ -1709,6 +1710,7 @@ function cardPanel(){S.tid=S.tid||String(10000+Math.floor(Math.random()*89999));
 setInterval(()=>{if(S&&S.started&&document.visibilityState==='visible')S.time=(S.time||0)+10},10000);
 function questPanel(){$('bQuest').classList.remove('new');const c=Object.keys(S.caught).length;openPanel(head('Quest','Your journey to the Summit.',`Seals ${sealCount()} / 5`)+`<div class="goal"><b>Current goal</b>${esc(objective())}</div><p><button class="btn sm" data-map>Region map</button> <button class="btn sm" data-ach>Achievements</button> <button class="btn sm" data-card>Trainer card</button> <span class="chip">${cap1(phase())}${M().interior?'':weatherOf(S.map)?' · '+WXN[weatherOf(S.map)]:''}</span>${S.repel>0?` <span class="chip">Trail Spray: ${S.repel} steps</span>`:''}</p><h3>Seals</h3><div class="seals">${SEALS.map(n=>`<div class="seal${S.flags[n.id]?' got':''}"><i style="background:${S.flags[n.id]?n.col:'transparent'}"></i>${n.seal}<small>${S.flags[n.id]?'Earned':n.city}</small></div>`).join('')}</div><h3>Progress</h3><div class="stats3"><div><b>${c}</b><span>Caught</span></div><div><b>${Object.keys(S.seen).length}</b><span>Seen</span></div><div><b>${Object.keys(S.shiny||{}).length}</b><span>Radiant</span></div><div><b>$${S.money}</b><span>Money</span></div></div>${(S.journal||[]).length?`<h3>Journal</h3><div class="list">${S.journal.map(j=>`<div class="item"><div class="t"><small style="color:var(--ink);font-size:14px">${esc(j)}</small></div></div>`).join('')}</div>`:''}`)}
 function settingsPanel(){openPanel(head('Settings','Changes save automatically.')+`<h3>Text speed</h3><div class="seg">${['Slow','Normal','Fast','Instant'].map((t,i)=>`<button class="${SET.text===i?'on':''}" data-ts="${i}">${t}</button>`).join('')}</div>
+ <h3>Animations</h3><div class="seg">${[['On',1],['Reduced',0]].map(([t,v])=>`<button class="${SET.anim===v?'on':''}" data-anim="${v}">${t}</button>`).join('')}</div>
  <h3>Sound</h3><label class="sl"><span>Music</span><input type="range" id="vmus" min="0" max="100" step="1" value="${SET.mus}"><b id="vmusv">${SET.mus}</b></label><label class="sl"><span>Sound effects</span><input type="range" id="vsfx" min="0" max="100" step="1" value="${SET.sfx}"><b id="vsfxv">${SET.sfx}</b></label><button class="btn" data-mute="1">${SET.mute?'Unmute all sound':'Mute all sound'}</button>
  <h3>Cloud save</h3><p>${user?'Signed in. Progress saves to the cloud automatically.':'Sign in to save online and play on any device.'}</p><button class="btn" data-acct="1">${user?'Cloud save settings':'Sign in to save online'}</button>
  <h3>Move your save with a code</h3><p>Copy your save code, then paste it into Settings on your other device.</p><button class="btn" data-cp="1">Copy save code</button><textarea class="code off" id="ocode" readonly aria-label="Your save code"></textarea><div class="ok" id="cmsg"></div><p style="margin-top:12px">Got a code? Paste it here:</p><textarea class="code" id="lcode" aria-label="Paste a save code"></textarea><div class="err" id="lerr"></div><button class="btn" data-ld="1">Load save code</button>

@@ -87,3 +87,4 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Boy: player = Carlos look (ME), rival = Juno (girl). Girl: player = Juno look, rival = Kai, a boy with the Carlos look (gets a scarf after Stonereach like Juno does).
 - Rival lines keep "Juno" + pronoun tokens {She}/{she}/{her_o}/{her_p}; rvT() swaps name and pronouns at display time in say() and openPanel(). Rival looks go through RIVAL_L / RIVAL_L2, player through PME(). Rival boy name lives in RVN().
 - Map items (Dec 20): drawn as a 16px pixel Kin Capsule made from the capsule art (outline, bob, glint). They block movement; walking into one picks it up.
+- Animations (Dec 20): no longer turned off by the OS "reduce motion" setting (Windows "Animation effects" off was killing every battle animation). Settings > Animations: On (default) / Reduced; html.rmo class + `reduce` flag.
