@@ -166,7 +166,7 @@ html.fs .stage{width:min(100%,calc((100svh - 220px)*4/3))}
 .bp button:disabled{opacity:.4}
 .bp button.dim{opacity:.5}
 .bp button[data-m]{border:0;text-shadow:0 1px 0 rgba(0,0,0,.25)}
-@media (orientation:landscape) and (min-width:760px) and (max-height:1100px){
+@media (orientation:landscape) and (min-width:760px){
 .top{padding:6px 12px 2px}.top span{display:none}.top h1{font-size:22px}
 .game{grid-template-columns:minmax(180px,1fr) auto minmax(180px,1fr);grid-template-areas:"l s r";align-items:center;gap:18px}
 .game{max-width:none}.stage{width:min(calc(100vw - 460px),1100px,calc((100svh - 84px)*4/3))}
@@ -328,6 +328,14 @@ textarea.code{width:100%;min-height:90px;font:14px/1.3 ui-monospace,monospace;bo
 .sto-bar .who{flex:1 1 200px;font-weight:600}
 .sto-bar .btn{margin:0}
 .sto-sec{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:16px 0 8px}.sto-sec h3{margin:0!important}.sto-sec span{color:var(--mute);font-size:14px}
+
+@media (orientation:landscape) and (min-width:1500px) and (min-height:900px){.game{grid-template-columns:minmax(240px,1fr) auto minmax(240px,1fr)}.stage{width:min(calc(100vw - 600px),1280px,calc((100svh - 84px)*4/3))}.bp{max-width:280px!important}.ab{width:220px}.bp button.mvb .mvn{font-size:19px}.mvb .mvc i{font-size:14px}}
+
+#bt:not(.dbl) .card{font-size:clamp(12px,3cqw,26px);width:44%}
+#msg{font-size:clamp(14px,3.4cqw,30px)!important;min-height:13%!important;padding-top:2.2cqh!important;padding-bottom:2.2cqh!important}
+.bp button.bgi{display:flex;align-items:center;gap:10px;text-align:left;padding:6px 12px}
+.bp button.bgi .ico{width:38px;height:38px;border-radius:10px;flex:none}
+.bp button.bgi span{flex:1;line-height:1.2}
 </style>
 <section class="ref">
  <h2>Trails</h2>
@@ -1319,7 +1327,7 @@ function lock(){if(!bact.querySelector('button'))bact.innerHTML=menuHTML();bact.
 function menu(){B.busy=false;msg.style.display='block';msg.classList.remove('wait');msg.textContent=`What will ${nm(B.me)} do?`;if(B.mm==='fight'&&B.foe)return fightMenu();if(B.mm==='bag')return bagMenu();bact.innerHTML=menuHTML()}
 function fightMenu(){const L=moves(B.me),none=L.every(v=>v.pp<=0);if(!B.foe)return;const btn=(i,m,dis)=>{const e=m.c==='x'?1:effS(m.t,B.foe.sid),st=hasT(B.me.sid,m.t)&&m.c!=='x',tag=m.c==='x'?'':e>1?'<em class="ef up">Strong</em>':e===0?'<em class="ef dn">No effect</em>':e<1?'<em class="ef dn">Weak</em>':'';return`<button class="mvb" data-m="${i}" style="--tc:${TC[m.t]}"${dis?' disabled':''}><span class="mvi">${ticon(m.t)}</span><span class="mvn">${m.n}${tag}</span><span class="mvc"><i>${m.c==='x'?'Status':'Power '+m.p+(st?'★':'')}</i><i>PP ${m.pp}/${m.ppm}</i></span></button>`};bact.innerHTML=(none?btn(-1,Object.assign({},FLAIL,{pp:'∞',ppm:'∞'})):'')+L.map((m,i)=>btn(i,m,m.pp<=0)).join('')+`<button class="pill" data-a="mvinfo">${ICO_I} Move info</button><button class="pill" data-a="back">${ICO_B} Back</button>`}
 const ICO_I='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><rect x="10.6" y="10" width="2.8" height="8" rx="1" fill="#141a2b"/><circle cx="12" cy="6.7" r="1.7" fill="#141a2b"/></svg>',ICO_B='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 3.5 10.5 9 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 10.5h9a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>';
-function bagMenu(){const it=S.items,list=[];if(!B.tr)['cap','gcap','dcap','bcap','pcap','tcap','scap','acap'].forEach(k=>{if(it[k])list.push([k,`${ITEMS[k].n}<small>×${it[k]}</small>`])});if(it.pot)list.push(['pot',`Tonic<small>×${it.pot} · +40 HP</small>`]);if(it.spot)list.push(['spot',`Mega Tonic<small>×${it.spot} · +120 HP</small>`]);if(it.rev)list.push(['rev',`Rally Seed<small>×${it.rev}</small>`]);Object.keys(ITEMS).filter(k=>ITEMS[k].cure&&it[k]).forEach(k=>list.push([k,`${ITEMS[k].n}<small>×${it[k]}</small>`]));if(it.charm)list.push(['charm',`Lucky Charm<small>Heals whole team</small>`]); bact.innerHTML=(list.length?list.map(([k,l])=>`<button data-u="${k}">${l}</button>`).join(''):'<button disabled>Nothing usable</button>')+`<button class="w" data-a="back">Back</button>`}
+function bagMenu(){const it=S.items,list=[];if(!B.tr)['cap','gcap','dcap','bcap','pcap','tcap','scap','acap'].forEach(k=>{if(it[k])list.push([k,`${ITEMS[k].n}<small>×${it[k]}</small>`])});if(it.pot)list.push(['pot',`Tonic<small>×${it.pot} · +40 HP</small>`]);if(it.spot)list.push(['spot',`Mega Tonic<small>×${it.spot} · +120 HP</small>`]);if(it.rev)list.push(['rev',`Rally Seed<small>×${it.rev}</small>`]);Object.keys(ITEMS).filter(k=>ITEMS[k].cure&&it[k]).forEach(k=>list.push([k,`${ITEMS[k].n}<small>×${it[k]}</small>`]));if(it.charm)list.push(['charm',`Lucky Charm<small>Heals whole team</small>`]); bact.innerHTML=(list.length?list.map(([k,l])=>`<button class="bgi" data-u="${k}">${k==='charm'?'':icon(k)}<span>${l}</span></button>`).join(''):'<button disabled>Nothing usable</button>')+`<button class="w" data-a="back">Back</button>`}
 async function attack(att,def,mv,mine){if(!B)return;
  const as=sprOf(att),ds=sprOf(def);
  await say(`${B.dbl&&att===B.ally?B.allyName+"'s ":mine?'':(B.tr?'Foe ':'Wild ')}${nm(att)} used ${mv.n}!`,800);
