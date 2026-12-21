@@ -802,7 +802,7 @@ function render(t){CM=M();const mw=CM.w*16,mh=CM.h*16;
  CM.bld.forEach(b=>{const sx=b.x*16-camX,sy=b.y*16-camY;if(sx>-b.w*16&&sx<260&&sy>-b.h*16&&sy<200)drawBuilding(b,sx,sy)});
  CM.items.forEach(it=>{if(!S.flags[it.id])drawItem(it.x*16-camX,it.y*16-camY,t)});
  const ents=CM.ents.filter(e=>!e.show||e.show()).sort((a,b)=>a.y-b.y);let drawnP=false;
- ents.forEach(e=>{if(!drawnP&&e.y>S.y){drawPlayerAt();drawnP=true}const sx=e.x*16-camX,sy=e.y*16-camY;if(e.legend){const bob=Math.round(Math.sin(t/300)*1.5);ctx.fillStyle='rgba(20,10,40,.3)';ctx.beginPath();ctx.ellipse(sx+16,sy+30,16,4,0,0,7);ctx.fill();{const im=spr(e.sid||77);ctx.drawImage(im,sx-(im.width>32?8:0),sy-(im.width>32?20:8)+bob,im.width>32?48:32,im.width>32?48:32)};return}drawPerson(sx,sy,0,e.dir==null?2:e.dir,e.look);if(e.alert&&t-e.alert<900){ctx.fillStyle='#22172a';ctx.fillRect(sx+5,sy-9,6,8);ctx.fillStyle='#ffcf3d';ctx.fillRect(sx+6,sy-8,4,6);ctx.fillStyle='#22172a';ctx.fillRect(sx+7,sy-7,2,3);ctx.fillRect(sx+7,sy-3,2,1)}});
+ ents.forEach(e=>{if(!drawnP&&e.y>S.y){drawPlayerAt();drawnP=true}const sx=e.x*16-camX,sy=e.y*16-camY;if(e.legend){const bob=Math.round(Math.sin(t/300)*1.5);ctx.fillStyle='rgba(20,10,40,.3)';ctx.beginPath();ctx.ellipse(sx+16,sy+30,16,4,0,0,7);ctx.fill();{const lid=e.sid||77,lsy=lsh(lid),im=spr(lid,false,lsy);ctx.drawImage(im,sx-(im.width>32?8:0),sy-(im.width>32?20:8)+bob,im.width>32?48:32,im.width>32?48:32);if(lsy){ctx.fillStyle='#fff6b0';for(let q=0;q<4;q++){const a=t/400+q*1.57,ph=(Math.sin(t/180+q*2)+1)/2;if(ph>.5){const px=sx+16+Math.cos(a)*22,py=sy+6+bob+Math.sin(a)*16;ctx.fillRect(px-1,py,3,1);ctx.fillRect(px,py-1,1,3)}}}};return}drawPerson(sx,sy,0,e.dir==null?2:e.dir,e.look);if(e.alert&&t-e.alert<900){ctx.fillStyle='#22172a';ctx.fillRect(sx+5,sy-9,6,8);ctx.fillStyle='#ffcf3d';ctx.fillRect(sx+6,sy-8,4,6);ctx.fillStyle='#22172a';ctx.fillRect(sx+7,sy-7,2,3);ctx.fillRect(sx+7,sy-3,2,1)}});
  if(!drawnP)drawPlayerAt();
  function drawPlayerAt(){const sx=px-camX,sy=py-camY;if(gc(CM,S.x,S.y)==='w'){ctx.fillStyle='#e8f6ff';ctx.beginPath();ctx.ellipse(sx+8,sy+13,8,3,0,0,7);ctx.fill();ctx.fillStyle='#4f94e6';ctx.fillRect(sx+2,sy+12,12,2);drawPerson(sx,sy-1,0,S.dir,Object.assign({},PME(),{rows:10}),ctx,1);ctx.fillStyle=(Math.floor(performance.now()/300))%2?'#ffffff':'#bfe6ff';ctx.fillRect(sx,sy+14,3,1);ctx.fillRect(sx+13,sy+14,3,1)}else if(moveMode()==='bike'&&gc(CM,S.x,S.y)!=='g'){drawBike(sx,sy,S.dir);drawPerson(sx,sy-3,0,S.dir,Object.assign({},PME(),{rows:10}),ctx,1)}else drawPerson(sx,sy,step,S.dir,PME());lastSX=sx;lastSY=sy;if(gc(CM,S.x,S.y)==='g'&&!anim){ctx.fillStyle=CM.th.grass;ctx.fillRect(sx+3,sy+12,2,3);ctx.fillRect(sx+11,sy+12,2,3)}}
  ambient(t);dayTint()}
@@ -1260,7 +1260,8 @@ const entAt=(x,y)=>visEnts().find(e=>e.x===x&&e.y===y||(e.legend&&(x===e.x||x===
 function loop(t){if(mode==='walk'||anim)render(t);if(mode==='walk'&&!anim&&held&&pn.style.display!=='block')tryMove(held);requestAnimationFrame(loop)}
 function gateBlocked(to){if(S.map==='meadow'&&to==='fernbrook'&&!F().tut)return["Prof. Linden: Wait! Catch your first Wildkin before heading to Fernbrook. Try the tall grass!"];return null}
 function warpTo(w,silentDoor){S.map=w.to;S.x=w.x;S.y=w.y;anim=null;held=null;hideMsg();save();onEnter()}
-async function onEnter(){showBanner();status();updMove();if(isCity(S.map))(S.visited=S.visited||{})[S.map]=1;else if(WORLD[S.map]&&WORLD[S.map].enc)(S.visited=S.visited||{})[S.map]=1;for(const k of Object.keys(S.cutd||{})){const[mp,x,y]=k.split(',');if(mp===S.map&&gc(M(),+x,+y)==='C')sc(M(),+x,+y,',')}playMusic(M().music);
+const LSH={};const lsh=id=>(id in LSH)?LSH[id]:(LSH[id]=Math.random()<(F().rcharm?.03:.01));
+async function onEnter(){if(S.map==='peak')for(const k in LSH)delete LSH[k];showBanner();status();updMove();if(isCity(S.map))(S.visited=S.visited||{})[S.map]=1;else if(WORLD[S.map]&&WORLD[S.map].enc)(S.visited=S.visited||{})[S.map]=1;for(const k of Object.keys(S.cutd||{})){const[mp,x,y]=k.split(',');if(mp===S.map&&gc(M(),+x,+y)==='C')sc(M(),+x,+y,',')}playMusic(M().music);
  if(S.map==='lab'&&!S.started&&!F().introDone&&!F().labHint){F().labHint=1;mode='talk';await wait(300);await say('Professor Linden is waiting by his desk. Walk up to him to talk.',2200);mode='walk';hideMsg()}
  else if(S.map==='meadow'&&F().lab&&!F().tutStart){mode='talk';await wait(250);await meadowLesson();}}
 function tryMove([dx,dy]){if(mode!=='walk'||anim)return;S.dir=dy<0?0:dx>0?1:dy>0?2:3;const m=M(),nx=S.x+dx,ny=S.y+dy;
@@ -1377,7 +1378,7 @@ const today=()=>new Date().toDateString().replace(/ /g,'');
 const rmTeam=e=>e.team().map(([sd,l])=>{let id=sd;const L=Math.min(80,l+34);while(SP[id].next!=null&&SP[id].evl&&L>=SP[id].evl)id=SP[id].next;return[id,L]});
 async function startBattle(opt={}){
  mode='battle';B={me:lead(),busy:true,tr:opt.npc||null,legend:!!opt.legend,queue:[]};
- if(B.tr){B.queue=B.tr.team().map(([sid,lv])=>mk(sid,lv));B.foe=B.queue.shift()}else if(B.legend){B.foe=mk(opt.sid||77,opt.lv||50,Math.random()<(F().rcharm?.03:.01));B.lflag=opt.flag||'legend'}else{B.foe=wild();B.tut=F().tutStart&&!F().tut}
+ if(B.tr){B.queue=B.tr.team().map(([sid,lv])=>mk(sid,lv));B.foe=B.queue.shift()}else if(B.legend){B.foe=mk(opt.sid||77,opt.lv||50,lsh(opt.sid||77));B.lflag=opt.flag||'legend'}else{B.foe=wild();B.tut=F().tutStart&&!F().tut}
  B.wx=M().interior?'':weatherOf(S.map);B.ps={[B.foe.sid]:!!S.seen[B.foe.sid]};S.seen[B.foe.sid]=1;
  playMusic(B.legend||(B.tr&&B.tr.seal!=null)?'seal':'battle');sfx('start');
  pad.classList.add('off');bact.classList.remove('off');lock();
