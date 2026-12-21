@@ -93,3 +93,13 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 
 ## Custom domain (Dec 20, 2026)
 - Bought galewild.com at Porkbun ($11.81/yr). DNS: 4 GitHub A records (185.199.108-111.153) + CNAME www -> pocketwilds-maker.github.io. CNAME file in repo. Supabase Site URL/redirects need https://galewild.com.
+
+
+## Dec 21, 2026 – New region, rebalance, lore (done)
+- Region after Galecrest: Cinder Trail > Emberwick (Ash) > Frostmere Trail > Frostmere (Rime) > Bog Trail > Mirebottom (Vela) > Circuit Road > Voltara (Vex, Stormcaller HQ) > Summit Peak. 8 Seals.
+- Vex: first fight at Duskhollow, final fight in Voltara HQ (flag vexhq) gives the Stormcall Orb, the key to the peak's shrines.
+- Peak: Vaelshade Lv 72 (Dragon/Dark), then Vaelstrix Lv 72 (Dragon/Grass) and Aurorath Lv 75. All three return if knocked out.
+- Lore: the sky has two halves. Vaelstrix keeps the calm, Vaelshade (grown by Vex from a Vaelstrix scale) carries the storm. The sky rests only when both are at peace. Catching both plays a Twin Bond scene.
+- 102 Wildkin. Stat totals by tier: base 285-320, middle 395-420, 3-stage final 515-540, 2-stage final 480-515, single 455-490, Apexwyrm 600, legends 600-655.
+- Movepools v2 (types + physical/special lean + coverage + FLAVOR moves). Move animations by category (physical contact, special projectile/beam, status glow/haze).
+- Roblox port (Project-style layout) mirrors all of this; its Data module is generated from this file.
