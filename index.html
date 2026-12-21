@@ -971,7 +971,7 @@ SP[63].evn=1;
 // Typing rework (Dec 21, 2026, agreed with Carlos): Frostub > Glacimoth is now a 2-stage line, Cryolith stands alone,
 // and these typings were changed for variety and to fit their designs.
 {const T=n=>SP.find(x=>x.name===n),setT=(n,a,b)=>{const x=T(n);x.type=a;x.type2=b||null};
- setT('Ashwing','fire','dark');setT('Ashwarden','fire','fighting');setT('Tidemaw','water','dark');setT('Abyssaur','water','dark');setT('Thornox','grass','ground');setT('Verdantor','grass','ground');setT('Lumoth','bug','psychic');setT('Hexamander','bug','fire');setT('Vaelshade','dragon','dark');
+ setT('Ashwing','fire','dark');setT('Ashwarden','fire','fighting');setT('Tidemaw','water','dark');setT('Abyssaur','water','dark');setT('Thornox','grass','ground');setT('Verdantor','grass','ground');setT('Lumoth','bug','psychic');setT('Hexamander','bug','fire');setT('Vaelshade','dragon','dark');setT('Blightcap','poison','ghost');
  const fr=T('Frostub'),gm=T('Glacimoth'),cr=T('Cryolith');fr.evl=28;gm.next=null;delete gm.evl;gm.evo=2;cr.evo=1;cr.fam='Cryolith'}
 const evoText=sp=>sp.legend?'Legendary':sp.next==null?(SP.some(x=>x.next===sp.id)?'Final form':'Does not evolve'):sp.evl?`Evolves at Lv ${sp.evl}${sp.evn?' at night':''}`:`Evolves with a ${ITEMS[sp.evs].n}`;
 const SPAWN={meadow:[[0,'c'],[27,'c'],[33,'c'],[61,'c'],[58,'u'],[65,'u'],[21,'u'],[12,'r'],[63,'r'],[60,'v']],
