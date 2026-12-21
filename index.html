@@ -1872,11 +1872,13 @@ for(const m of Object.values(WORLD)){const st=Object.keys(m.warps)[0];if(!st){ou
  for(const k of Object.keys(m.warps)){const w=m.warps[k];if(!WORLD[w.to])out.push(`${m.id}: warp to missing map ${w.to}`)}
 }
 return out})();
-function enableDev(){if(DEV.btn)return;DEV.on=true;const b=document.createElement('button');DEV.btn=b;b.textContent='DEV';b.className='btn';b.style.cssText='position:fixed;right:10px;bottom:10px;z-index:60;padding:8px 14px;font-weight:700;background:#ffd23f;color:#1a1330';b.onclick=()=>devPanel();document.body.appendChild(b);addEventListener('keydown',e=>{if(e.key==='`')devPanel()});$('pn').addEventListener('click',e=>{const t=e.target.closest('[data-dv]');if(t)devAct(t.dataset.dv)})}
-if(/[?&]debug/.test(location.search))window.__pw={get S(){return S},get mode(){return mode},WORLD,
+function enableDev(){if(DEV.btn)return;DEV.on=true;if(/[?&]debug/.test(location.search))enableDebug();const b=document.createElement('button');DEV.btn=b;b.textContent='DEV';b.className='btn';b.style.cssText='position:fixed;right:10px;bottom:10px;z-index:60;padding:8px 14px;font-weight:700;background:#ffd23f;color:#1a1330';b.onclick=()=>devPanel();document.body.appendChild(b);addEventListener('keydown',e=>{if(e.key==='`')devPanel()});$('pn').addEventListener('click',e=>{const t=e.target.closest('[data-dv]');if(t)devAct(t.dataset.dv)})}
+const LOCALDEV=['localhost','127.0.0.1'].includes(location.hostname);
+function enableDebug(){if(window.__pw)return;window.__pw={get S(){return S},get mode(){return mode},WORLD,
  blocked(m,x,y){if(x<0||y<0||x>=m.w||y>=m.h)return true;if(SOLID.includes(gc(m,x,y)))return true;if(m.bld.some(b=>x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h))return true;if(m.ents.some(e=>(!e.show||e.show())&&e.x===x&&e.y===y))return true;if(m.talkAt[x+','+y])return true;return false},
  path(tx,ty,avoidGrass){const m=M(),q=[[S.x,S.y]],prev={},key=(x,y)=>x+','+y;prev[key(S.x,S.y)]=null;while(q.length){const[x,y]=q.shift();if(x===tx&&y===ty){const out=[];let k=key(x,y);while(prev[k]){const[px,py]=prev[k].split(',').map(Number);const[cx,cy]=k.split(',').map(Number);out.unshift([cx-px,cy-py]);k=prev[k]}return out}for(const[dx,dy]of[[0,-1],[1,0],[0,1],[-1,0]]){const nx=x+dx,ny=y+dy,k=key(nx,ny);if(k in prev)continue;if(!(nx===tx&&ny===ty)&&(this.blocked(m,nx,ny)||(avoidGrass&&gc(m,nx,ny)==='g')||m.warps[k]))continue;prev[k]=key(x,y);q.push([nx,ny])}}return null},
- step(d){tryMove(d)},tele(m,x,y){S.map=m;S.x=x;S.y=y;onEnter()},give(o){Object.assign(S,o);status()},ev(c){return eval(c)}};
+ step(d){tryMove(d)},tele(m,x,y){S.map=m;S.x=x;S.y=y;onEnter()},give(o){Object.assign(S,o);status()},ev(c){return eval(c)}}}
+if(LOCALDEV&&/[?&]debug/.test(location.search))enableDebug();
 const boot=()=>{window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{})};if(ATLAS.complete&&ATLAS.naturalWidth){ATLAS_OK=true;boot()}else{ATLAS.onload=()=>{ATLAS_OK=true;boot()};ATLAS.onerror=boot}
 // --- who's online tracker ---
 (function () {
