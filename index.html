@@ -1133,7 +1133,7 @@ const fresh=()=>({v:5,editAt:0,syncedAt:0,name:'',started:false,starter:3,flags:
 let saveT;function save(edit=true){if(edit)S.editAt=Date.now();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('pocketwilds2',JSON.stringify(S));const t=$('svt');if(t&&Date.now()-(window._svT||0)>45000){window._svT=Date.now();t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1400)}}catch(e){}},200);if(edit)setTimeout(checkAch,0);if(edit&&user&&cloudReady){clearTimeout(cloudT);cloudT=setTimeout(cloudPush,4000)}}
 
 const SB_URL='https://ciorciprbaesvgiwqlwe.supabase.co',SB_KEY='sb_publishable_5PIpuIXxOdn_Zt2EB124cQ_nkUFdF4l';
-let sb=null,user=null,cloudT=null,cloudReady=false,cloudErr='';
+const OWNER_ID='2acd9fad-8cc1-489f-a2bb-829eef245752';let sb=null,user=null,cloudT=null,cloudReady=false,cloudErr='';
 try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'implicit',persistSession:true,detectSessionInUrl:true,autoRefreshToken:true}})}catch(e){sb=null}
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function cloudPush(){if(!sb||!user||!S.started)return;clearTimeout(cloudT);S.syncedAt=Date.now();try{localStorage.setItem('pocketwilds2',JSON.stringify(S))}catch(e){}const{error}=await sb.from('saves').upsert({user_id:user.id,data:S,updated_at:new Date(S.syncedAt).toISOString()});cloudErr=error?error.message:''}
@@ -1150,7 +1150,7 @@ async function syncOnSignIn(){if(!sb||!user)return;try{if(location.hash.includes
  if(le<=ls+2000){cloudReady=true;if(mode==='walk'||mode==='title'){applySave(c);say('Loaded your latest progress from the cloud.',3000)}return}
  pendingCloud=c;mode='start';openPanel(`<h2>Which save should we keep?</h2><p>Your cloud save and this device's save are different.</p><button class="btn" data-keep="cloud">Cloud: ${sumOf(c)}</button><br><button class="btn" data-keep="here">This device: ${sumOf(S)}</button>`);pn.querySelector('.x').style.display='none'}
 async function keepSave(k){cloudReady=true;if(k==='cloud'&&pendingCloud)applySave(pendingCloud);else{hideTitle();mode='walk';closePanel()}pendingCloud=null;await cloudPush();say('Your save is synced to the cloud.',2500)}
-if(sb)sb.auth.onAuthStateChange((ev,session)=>{const u=session&&session.user||null;if(u&&(!user||user.id!==u.id)){user=u;cloudReady=false;setTimeout(syncOnSignIn,0)}else if(!u){user=null;cloudReady=false}});
+if(sb)sb.auth.onAuthStateChange((ev,session)=>{const u=session&&session.user||null;if(u&&u.id===OWNER_ID)setTimeout(enableDev,0);else if(!u&&DEV.on)location.reload();if(u&&(!user||user.id!==u.id)){user=u;cloudReady=false;setTimeout(syncOnSignIn,0)}else if(!u){user=null;cloudReady=false}});
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&user&&cloudReady)cloudPush()});
 function accountPanel(fromIntro){
  let h=`<h2>Cloud save</h2>`;
@@ -1828,7 +1828,7 @@ function DEVDATA(){const out=[];SP.forEach(sp=>{const nm='#'+(sp.id+1)+' '+sp.na
   if(sp.next!=null&&!SP[sp.next])out.push(nm+': evolves into a missing Wildkin');
   try{const m=mk(sp.id,50),st=stats(m);['hp','atk','def','spd'].forEach(k=>{if(!(st[k]>0)||!isFinite(st[k]))out.push(nm+': bad '+k+' stat '+st[k])});const mv=moves(m);if(!mv.length)out.push(nm+': knows no moves');mv.forEach(v=>{if(!v||!v.n||!TYPES.includes(v.t))out.push(nm+': broken move '+JSON.stringify(v&&v.n))});learnset(sp.id).forEach(([lv,id])=>{if(!MOVES[id])out.push(nm+': learnset has missing move '+id)})}catch(e){out.push(nm+': crashed making it at Lv 50: '+e.message)}
   TYPES.forEach(t=>{const e=effS(t,sp.id);if(![0,.25,.5,1,2,4].includes(e))out.push(nm+`: odd damage multiplier ${e} from ${t}`)})});return out}
-const DEV={on:/[?&]dev/.test(location.search),noEnc:false};
+const DEV={on:false,noEnc:false};
 const DEVSTEPS=[['Start (no starter)',[]],['Got starter, beat Juno',['mom','introDone','juno1','lab']],['Tutorial done',['tutStart','tut']],['Meadow Seal + shoes',['fern','shoes']],['Juno at the pond done',['junoF']],['Lakeshore Seal',['marina']],['Stormcallers gone',['grunt1']],['Got bike',['bike']],['Ridge Seal',['basalt']],['Juno (Stonereach) done',['juno2']],['Hollow Seal',['nyx']],['Vex 1 beaten',['vex1']],['Summit Seal',['gale']],['Juno final done',['juno3']],['Vex 2 beaten',['vex2']],['Game beaten',['legend']]];
 function devSpot(id){for(const m of Object.values(WORLD))for(const w of Object.values(m.warps))if(w.to===id&&!w.out)return[w.x,w.y];const m=WORLD[id];for(let r=0;r<20;r++)for(let y=Math.max(1,(m.h>>1)-r);y<=Math.min(m.h-2,(m.h>>1)+r);y++)for(let x=1;x<m.w-1;x++){if(!SOLID.includes(gc(m,x,y))&&!m.bld.some(b=>x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h)&&!m.ents.some(e=>e.x===x&&e.y===y))return[x,y]}return[1,1]}
 function devPanel(){const maps=Object.values(WORLD);openPanel(head('Dev menu','Testing tools. Only shows with ?dev in the link.')+`<p><button class="btn pri" data-prog>Progress report (admin)</button></p><h3>Teleport</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="dvMap" class="inp" style="flex:1;min-width:200px">${maps.map(m=>`<option value="${m.id}"${m.id===S.map?' selected':''}>${esc(m.name||m.id)} (${m.id})</option>`).join('')}</select><button class="btn pri" data-dv="tp">Go</button></div>
@@ -1869,7 +1869,7 @@ for(const m of Object.values(WORLD)){const st=Object.keys(m.warps)[0];if(!st){ou
  for(const k of Object.keys(m.warps)){const w=m.warps[k];if(!WORLD[w.to])out.push(`${m.id}: warp to missing map ${w.to}`)}
 }
 return out})();
-if(DEV.on){const b=document.createElement('button');b.textContent='DEV';b.className='btn';b.style.cssText='position:fixed;right:10px;bottom:10px;z-index:60;padding:8px 14px;font-weight:700;background:#ffd23f;color:#1a1330';b.onclick=()=>devPanel();document.body.appendChild(b);addEventListener('keydown',e=>{if(e.key==='`')devPanel()});$('pn').addEventListener('click',e=>{const t=e.target.closest('[data-dv]');if(t)devAct(t.dataset.dv)})}
+function enableDev(){if(DEV.btn)return;DEV.on=true;const b=document.createElement('button');DEV.btn=b;b.textContent='DEV';b.className='btn';b.style.cssText='position:fixed;right:10px;bottom:10px;z-index:60;padding:8px 14px;font-weight:700;background:#ffd23f;color:#1a1330';b.onclick=()=>devPanel();document.body.appendChild(b);addEventListener('keydown',e=>{if(e.key==='`')devPanel()});$('pn').addEventListener('click',e=>{const t=e.target.closest('[data-dv]');if(t)devAct(t.dataset.dv)})}
 if(/[?&]debug/.test(location.search))window.__pw={get S(){return S},get mode(){return mode},WORLD,
  blocked(m,x,y){if(x<0||y<0||x>=m.w||y>=m.h)return true;if(SOLID.includes(gc(m,x,y)))return true;if(m.bld.some(b=>x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h))return true;if(m.ents.some(e=>(!e.show||e.show())&&e.x===x&&e.y===y))return true;if(m.talkAt[x+','+y])return true;return false},
  path(tx,ty,avoidGrass){const m=M(),q=[[S.x,S.y]],prev={},key=(x,y)=>x+','+y;prev[key(S.x,S.y)]=null;while(q.length){const[x,y]=q.shift();if(x===tx&&y===ty){const out=[];let k=key(x,y);while(prev[k]){const[px,py]=prev[k].split(',').map(Number);const[cx,cy]=k.split(',').map(Number);out.unshift([cx-px,cy-py]);k=prev[k]}return out}for(const[dx,dy]of[[0,-1],[1,0],[0,1],[-1,0]]){const nx=x+dx,ny=y+dy,k=key(nx,ny);if(k in prev)continue;if(!(nx===tx&&ny===ty)&&(this.blocked(m,nx,ny)||(avoidGrass&&gc(m,nx,ny)==='g')||m.warps[k]))continue;prev[k]=key(x,y);q.push([nx,ny])}}return null},
@@ -1877,6 +1877,45 @@ if(/[?&]debug/.test(location.search))window.__pw={get S(){return S},get mode(){r
 const boot=()=>{window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{})};if(ATLAS.complete&&ATLAS.naturalWidth){ATLAS_OK=true;boot()}else{ATLAS.onload=()=>{ATLAS_OK=true;boot()};ATLAS.onerror=boot}
 
 }
+</script>
+<script>
+(function () {
+  var KEY_ID = 'galewild_guest_id', KEY_NAME = 'galewild_trainer_name';
+
+  function guestId() {
+    var id = null;
+    try { id = localStorage.getItem(KEY_ID); } catch (e) {}
+    if (!id) {
+      id = 'guest-' + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 8);
+      try { localStorage.setItem(KEY_ID, id); } catch (e) {}
+    }
+    return id;
+  }
+
+  function trainerName() {
+    // Uses the save's name if the game has one, otherwise asks once.
+    try { if (typeof S !== 'undefined' && S && S.name) return S.name; } catch (e) {}
+    var n = null;
+    try { n = localStorage.getItem(KEY_NAME); } catch (e) {}
+    if (!n) {
+      n = (prompt('Pick a trainer name (shown only to the game owner):') || '').trim().slice(0, 16);
+      if (!n) n = 'Guest';
+      try { localStorage.setItem(KEY_NAME, n); } catch (e) {}
+    }
+    return n;
+  }
+
+  function beat() {
+    if (document.hidden) return;                    // tab in background = not playing
+    if (typeof sb === 'undefined' || !sb) return;   // game's Supabase client not ready yet
+    sb.rpc('galewild_heartbeat', { p_guest_id: guestId(), p_name: trainerName() })
+      .then(function (r) { if (r.error) console.warn('heartbeat', r.error.message); });
+  }
+
+  setTimeout(beat, 3000);
+  setInterval(beat, 30000);                          // every 30 seconds
+  document.addEventListener('visibilitychange', beat);
+})();
 </script>
 </body>
 </html>

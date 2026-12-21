@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Galewild – Who's online</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #14132a; color: #e9e7ff; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-size: 20px; margin: 0 0 16px; color: #ffd34d; }
+  .card { background: #211f3d; border: 1px solid #3a3766; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .big { font-size: 56px; font-weight: 800; line-height: 1; color: #7dff9a; }
+  .muted { color: #a19ec9; font-size: 13px; }
+  ul { list-style: none; padding: 0; margin: 8px 0 0; }
+  li { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px solid #312e58; font-size: 15px; }
+  li:first-child { border-top: 0; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #7dff9a; margin-right: 8px; }
+  .tag { font-size: 11px; padding: 2px 6px; border-radius: 6px; background: #3a3766; color: #c9c6ff; margin-left: 6px; }
+  input, button { font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid #3a3766; }
+  input { width: 100%; box-sizing: border-box; background: #14132a; color: #fff; margin-bottom: 8px; }
+  button { background: #ffd34d; color: #14132a; font-weight: 700; border: 0; cursor: pointer; }
+  .hide { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Galewild · Who's online</h1>
+
+  <div id="login" class="card hide">
+    <p>Sign in with the owner email. You'll get a link.</p>
+    <input id="email" type="email" placeholder="you@email.com">
+    <button id="send">Send sign-in link</button>
+    <p id="msg" class="muted"></p>
+  </div>
+
+  <div id="panel" class="hide">
+    <div class="card">
+      <div class="muted">Playing right now</div>
+      <div id="count" class="big">–</div>
+      <div id="split" class="muted"></div>
+      <ul id="online"></ul>
+    </div>
+    <div class="card">
+      <div class="muted">Recent players (last 7 days)</div>
+      <ul id="recent"></ul>
+    </div>
+    <p class="muted">Updates every 15 seconds. <span id="updated"></span> · <a href="#" id="out" style="color:#a19ec9">Sign out</a></p>
+  </div>
+</div>
+
+<script>
+const sb = supabase.createClient('https://ciorciprbaesvgiwqlwe.supabase.co', 'sb_publishable_5PIpuIXxOdn_Zt2EB124cQ_nkUFdF4l',
+  { auth: { flowType: 'implicit', persistSession: true, detectSessionInUrl: true, autoRefreshToken: true } });
+const ONLINE_SECONDS = 75;
+const $ = id => document.getElementById(id);
+let timer = null;
+
+function ago(t) {
+  const s = Math.round((Date.now() - new Date(t)) / 1000);
+  if (s < 60) return s + 's ago';
+  if (s < 3600) return Math.round(s / 60) + 'm ago';
+  if (s < 86400) return Math.round(s / 3600) + 'h ago';
+  return Math.round(s / 86400) + 'd ago';
+}
+function row(p, live) {
+  const li = document.createElement('li');
+  const left = document.createElement('span');
+  if (live) { const d = document.createElement('span'); d.className = 'dot'; left.appendChild(d); }
+  left.appendChild(document.createTextNode(p.name));
+  if (p.is_guest) { const t = document.createElement('span'); t.className = 'tag'; t.textContent = 'guest'; left.appendChild(t); }
+  const right = document.createElement('span'); right.className = 'muted'; right.textContent = ago(p.last_seen);
+  li.append(left, right); return li;
+}
+
+async function load() {
+  const since = new Date(Date.now() - 7 * 86400000).toISOString();
+  const { data, error } = await sb.from('online_players').select('name,is_guest,last_seen')
+    .gte('last_seen', since).order('last_seen', { ascending: false }).limit(200);
+  if (error) { $('split').textContent = 'Error: ' + error.message; return; }
+  const cutoff = Date.now() - ONLINE_SECONDS * 1000;
+  const online = data.filter(p => new Date(p.last_seen) >= cutoff);
+  $('count').textContent = online.length;
+  const g = online.filter(p => p.is_guest).length;
+  $('split').textContent = (online.length - g) + ' signed in · ' + g + ' guests';
+  $('online').replaceChildren(...online.map(p => row(p, true)));
+  $('recent').replaceChildren(...data.map(p => row(p, false)));
+  $('updated').textContent = 'Last update ' + new Date().toLocaleTimeString();
+  if (!data.length) $('split').textContent = 'No one yet (or this account is not the admin).';
+}
+
+function show(session) {
+  $('login').classList.toggle('hide', !!session);
+  $('panel').classList.toggle('hide', !session);
+  clearInterval(timer);
+  if (session) { load(); timer = setInterval(load, 15000); }
+}
+
+$('send').onclick = async () => {
+  const email = $('email').value.trim();
+  if (!email) return;
+  const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
+  $('msg').textContent = error ? error.message : 'Check your email for the link.';
+};
+$('out').onclick = e => { e.preventDefault(); sb.auth.signOut(); };
+sb.auth.onAuthStateChange((_e, session) => show(session));
+sb.auth.getSession().then(({ data }) => show(data.session));
+</script>
+</body>
+</html>
