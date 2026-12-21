@@ -336,6 +336,36 @@ textarea.code{width:100%;min-height:90px;font:14px/1.3 ui-monospace,monospace;bo
 .bp button.bgi{display:flex;align-items:center;gap:10px;text-align:left;padding:6px 12px}
 .bp button.bgi .ico{width:38px;height:38px;border-radius:10px;flex:none}
 .bp button.bgi span{flex:1;line-height:1.2}
+
+#evo{position:absolute;inset:0;z-index:9;overflow:hidden;background:radial-gradient(circle at 50% 42%,#33407e 0,#151b3d 45%,#070914 80%);opacity:0;transition:opacity .45s;container-type:size}
+#evo.in{opacity:1}#evo.out{opacity:0}
+#evo .evrays{position:absolute;left:50%;top:42%;width:170cqmax;height:170cqmax;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(rgba(255,226,140,.11) 0 7deg,transparent 7deg 18deg);opacity:0;transition:opacity 1s;animation:evspin 9s linear infinite}
+#evo.go .evrays{opacity:1}
+#evo .evglow{position:absolute;left:50%;top:42%;width:55cqmin;height:55cqmin;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,246,200,.55),transparent 65%);opacity:0;transition:opacity .8s}
+#evo.go .evglow{opacity:1;animation:evpulse 1.1s ease-in-out infinite}
+#evc{position:absolute;left:50%;top:42%;width:46cqmin;height:46cqmin;translate:-50% -50%;image-rendering:pixelated;transition:filter .5s}
+#evo.sil #evc{filter:brightness(0) invert(1) drop-shadow(0 0 10px #fff6c8) drop-shadow(0 0 24px #ffe58a)}
+#evc.pop{animation:evpop .18s ease-out}
+#evo.white::after{content:'';position:absolute;inset:0;background:#fff;animation:evwhite .9s ease-out forwards}
+#evo .evspk i{position:absolute;width:1.4cqmin;height:1.4cqmin;background:#fff6c8;border-radius:50%;box-shadow:0 0 8px #ffe58a;opacity:0;animation:evfloat 1.8s ease-out forwards}
+#evo .evspk i.b{width:1.8cqmin;height:1.8cqmin;animation:evburst 1.4s ease-out forwards}
+#evo .evmsg{position:absolute;left:2.4%;right:2.4%;bottom:3%;min-height:13%;padding:2.2cqh 4cqw;border-radius:14px;background:linear-gradient(180deg,#1f2a4d,#121935);border:3px solid #e7b84c;box-shadow:inset 0 0 0 2px #0a0f22,0 4px 0 rgba(0,0,0,.35);color:#fbf3dc;font-weight:600;font-size:clamp(14px,3.4cqw,30px);line-height:1.3}
+#evo .evstop{position:absolute;top:3%;right:3%;min-height:40px;padding:6px 18px;border-radius:999px;border:3px solid #e7b84c;background:linear-gradient(180deg,#232e52,#161d38);color:#fbf3dc;font-weight:700;font-size:15px}
+#evo .evstop:disabled{opacity:.6}
+@keyframes evspin{to{rotate:360deg}}
+@keyframes evpulse{50%{scale:1.15;opacity:.7}}
+@keyframes evpop{from{scale:1.12}to{scale:1}}
+@keyframes evwhite{0%{opacity:0}35%{opacity:1}100%{opacity:0}}
+@keyframes evfloat{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(0,-14cqh) scale(1)}}
+@keyframes evburst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+
+.dxmk{width:1.05em;height:1.05em;vertical-align:-.18em;flex:none;object-fit:contain}
+.dxmk.seen{color:#9fb4ff}
+.dex button{position:relative}
+.dex button>.dxmk{position:absolute;top:5px;right:6px;width:16px;height:16px}
+.dxd>.dxmk,.dxd div>.dxmk{width:18px;height:18px;margin-right:4px}
+.dxd>.dxmk{align-self:flex-start}
+.card .nm .dxmk{width:1em;height:1em;margin-right:-.2em}
 </style>
 <section class="ref">
  <h2>Trails</h2>
@@ -937,6 +967,9 @@ function sfx(k){if(!AU.ctx||SET.mute)return;const c=AU.ctx,t=c.currentTime+.01,d
  if(k==='super'){noise(t,.25,Object.assign({f:1200,ft:'lowpass',vol:.4},d));tone(220,t,.2,Object.assign({type:'sawtooth',vol:.15,slide:55},d))}
  if(k==='throw')tone(400,t,.25,Object.assign({type:'sine',vol:.2,slide:1200},d));
  if(k==='wobble')tone(300,t,.08,Object.assign({type:'square',vol:.12},d));
+ if(k==='evotick')tone(mtof(76+Math.floor(Math.random()*5)),t,.07,Object.assign({type:'triangle',vol:.1},d));
+ if(k==='evostart')[0,3,7,10,12,15].forEach((n,i)=>tone(mtof(60+n),t+i*.11,.3,Object.assign({type:'sine',vol:.16},d)));
+ if(k==='evodone'){[0,4,7,12,16,19,24].forEach((n,i)=>tone(mtof(67+n),t+i*.08,.35,Object.assign({type:'square',vol:.1},d)));[0,4,7,12].forEach(n=>tone(mtof(55+n),t+.6,1.1,Object.assign({type:'triangle',vol:.12},d)))}
  if(k==='catch')[0,4,7,12].forEach((n,i)=>tone(mtof(72+n),t+i*.09,.2,Object.assign({type:'triangle',vol:.2},d)));
  if(k==='faint')tone(500,t,.6,Object.assign({type:'triangle',vol:.2,slide:90},d));
  if(k==='level')[0,4,7,12,7,12].forEach((n,i)=>tone(mtof(67+n),t+i*.07,.15,Object.assign({type:'square',vol:.1},d)));
@@ -1265,7 +1298,7 @@ function playFX(type,mine){if(reduce)return wait(200);const[kind,cols]=FXT[type]
 
 
 // ---------- battle ----------
-function card(el,m,me){const s=stats(m),sp=SP[m.sid];const pct=Math.max(0,m.hp/s.hp*100),col=pct>50?'#46d36a':pct>20?'#ffc531':'#ff5a5a';el.innerHTML=`<div class="nm"><b>${esc(nm(m))}</b>${gsym(m)}${stTag(m)}<span class="lv">Lv ${m.lvl}</span></div><div class="hp"><span>HP</span><div class="bar"><i style="width:${pct}%;background:${col}"></i></div></div>`+(me?`<div class="hpn">${m.hp} / ${s.hp}</div><div class="bar xp"><i style="width:${Math.min(100,m.xp/need(m.lvl)*100)}%"></i></div>`:(B&&B.tr?`<div class="balls">${'●'.repeat(B.queue.length+1)}</div>`:`<div class="hpn">${tyName(m.sid)}</div>`))}
+function card(el,m,me){const s=stats(m),sp=SP[m.sid];const pct=Math.max(0,m.hp/s.hp*100),col=pct>50?'#46d36a':pct>20?'#ffc531':'#ff5a5a';el.innerHTML=`<div class="nm">${!me&&!m.uidAlly?(S.caught[m.sid]?MK_CAUGHT:B&&B.ps&&B.ps[m.sid]?MK_SEEN:''):''}<b>${esc(nm(m))}</b>${gsym(m)}${stTag(m)}<span class="lv">Lv ${m.lvl}</span></div><div class="hp"><span>HP</span><div class="bar"><i style="width:${pct}%;background:${col}"></i></div></div>`+(me?`<div class="hpn">${m.hp} / ${s.hp}</div><div class="bar xp"><i style="width:${Math.min(100,m.xp/need(m.lvl)*100)}%"></i></div>`:(B&&B.tr?`<div class="balls">${'●'.repeat(B.queue.length+1)}</div>`:`<div class="hpn">${tyName(m.sid)}</div>`))}
 function refresh(){if(!B)return;if(B.foe)card($('ecard'),B.foe,0);card($('mcard'),B.me,1);if(B.dbl){const e2=$('ecard2'),ac=$('acard');if(B.foe2){card(e2,B.foe2,0);e2.style.visibility='visible'}else e2.style.visibility='hidden';if(B.ally){card(ac,B.ally,0);ac.style.visibility='visible'}else ac.style.visibility='hidden'}}
 const paintFoe=()=>paint($('esp'),B.foe.sid,{shiny:B.foe.sh});
 const paintMe=()=>paint($('msp'),B.me.sid,{back:true,shiny:B.me.sh});
@@ -1308,7 +1341,7 @@ const rmTeam=e=>e.team().map(([sd,l])=>{let id=sd;const L=Math.min(80,l+34);whil
 async function startBattle(opt={}){
  mode='battle';B={me:lead(),busy:true,tr:opt.npc||null,legend:!!opt.legend,queue:[]};
  if(B.tr){B.queue=B.tr.team().map(([sid,lv])=>mk(sid,lv));B.foe=B.queue.shift()}else if(B.legend){B.foe=mk(opt.sid||77,opt.lv||50);B.lflag=opt.flag||'legend'}else{B.foe=wild();B.tut=F().tutStart&&!F().tut}
- B.wx=M().interior?'':weatherOf(S.map);S.seen[B.foe.sid]=1;
+ B.wx=M().interior?'':weatherOf(S.map);B.ps={[B.foe.sid]:!!S.seen[B.foe.sid]};S.seen[B.foe.sid]=1;
  playMusic(B.legend||(B.tr&&B.tr.seal!=null)?'seal':'battle');sfx('start');
  pad.classList.add('off');bact.classList.remove('off');lock();
  drawBattleBG(B.legend,M().interior);scr.dataset.m='battle';
@@ -1353,7 +1386,7 @@ async function attack(att,def,mv,mine){if(!B)return;
 async function foeTurn(){if(!B)return;if(B.dbl){await runDbl(null,0,true);return}if(B.foe.roam){await say(`${SP[B.foe.sid].name} soared away into the clouds!`,1700);endBattle();return}B.flinch={};await doMove(B.foe,B.me,pickFoe(),false);if(B)await residual()}
 async function checkFaint(){if(!B)return true;if(B.dbl)return dblFaints();
  if(B.foe.hp<=0){$('esp').classList.add('gone');sfx('faint');await say(`${B.tr?'Foe':B.legend?'':'Wild'} ${nm(B.foe)} fainted!`.trim());await gainXP(B.me,B.foe);
-  if(B.tr&&B.queue.length){B.foe=B.queue.shift();S.seen[B.foe.sid]=1;const es=$('esp');paintFoe();es.classList.remove('gone');cls(es,'inE',550);refresh();await say(`${B.tr.name} sent out ${nm(B.foe)}!`,1100);menu();return true}
+  if(B.tr&&B.queue.length){B.foe=B.queue.shift();(B.ps=B.ps||{})[B.foe.sid]=!!S.seen[B.foe.sid];S.seen[B.foe.sid]=1;const es=$('esp');paintFoe();es.classList.remove('gone');cls(es,'inE',550);refresh();await say(`${B.tr.name} sent out ${nm(B.foe)}!`,1100);menu();return true}
   if(B.tr){const n=B.tr,cash=n.team().reduce((a,x)=>a+x[1],0)*(n.seal!=null?20:12);await say(`You defeated ${n.name}!`,1400);if(n.win)await say(n.win,talkMs(n.win));S.money+=cash;sfx('buy');await say(`You got $${cash} for winning.`,1100);F()[n.flag||n.id]=1;(S.cnt=S.cnt||{}).wins=(S.cnt.wins||0)+1;endBattle();if(n.onWin){mode='talk';await n.onWin();if(mode==='talk'){mode='walk';hideMsg()}}goalUpdated();save();return true}
   if(B.legend){const fl=B.lflag;if(fl==='legend'){await say('Vaelshade crashes into the clouds, and the storm begins to clear...',3000);F().legend=1;endBattle();ending(false)}else{await say(`${SP[B.foe.sid].name} fades back into the sky...`,2400);F()[fl]=1;endBattle();save()}return true}
   const cash=B.foe.lvl*8;S.money+=cash;await say(`You found $${cash}.`,800);const tut=B.tut;endBattle();if(tut){mode='talk';await talk(["Prof. Linden: Oops! You knocked it out. That's okay, try again with the next one.","Remember: weaken it, then throw a capsule while it's still standing."]);mode='walk';hideMsg()}return true}
@@ -1362,12 +1395,35 @@ async function checkFaint(){if(!B)return true;if(B.dbl)return dblFaints();
 async function levelUps(m,quiet){
  while(m.xp>=need(m.lvl)&&m.lvl<100){const before=stats(m).hp,oldMv=moves(m).map(x=>x.n);m.xp-=need(m.lvl);m.lvl++;m.hp=Math.max(0,m.hp+stats(m).hp-before);if(m===B.me)refresh();sfx('level');await say(`${nm(m)} grew to level ${m.lvl}!`,quiet?800:1000);
   for(const id of learnAt(m.sid,m.lvl))await learnMove(m,id);
-  if(SP[m.sid].next!=null&&SP[m.sid].evl&&m.lvl>=SP[m.sid].evl&&(!SP[m.sid].evn||isNight())){(S.cnt=S.cnt||{}).evo=(S.cnt.evo||0)+1;const old=SP[m.sid].name;await say(`What? ${old} is evolving!`,1200);for(let k=0;k<4;k++){flash('#fff');sfx('click');await wait(220)}const hpf=m.hp/stats(m).hp;m.sid=SP[m.sid].next;m.hp=Math.round(stats(m).hp*hpf);if(m===B.me)paintMe();S.seen[m.sid]=S.caught[m.sid]=1;if(m.sh)S.shiny[m.sid]=1;refresh();sfx('catch');await say(`${old} evolved into ${SP[m.sid].name}!`,1400)}}}
+  if(SP[m.sid].next!=null&&SP[m.sid].evl&&m.lvl>=SP[m.sid].evl&&(!SP[m.sid].evn||isNight())&&!EVQ.includes(m))EVQ.push(m)}}
+
+// ---------- evolution scene ----------
+const EVQ=[];let evoBusy=false;
+async function runEvos(){if(evoBusy)return;evoBusy=true;try{let n=0;while(mode!=='walk'&&n++<200)await wait(300);while(EVQ.length){const m=EVQ.shift(),sp=SP[m.sid];if(m.hp>0&&sp.next!=null&&sp.evl&&m.lvl>=sp.evl&&(!sp.evn||isNight())&&S.party.includes(m))await evoScene(m,sp.next,true)}}finally{evoBusy=false;save();status()}}
+async function evoScene(m,to,canStop){const from=m.sid,oldN=nm(m);mode='evo';hideMsg();
+ const ov=document.createElement('div');ov.id='evo';ov.innerHTML='<div class="evrays"></div><div class="evglow"></div><canvas id="evc" width="96" height="96"></canvas><div class="evspk"></div><div class="evmsg"></div>'+(canStop?'<button class="evstop" type="button">Stop</button>':'');scr.appendChild(ov);
+ const c=ov.querySelector('#evc'),tx=ov.querySelector('.evmsg'),spk=ov.querySelector('.evspk');let stopped=false;
+ const draw=sid=>{paint(c,sid,{shiny:m.sh});c.style.width=''};
+ const btn=ov.querySelector('.evstop');if(btn)btn.onclick=e=>{e.stopPropagation();stopped=true;btn.disabled=true;btn.textContent='Stopping...'};
+ const sparkle=(n,burst)=>{for(let i=0;i<n;i++){const s=document.createElement('i');const a=Math.random()*Math.PI*2,r=burst?30+Math.random()*30:Math.random()*40;s.style.left=(50+Math.cos(a)*(burst?4:r))+'%';s.style.top=(42+Math.sin(a)*(burst?4:r*.8))+'%';s.style.setProperty('--dx',Math.cos(a)*r+'cqw');s.style.setProperty('--dy',Math.sin(a)*r+'cqh');s.style.animationDelay=(burst?0:Math.random()*1.2)+'s';if(burst)s.className='b';spk.appendChild(s);setTimeout(()=>s.remove(),2600)}};
+ draw(from);requestAnimationFrame(()=>ov.classList.add('in'));
+ tx.textContent=`What? ${oldN} is evolving!`;sfx('evostart');await wait(1900);
+ ov.classList.add('go','sil');sparkle(14);await wait(900);
+ let d=560,cur=from,flip=0;
+ while(d>45){if(stopped)break;cur=cur===from?to:from;draw(cur);c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');sfx('evotick');if(++flip%3===0)sparkle(4);await wait(d);d*=.86}
+ if(stopped){draw(from);ov.classList.remove('sil','go');tx.textContent=`Huh? ${oldN} stopped evolving!`;sfx('faint');await wait(2200);ov.classList.add('out');await wait(450);ov.remove();mode='walk';hideMsg();return false}
+ draw(to);await wait(250);ov.classList.add('white');await wait(700);
+ const hpf=m.hp/stats(m).hp;m.sid=to;m.hp=Math.max(1,Math.round(stats(m).hp*hpf));S.seen[to]=S.caught[to]=1;if(m.sh)S.shiny[to]=1;(S.cnt=S.cnt||{}).evo=(S.cnt.evo||0)+1;
+ ov.classList.remove('sil','white');if(btn)btn.remove();status();sparkle(26,true);sfx('evodone');
+ tx.textContent=`Congratulations! Your ${oldN} evolved into ${SP[to].name}!`;await wait(2800);
+ ov.classList.add('out');await wait(450);ov.remove();
+ const nv=learnAt(to,m.lvl);if(nv.length){mode='talk';for(const id of nv)await learnMove(m,id)}
+ mode='walk';hideMsg();save();status();return true}
 async function gainXP(m,foe){(S.cnt=S.cnt||{}).kos=(S.cnt.kos||0)+1;
  const g=Math.floor(foe.lvl*7*(1+.3*SP[foe.sid].evo)*(B.tr?1.5:1));m.xp+=g;await say(`${nm(m)} gained ${g} XP!`,900);await levelUps(m);
  const rest=S.party.filter(x=>x!==m&&x.hp>0);if(rest.length){const h=Math.max(1,Math.floor(g/2));rest.forEach(x=>x.xp+=h);await say(`The rest of your team gained ${h} XP.`,900);for(const x of rest)await levelUps(x,true)}
  refresh()}
-function endBattle(){scr.dataset.m='walk';bt.classList.remove('dbl');$('wxc').style.display='none';bt.style.display='none';bact.classList.add('off');pad.classList.remove('off');hideMsg();fx.clearRect(0,0,160,120);mode='walk';B=null;S.steps=0;playMusic(M().music);save();status()}
+function endBattle(){scr.dataset.m='walk';bt.classList.remove('dbl');$('wxc').style.display='none';bt.style.display='none';bact.classList.add('off');pad.classList.remove('off');hideMsg();fx.clearRect(0,0,160,120);mode='walk';B=null;S.steps=0;playMusic(M().music);save();status();if(EVQ.length)runEvos()}
 async function useItem(k){
  if(ITEMS[k].cap)return doCatch(k);
  if(ITEMS[k].cure){const c=ITEMS[k].cure;if(!B.me.st||(c!=='all'&&B.me.st!==c)){await say("It won't have any effect.",1000);return menu()}B.busy=true;lock();S.items[k]--;delete B.me.st;delete B.me.slp;refresh();sfx('heal');await say(`${nm(B.me)} is cured!`,1000);await foeTurn();if(!await checkFaint())menu();return}
@@ -1551,13 +1607,14 @@ function fromBox(i){const m=S.box[i];if(S.party.length<6){S.box.splice(i,1);S.pa
 const nightSpots=sid=>Object.entries(NIGHTADD).filter(([k,L])=>L.some(e=>e[0]===sid)&&!(SPAWN[k]||[]).some(e=>e[0]===sid)).map(([k,L])=>`${PLACE[k]} (${TIERN[L.find(e=>e[0]===sid)[1]]}, at night)`);
 const whereFound=sid=>whereFound0(sid).concat(nightSpots(sid)).filter((x,i,a)=>x!=='Not found in the wild'||a.length===1);
 const whereFound0=sid=>{if(sid===77)return['Summit Peak'];if(sid===76)return['the whole region, after the storm clears'];if(sid===51)return['Summit Peak, after the storm clears'];const o=[];for(const k in SPAWN){const e=SPAWN[k].find(x=>x[0]===sid);if(e)o.push(`${PLACE[k]} (${TIERN[e[1]]}${SP[sid].night?', at night':''})`)}return o};
-function dexInfo(id){const sp=SP[id],k=DEV.on||S.caught[id],v=DEV.on||S.seen[id],d=$('dxd');if(!d)return;if(!v){d.innerHTML='<span style="color:var(--mute)">Not seen yet. Explore the trails to find it.</span>';return}const w=whereFound(id);d.innerHTML=`<canvas data-sp="${id}" data-sil="${k?0:1}" data-sh="${S.shiny&&S.shiny[id]?1:0}" width="32" height="32"></canvas><div><b>#${String(id+1).padStart(2,'0')} ${sp.name}</b> ${badges(sp.id)} <span style="color:var(--mute)">${DEV.on?(S.caught[id]?'Caught':S.seen[id]?'Seen':'Not found yet'):k?'Caught':'Seen'}</span><br><small>${evoText(sp)}. Best stat: ${STN[specialty(sp)]}. Ability: ${abInfo(id)[0]}. ${w.length?'Found on '+w.join(', ')+'.':'Evolve to get it.'}</small></div>`;paintAll()}
+function dexInfo(id){const sp=SP[id],k=DEV.on||S.caught[id],v=DEV.on||S.seen[id],d=$('dxd');if(!d)return;if(!v){d.innerHTML='<span style="color:var(--mute)">Not seen yet. Explore the trails to find it.</span>';return}if(!k){d.innerHTML=`<canvas data-sp="${id}" data-sil="0" width="32" height="32"></canvas><div>${MK_SEEN}<b>#${String(id+1).padStart(2,'0')} ${sp.name}</b><br><small>Seen, but not caught yet. Catch one to record its type, habitat and more.</small></div>`;paintAll();return}const w=whereFound(id);d.innerHTML=`${MK_CAUGHT}<canvas data-sp="${id}" data-sil="${k?0:1}" data-sh="${S.shiny&&S.shiny[id]?1:0}" width="32" height="32"></canvas><div><b>#${String(id+1).padStart(2,'0')} ${sp.name}</b> ${badges(sp.id)} <span style="color:var(--mute)">${DEV.on?(S.caught[id]?'Caught':S.seen[id]?'Seen':'Not found yet'):k?'Caught':'Seen'}</span><br><small>${evoText(sp)}. Best stat: ${STN[specialty(sp)]}. Ability: ${abInfo(id)[0]}. ${w.length?'Found on '+w.join(', ')+'.':'Evolve to get it.'}</small></div>`;paintAll()}
+const MK_SEEN='<svg class="dxmk seen" viewBox="0 0 24 24" aria-label="Seen"><path fill="currentColor" d="M1.8 12S5.8 5.5 12 5.5 22.2 12 22.2 12 18.2 18.5 12 18.5 1.8 12 1.8 12z"/><circle cx="12" cy="12" r="3.6" fill="#141a2b"/></svg>',MK_CAUGHT='<img class="dxmk caught" src="sprites/capsules/cap.png" alt="Caught" title="Caught">';
 let dexHooked=0;
-function dexPanel(){const c=Object.keys(S.caught).length,s=Object.keys(S.seen).length,sh=Object.keys(S.shiny||{}).length;openPanel(head('Codex',`Seen ${s} · Caught ${c}${sh?` · ✦ Radiant ${sh}`:''}${DEV.on?' · Dev mode: showing all':''}`,`${c} / ${SP.length}`)+`<div id="dxd" class="dxd"><span style="color:var(--mute)">Tap a Wildkin to see where it lives and how it grows.</span></div><div class="dex">`+SP.map(sp=>{const k=DEV.on||S.caught[sp.id],v=DEV.on||S.seen[sp.id],sy=S.shiny&&S.shiny[sp.id];return`<button data-dx="${sp.id}" class="${sp.legend?'lg ':''}${k?'ct':v?'sn':''}">${v?`<canvas data-sp="${sp.id}" data-sil="${k?0:1}" data-sh="${sy?1:0}" width="32" height="32"></canvas>`:`<div class="unk">?</div>`}<span>#${String(sp.id+1).padStart(2,'0')}</span><b>${v?sp.name:'???'}${sy?' ✦':''}</b></button>`}).join('')+`</div>`);paintAll();if(!dexHooked){dexHooked=1;$('pn').addEventListener('click',e=>{const t=e.target.closest('[data-dx]');if(!t)return;$('pn').querySelectorAll('[data-dx].on').forEach(x=>x.classList.remove('on'));t.classList.add('on');dexInfo(+t.dataset.dx)})}}
+function dexPanel(){const c=Object.keys(S.caught).length,s=Object.keys(S.seen).length,sh=Object.keys(S.shiny||{}).length;openPanel(head('Codex',`${MK_SEEN} Seen ${s} · ${MK_CAUGHT} Caught ${c}${sh?` · ✦ Radiant ${sh}`:''}${DEV.on?' · Dev mode: showing all':''}`,`${c} / ${SP.length}`)+`<div id="dxd" class="dxd"><span style="color:var(--mute)">Tap a Wildkin to see where it lives and how it grows.</span></div><div class="dex">`+SP.map(sp=>{const k=DEV.on||S.caught[sp.id],v=DEV.on||S.seen[sp.id],sy=S.shiny&&S.shiny[sp.id];return`<button data-dx="${sp.id}" class="${sp.legend?'lg ':''}${k?'ct':v?'sn':''}">${k?MK_CAUGHT:v?MK_SEEN:''}${v?`<canvas data-sp="${sp.id}" data-sil="0" data-sh="${sy?1:0}" width="32" height="32"></canvas>`:`<div class="unk">?</div>`}<span>#${String(sp.id+1).padStart(2,'0')}</span><b>${v?sp.name:'???'}${sy?' ✦':''}</b></button>`}).join('')+`</div>`);paintAll();if(!dexHooked){dexHooked=1;$('pn').addEventListener('click',e=>{const t=e.target.closest('[data-dx]');if(!t)return;$('pn').querySelectorAll('[data-dx].on').forEach(x=>x.classList.remove('on'));t.classList.add('on');dexInfo(+t.dataset.dx)})}}
 function bagPanel(){const it=S.items;const rows=Object.keys(ITEMS).filter(k=>it[k]>0);openPanel(head('Bag','Tap an item to use it.',`$${S.money}`)+(rows.length?`<div class="list">`+rows.map(k=>`<div class="item">${icon(k)}<div class="t"><b>${ITEMS[k].n}</b><small>${ITEMS[k].d}</small></div><span class="qty">×${it[k]}</span>${ITEMS[k].heal||k==='rev'||k==='charm'||ITEMS[k].stone||ITEMS[k].cure||ITEMS[k].use?`<button class="btn sm" data-use="${k}">Use</button>`:''}${ITEMS[k].hold?`<button class="btn sm" data-give="${k}">Give</button>`:''}</div>`).join('')+`</div>`:'<p>Your bag is empty. Rest Centers sell supplies.</p>'))}
 function useOut(k){if(k==='spray'){S.items.spray--;S.repel=100;sfx('item');save();closePanel();say('You sprayed the Trail Spray. Wild Wildkin will stay away for a while.',2200).then(()=>{if(mode==='walk')hideMsg()});return}
  if(k==='cord'){if(!M().enc){closePanel();say("You can only use that out on a trail or in a cave.",1800).then(()=>{if(mode==='walk')hideMsg()});return}S.items.cord--;closePanel();sfx('door');const r=S.rest||{map:'home',x:4,y:4};flash('#ffffff');warpTo({to:r.map,x:r.x,y:r.y});return}if(ITEMS[k].cure){const c=ITEMS[k].cure,ok=m=>m.st&&(c==='all'||m.st===c);openPanel(head(`Use ${ITEMS[k].n}`,'Choose a Wildkin.',`×${S.items[k]}`)+S.party.map((m,i)=>rowHTML(m,ok(m)?`data-on="${k}" data-i="${i}"`:'disabled style="opacity:.45"')).join('')+`<p><button class="btn" data-x>Done</button></p>`);paintAll();return}if(ITEMS[k].stone){const ok=m=>SP[m.sid].evs===k;openPanel(head(`Use ${ITEMS[k].n}`,'Choose a Wildkin that can evolve with it.',`×${S.items[k]}`)+S.party.map((m,i)=>rowHTML(m,ok(m)?`data-on="${k}" data-i="${i}"`:'disabled style="opacity:.45"')).join('')+`<p><button class="btn" data-x>Done</button></p>`);paintAll();return}if(k==='charm'){if(!S.items.charm)return bagPanel();S.items.charm--;healAll();sfx('heal');save();status();closePanel();say('The Lucky Charm glows. Your whole team is fully healed!',2200).then(()=>{if(mode==='walk')hideMsg()});return}const ok=m=>k==='rev'?m.hp<=0:m.hp>0&&m.hp<stats(m).hp;openPanel(head(`Use ${ITEMS[k].n}`,'Choose a Wildkin.',`×${S.items[k]}`)+S.party.map((m,i)=>rowHTML(m,ok(m)?`data-on="${k}" data-i="${i}"`:'disabled style="opacity:.45"')).join('')+`<p><button class="btn" data-x>Done</button></p>`);paintAll()}
-function useOn(k,i){const m=S.party[i];if(!S.items[k])return bagPanel();if(ITEMS[k].cure){if(!m.st)return;S.items[k]--;delete m.st;delete m.slp;sfx('heal');save();status();S.items[k]?useOut(k):bagPanel();return}if(ITEMS[k].stone){if(SP[m.sid].evs!==k)return;S.items[k]--;const old=SP[m.sid].name,f=m.hp/stats(m).hp;m.sid=SP[m.sid].next;m.hp=Math.max(1,Math.round(stats(m).hp*f));S.seen[m.sid]=S.caught[m.sid]=1;if(m.sh)S.shiny[m.sid]=1;closePanel();flash('#fff');sfx('catch');save();status();say(`${old} evolved into ${SP[m.sid].name}!`,2000).then(()=>{if(mode==='walk')hideMsg()});return}S.items[k]--;if(k==='rev')m.hp=Math.floor(stats(m).hp/2);else m.hp=Math.min(stats(m).hp,m.hp+ITEMS[k].heal);sfx('heal');save();status();S.items[k]?useOut(k):bagPanel()}
+function useOn(k,i){const m=S.party[i];if(!S.items[k])return bagPanel();if(ITEMS[k].cure){if(!m.st)return;S.items[k]--;delete m.st;delete m.slp;sfx('heal');save();status();S.items[k]?useOut(k):bagPanel();return}if(ITEMS[k].stone){if(SP[m.sid].evs!==k)return;S.items[k]--;closePanel();save();evoScene(m,SP[m.sid].next,false).then(()=>{save();status()});return}S.items[k]--;if(k==='rev')m.hp=Math.floor(stats(m).hp/2);else m.hp=Math.min(stats(m).hp,m.hp+ITEMS[k].heal);sfx('heal');save();status();S.items[k]?useOut(k):bagPanel()}
 let SHOPT='cap';const SHOPQ={};
 const shopCat=k=>{const it=ITEMS[k];return it.cap?'cap':(it.heal||k==='rev')?'heal':it.cure?'cure':it.hold?'hold':'other'};
 const SHOPTABS=[['cap','Capsules'],['heal','Healing'],['cure','Status'],['hold','Held items'],['other','Other'],['sell','Sell']];

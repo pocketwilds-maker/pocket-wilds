@@ -76,3 +76,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Navy & gold look from the ChatGPT mockup: gold-framed battle cards and message box (diamond corners), gold Fight button, type-tinted move buttons with a type icon, Power/PP chips and Strong/Weak/No effect tags, pill Move info/Back. Panels get a gold edge.
 - 17 simple SVG type icons (ticon/TIC), also used in every type badge. Swap for ChatGPT art later.
 - Storage rebuilt: open from Team > Storage anywhere. Grid of team (6 slots) and stored Wildkin; tap to select, then Store / Add to team / Swap / Summary. Search by name, filter by type, sort (newest, oldest, level, Codex no., name, type). Always keeps at least one non-egg Wildkin on the team.
+
+## Evolution scene + Codex marks (Dec 20, 2026)
+- Level-up evolutions are queued (EVQ) and play after the battle ends: "What? X is evolving!", white silhouette flicking between old and new forms faster and faster, light rays and sparkles, white flash, reveal, fanfare, "Congratulations!" Stop button cancels (it tries again next level). New-form moves for the current level are learned after. Kindle Stone uses the same scene (no Stop).
+- Codex: eye = seen, Kin Capsule = caught, on tiles, the header and the wild foe's battle card (eye only if seen before this battle). Seen-only entries show the colored image and name, nothing else; caught entries show type, habitat, ability etc.
