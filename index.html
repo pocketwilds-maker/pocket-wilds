@@ -283,6 +283,51 @@ textarea.code{width:100%;min-height:90px;font:14px/1.3 ui-monospace,monospace;bo
 .tc div>.ty:first-child{min-width:84px;text-align:center}
 .tr b{font-weight:700;width:100%}
 .tr span{color:var(--mute);font-size:14px}
+
+/* ---- Galewild navy & gold UI (Dec 2026) ---- */
+.tic{width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.3em;flex:none}
+.ty{display:inline-flex;align-items:center}
+.card,#msg{background:linear-gradient(180deg,#1f2a4d,#121935)!important;border:3px solid #e7b84c!important;box-shadow:inset 0 0 0 2px #0a0f22,0 4px 0 rgba(0,0,0,.35)!important;border-radius:14px!important;backdrop-filter:none!important}
+.card .lv{color:#f3d58a}
+.hp span{color:#ffd23f}
+.bar{background:#0a0f22;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+#msg{--dm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 10 5 5 10 0 5z' fill='%23e7b84c'/%3E%3C/svg%3E");background:var(--dm) top 7px left 7px/10px no-repeat,var(--dm) top 7px right 7px/10px no-repeat,var(--dm) bottom 7px left 7px/10px no-repeat,var(--dm) bottom 7px right 7px/10px no-repeat,linear-gradient(180deg,#1f2a4d,#121935)!important;padding-left:6cqw!important;font-weight:600!important;color:#fbf3dc!important}
+.bp button{background:linear-gradient(180deg,#232e52,#161d38);border:3px solid #e7b84c;box-shadow:inset 0 0 0 2px #0a0f22,0 3px 0 rgba(0,0,0,.35);border-radius:16px;color:#fbf3dc}
+.bp button:hover{background:linear-gradient(180deg,#2b3862,#1b2343)}
+.bp button[data-a="fight"]{background:linear-gradient(180deg,#ffdb6e,#e7a92e);color:#2a1a05;border-color:#fff0b8}
+.bp button.mvb{--tc:#a8a77a;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i n" "c c";align-items:center;gap:4px 8px;text-align:left;padding:8px 10px;border:3px solid color-mix(in srgb,var(--tc) 55%,#fff);background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 88%,#fff),color-mix(in srgb,var(--tc) 72%,#000));box-shadow:inset 0 0 0 2px rgba(0,0,0,.25),0 3px 0 rgba(0,0,0,.35);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.mvb .mvi{grid-area:i;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.mvb .mvi .tic{width:22px;height:22px;margin:0;color:#fff;filter:drop-shadow(0 1px 0 rgba(0,0,0,.4))}
+.mvb .mvn{grid-area:n;font-size:17px;font-weight:700;line-height:1.15;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.mvb .mvc{grid-area:c;display:flex;gap:6px}
+.mvb .mvc i{font-style:normal;flex:1;white-space:nowrap;text-align:center;background:rgba(10,15,34,.45);border-radius:8px;padding:2px 6px;font-size:13px;font-weight:600;text-shadow:none}
+.mvb .ef{font-style:normal;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;text-shadow:none}
+.mvb .ef.up{background:#fff3c4;color:#7a4a00}.mvb .ef.dn{background:rgba(10,15,34,.55);color:#dfe6ff}
+.bp button.pill{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;min-height:46px}
+.bp button.pill svg{width:20px;height:20px;color:#f3d58a}
+#pn{border:2px solid rgba(231,184,76,.55)!important;box-shadow:0 0 0 1px #0a0f22,0 20px 60px rgba(0,0,0,.5)}
+#pn h2{color:#fbf3dc}
+#pn .item,#pn .row{border-color:rgba(231,184,76,.22)}
+#pn .chip{border-color:rgba(231,184,76,.5)}
+/* storage */
+.sto-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:2px 0 10px}
+.sto-top .inp{flex:1 1 160px;min-height:42px;margin:0}
+.sto-top select{min-height:42px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:0 10px;font:inherit}
+.sto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.stile{position:relative;display:grid;justify-items:center;gap:2px;padding:8px 4px 6px;border-radius:14px;border:2px solid rgba(255,255,255,.08);background:var(--card);color:var(--ink);text-align:center;min-height:118px}
+.stile:hover{background:#232b45}
+.stile canvas{width:64px;height:64px;image-rendering:pixelated}
+.stile b{font-size:13px;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stile small{font-size:12px;color:var(--mute);display:flex;gap:4px;align-items:center}
+.stile .dots{display:flex;gap:3px;justify-content:center}.stile .dots i{width:9px;height:9px;border-radius:50%;display:block}
+.stile.sel{border-color:#e7b84c;box-shadow:0 0 0 2px rgba(231,184,76,.35);background:#26304f}
+.stile.tgt{border-style:dashed;border-color:#7be08a}
+.stile.empty{opacity:.35;border-style:dashed;display:grid;place-items:center;font-size:13px}
+.stile .hpb{width:70%;height:4px;border-radius:9px;background:#0a0f22;overflow:hidden}.stile .hpb i{display:block;height:100%;background:#46d36a}
+.sto-bar{position:sticky;bottom:-20px;margin:12px -20px -20px;padding:12px 20px;background:linear-gradient(180deg,rgba(20,26,43,.85),#141a2b 30%);border-top:1px solid rgba(231,184,76,.35);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sto-bar .who{flex:1 1 200px;font-weight:600}
+.sto-bar .btn{margin:0}
+.sto-sec{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:16px 0 8px}.sto-sec h3{margin:0!important}.sto-sec span{color:var(--mute);font-size:14px}
 </style>
 <section class="ref">
  <h2>Trails</h2>
@@ -318,7 +363,9 @@ const mix=(a,b,k)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const
 const lum=h=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return(v[0]*299+v[1]*587+v[2]*114)/1000};
 const tyStyle=t=>`background:${TC[t]};color:${lum(TC[t])>150?'#22172a':'#fff'}`;
 const cap1=t=>t[0].toUpperCase()+t.slice(1);
-const badge=t=>`<span class="ty" style="${tyStyle(t)}">${cap1(t)}</span>`;const badges=sid=>TY(sid).map(badge).join(' ');
+const TIC={normal:'<circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="12" r="2" fill="currentColor"/>',fire:'<path fill="currentColor" d="M12 2c.8 4 6 6.2 6 12a6 6 0 0 1-12 0c0-3 1.6-5 3-6.2.1 2 1 3.2 2.2 3.4C10.6 8 10.6 5 12 2z"/>',water:'<path fill="currentColor" d="M12 2.5C9.4 7 5.5 10.8 5.5 15a6.5 6.5 0 0 0 13 0c0-4.2-3.9-8-6.5-12.5z"/>',grass:'<path fill="currentColor" d="M20.5 3.5C11 3.2 4.5 8 4.5 15.5c0 1.6.4 3 .9 4.1 1.3-3.6 4.3-6.5 8.6-8.6-3.6 2.6-6 5.6-7 9 8.5.6 13.8-6.2 13.5-16.5z"/>',electric:'<path fill="currentColor" d="M13.5 2 4.5 13.5h6L8.5 22l11-12.5h-6.2z"/>',ice:'<g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8"/><path d="m9.5 4 2.5 2.5L14.5 4M9.5 20l2.5-2.5 2.5 2.5"/></g>',fighting:'<path fill="currentColor" d="M5.5 10.5a2 2 0 0 1 2-2h1V6.8a1.8 1.8 0 0 1 3.5 0v.2a1.8 1.8 0 0 1 3.5 0v.4a1.8 1.8 0 0 1 3.5.6v6.5a6.5 6.5 0 0 1-6.5 6.5h-1.5a5.5 5.5 0 0 1-5.5-5.5z"/>',poison:'<circle cx="9" cy="14.5" r="5.5" fill="currentColor"/><circle cx="16.5" cy="8" r="3.8" fill="currentColor"/><circle cx="18" cy="17.5" r="2.4" fill="currentColor"/>',ground:'<path fill="currentColor" d="M1.5 20 8 9.5l4.2 5.6 3.3-4.6L22.5 20z"/>',flying:'<path fill="currentColor" d="M2.5 13.5c5 .3 8.8-2.2 10.8-7.5 1.4 3.4.8 6.6-1.4 9 3.6.2 7.2-1.2 9.6-4.4-.6 6.4-6.2 10.9-13 10.9-2.6 0-4.6-1.3-6-3.4z"/>',psychic:'<path fill="currentColor" d="M1.8 12S5.8 5.5 12 5.5 22.2 12 22.2 12 18.2 18.5 12 18.5 1.8 12 1.8 12z"/><circle cx="12" cy="12" r="3.6" fill="#1a1530"/><circle cx="13" cy="11" r="1.1" fill="currentColor"/>',bug:'<ellipse cx="12" cy="14.5" rx="6" ry="7" fill="currentColor"/><path d="M9 5.5 6.5 2.5M15 5.5l2.5-3M12 8.5v13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M12 8.5v13" stroke="#1a1530" stroke-width="1.4"/>',rock:'<path fill="currentColor" d="M5 9.5 10 4l7.5 2 3.5 7.5-4.2 7H8l-4.5-5.5z"/><path d="M10 4l1.5 6.5L21 13.5M11.5 10.5 8 20.5" stroke="#1a1530" stroke-width="1.2" fill="none" opacity=".45"/>',ghost:'<path fill="currentColor" d="M5 21.5V11a7 7 0 0 1 14 0v10.5l-2.4-2-2.3 2-2.3-2-2.3 2-2.3-2z"/><circle cx="9.5" cy="11" r="1.6" fill="#1a1530"/><circle cx="14.5" cy="11" r="1.6" fill="#1a1530"/>',dragon:'<path fill="currentColor" d="M3.5 20.5C5.5 13 10 7.5 19.5 3c-2.4 4.3-2.5 7.4.8 9.6-4.6-.2-7 1.9-8 5.4-2.4-2.2-5.6-1.2-8.8 2.5z"/>',dark:'<path fill="currentColor" d="M15.5 2.5a9.5 9.5 0 1 0 6.3 15.7A8.2 8.2 0 0 1 15.5 2.5z"/>',steel:'<circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="4.2" stroke-dasharray="3.3 2.2"/><circle cx="12" cy="12" r="4.6" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="#1a1530"/>'};
+const ticon=t=>`<svg class="tic" viewBox="0 0 24 24" aria-hidden="true">${TIC[t]||""}</svg>`;
+const badge=t=>`<span class="ty" style="${tyStyle(t)}">${ticon(t)}${cap1(t)}</span>`;const badges=sid=>TY(sid).map(badge).join(' ');
 
 
 const hueShift=(hex,deg)=>{let[r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}h=(h+deg+360)%360;const f=n=>{const k=(n+h/30)%12,a=s*Math.min(l,1-l);return Math.round((l-a*Math.max(-1,Math.min(k-3,9-k,1)))*255).toString(16).padStart(2,'0')};return'#'+f(0)+f(8)+f(4)};
@@ -1270,7 +1317,8 @@ async function startBattle(opt={}){
 const menuHTML=()=>`<button data-a="fight">Fight</button><button data-a="bag">Bag</button><button data-a="team">Team</button><button data-a="run"${B&&(B.tr||B.legend)?' class="dim"':''}>Run</button>`;
 function lock(){if(!bact.querySelector('button'))bact.innerHTML=menuHTML();bact.querySelectorAll('button').forEach(b=>b.disabled=true)}
 function menu(){B.busy=false;msg.style.display='block';msg.classList.remove('wait');msg.textContent=`What will ${nm(B.me)} do?`;if(B.mm==='fight'&&B.foe)return fightMenu();if(B.mm==='bag')return bagMenu();bact.innerHTML=menuHTML()}
-function fightMenu(){const L=moves(B.me),none=L.every(v=>v.pp<=0);if(!B.foe)return;bact.innerHTML=(none?`<button data-m="-1" style="${tyStyle('normal')}">Flail<small>No PP left · Normal · 35</small></button>`:'')+L.map((m,i)=>{const e=effS(m.t,B.foe.sid),st=hasT(B.me.sid,m.t);return`<button data-m="${i}" style="${tyStyle(m.t)}"${m.pp<=0?' disabled':''}>${m.n}<small>${m.c==='x'?'Status':m.p+(st?' STAB':'')} · ${m.a}% · PP ${m.pp}/${m.ppm}${m.c!=='x'?(e>1?' · strong':e<1?(e?' · weak':' · no effect'):''):''}</small></button>`}).join('')+`<button data-a="mvinfo">Move info</button><button data-a="back">Back</button>`}
+function fightMenu(){const L=moves(B.me),none=L.every(v=>v.pp<=0);if(!B.foe)return;const btn=(i,m,dis)=>{const e=m.c==='x'?1:effS(m.t,B.foe.sid),st=hasT(B.me.sid,m.t)&&m.c!=='x',tag=m.c==='x'?'':e>1?'<em class="ef up">Strong</em>':e===0?'<em class="ef dn">No effect</em>':e<1?'<em class="ef dn">Weak</em>':'';return`<button class="mvb" data-m="${i}" style="--tc:${TC[m.t]}"${dis?' disabled':''}><span class="mvi">${ticon(m.t)}</span><span class="mvn">${m.n}${tag}</span><span class="mvc"><i>${m.c==='x'?'Status':'Power '+m.p+(st?'★':'')}</i><i>PP ${m.pp}/${m.ppm}</i></span></button>`};bact.innerHTML=(none?btn(-1,Object.assign({},FLAIL,{pp:'∞',ppm:'∞'})):'')+L.map((m,i)=>btn(i,m,m.pp<=0)).join('')+`<button class="pill" data-a="mvinfo">${ICO_I} Move info</button><button class="pill" data-a="back">${ICO_B} Back</button>`}
+const ICO_I='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><rect x="10.6" y="10" width="2.8" height="8" rx="1" fill="#141a2b"/><circle cx="12" cy="6.7" r="1.7" fill="#141a2b"/></svg>',ICO_B='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 3.5 10.5 9 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 10.5h9a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>';
 function bagMenu(){const it=S.items,list=[];if(!B.tr)['cap','gcap','dcap','bcap','pcap','tcap','scap','acap'].forEach(k=>{if(it[k])list.push([k,`${ITEMS[k].n}<small>×${it[k]}</small>`])});if(it.pot)list.push(['pot',`Tonic<small>×${it.pot} · +40 HP</small>`]);if(it.spot)list.push(['spot',`Mega Tonic<small>×${it.spot} · +120 HP</small>`]);if(it.rev)list.push(['rev',`Rally Seed<small>×${it.rev}</small>`]);Object.keys(ITEMS).filter(k=>ITEMS[k].cure&&it[k]).forEach(k=>list.push([k,`${ITEMS[k].n}<small>×${it[k]}</small>`]));if(it.charm)list.push(['charm',`Lucky Charm<small>Heals whole team</small>`]); bact.innerHTML=(list.length?list.map(([k,l])=>`<button data-u="${k}">${l}</button>`).join(''):'<button disabled>Nothing usable</button>')+`<button class="w" data-a="back">Back</button>`}
 async function attack(att,def,mv,mine){if(!B)return;
  const as=sprOf(att),ds=sprOf(def);
@@ -1375,7 +1423,45 @@ function daycarePanel(){const D=S.dc=S.dc||{m:[],steps:0,egg:0};openPanel(head('
 async function daycareTalk(){mode='talk';const D=S.dc=S.dc||{m:[],steps:0,egg:0};if(D.egg){if(S.party.length>=6){await talk(["Daycare: We found an Egg! But your team is full. Make some room and come back."]);mode='walk';hideMsg();return}D.egg=0;const src=D.m[Math.floor(Math.random()*D.m.length)];const e={uid:S.uid=(S.uid||1000)+1,sid:rootOf(src.sid),lvl:1,xp:0,hp:0,egg:300,g:0};S.party.push(e);sfx('item');await talk(["Daycare: Oh! While you were away, your Wildkin found this Egg!","Keep it with you and walk around. It will hatch before you know it."]);save();status();mode='walk';hideMsg();return}await talk(["Daycare: Welcome to the Wildkin Daycare! Shall I look after some of your Wildkin?"]);mode='walk';hideMsg();daycarePanel()}
 let hatching=false;
 async function stepEggs(){const D=S.dc;if(D&&D.m&&D.m.length===2&&!D.egg){D.steps=(D.steps||0)+1;if(D.steps>=200){D.steps=0;D.egg=1}}if(hatching)return;for(const e of S.party){if(!e.egg)continue;e.egg--;if(e.egg<=0){hatching=true;held=null;mode='talk';await say('Oh? Your Egg is moving...',1500);flash('#ffffff');sfx('catch');const sh=Math.random()<(F().rcharm?.06:.02),m=mk(e.sid,5,sh);m.ct={at:'Hatched from an Egg',lv:5,ot:S.name};for(const k in e)delete e[k];Object.assign(e,m);S.seen[e.sid]=S.caught[e.sid]=1;if(sh)(S.shiny=S.shiny||{})[e.sid]=1;(S.cnt=S.cnt||{}).hatch=(S.cnt.hatch||0)+1;await say(`${SP[e.sid].name} hatched from the Egg!${sh?' And it\u2019s radiant!':''}`,2000);const nk=await nickPanel(e);if(nk)e.nick=nk;mode='walk';hideMsg();hatching=false;save();status();return}}}
-function storagePanel(){if(!M().shop){openPanel(head('Wildkin Storage','Storage terminals are inside every Rest Center. Visit one to store or take out Wildkin.'));return}openPanel(head('Wildkin Storage','Tap a team member to store it, or a stored Wildkin to add it to your team.',`Team ${S.party.length}/6 · Stored ${S.box.length}`)+`<h3>Your team</h3>`+S.party.map((m,i)=>rowHTML(m,S.party.length>1?`data-dep="${i}"`:'disabled')).join('')+`<h3>Stored</h3>`+(S.box.length?S.box.map((m,i)=>rowHTML(m,S.party.length<6?`data-wd="${i}"`:'disabled style="opacity:.6"')).join(''):'<p>Nothing stored yet.</p>'));paintAll()}
+const STO={sel:null,swap:false,sort:'new',type:'all',q:''};
+const stoGet=k=>k==null?null:(k[0]==='p'?S.party:S.box)[+k.slice(1)];
+const canStore=i=>S.party.filter((m,j)=>j!==i&&!m.egg).length>0;
+function stoTile(m,key,extra=''){const s=m.egg?null:stats(m),sp=m.egg?null:SP[m.sid];const cls=(STO.sel===key?' sel':'')+(STO.swap&&key!==STO.sel&&key[0]!==STO.sel[0]?' tgt':'');
+ return`<button class="stile${cls}" data-ss="${key}" ${extra} aria-label="${m.egg?'Egg':esc(nm(m))+', level '+m.lvl}">${m.egg?'<canvas data-egg="1" width="32" height="32"></canvas><b>Egg</b><small>Hatches soon</small>':`<canvas data-sp="${m.sid}" data-sh="${m.sh?1:0}" width="32" height="32"></canvas><b>${esc(nm(m))}${m.sh?' ✦':''}</b><small>Lv ${m.lvl} <span class="dots">${TY(m.sid).map(t=>`<i style="background:${TC[t]}" title="${cap1(t)}"></i>`).join('')}</span></small><span class="hpb"><i style="width:${Math.max(0,m.hp/s.hp*100)}%;background:${m.hp/s.hp>.5?'#46d36a':m.hp/s.hp>.2?'#ffc531':'#ff5a5a'}"></i></span>`}</button>`}
+function stoList(){let L=S.box.map((m,i)=>[m,i]);const q=STO.q.trim().toLowerCase();
+ if(STO.type!=='all')L=L.filter(([m])=>!m.egg&&hasT(m.sid,STO.type));
+ if(q)L=L.filter(([m])=>!m.egg&&(nm(m).toLowerCase().includes(q)||SP[m.sid].name.toLowerCase().includes(q)));
+ const by={new:(a,b)=>b[1]-a[1],old:(a,b)=>a[1]-b[1],lvl:(a,b)=>(b[0].lvl||0)-(a[0].lvl||0),name:(a,b)=>nm(a[0]).localeCompare(nm(b[0])),dex:(a,b)=>(a[0].sid??999)-(b[0].sid??999),type:(a,b)=>(a[0].egg?99:TYPES.indexOf(SP[a[0].sid].type))-(b[0].egg?99:TYPES.indexOf(SP[b[0].sid].type))}[STO.sort];
+ return L.sort(by)}
+function storagePanel(){if(STO.sel&&!stoGet(STO.sel)){STO.sel=null;STO.swap=false}
+ const sm=stoGet(STO.sel),inP=STO.sel&&STO.sel[0]==='p',L=stoList();
+ const team=S.party.map((m,i)=>stoTile(m,'p'+i)).join('')+Array.from({length:6-S.party.length},()=>'<div class="stile empty">Empty slot</div>').join('');
+ const box=L.length?L.map(([m,i])=>stoTile(m,'b'+i)).join(''):`<p class="shnote" style="grid-column:1/-1">${S.box.length?'No stored Wildkin match that filter.':'Nothing stored yet. Select a team member and press Store.'}</p>`;
+ let bar='';
+ if(sm){const N=sm.egg?'Egg':esc(nm(sm));
+  if(STO.swap)bar=`<span class="who">Pick a ${inP?'stored Wildkin':'team member'} to swap with ${N}.</span><button class="btn sm" data-sact="cancel">Cancel</button>`;
+  else if(inP)bar=`<span class="who">${N} <small style="color:var(--mute)">· on your team</small></span>${sm.egg?'':`<button class="btn sm" data-sact="sum">Summary</button>`}<button class="btn sm pri" data-sact="store"${canStore(+STO.sel.slice(1))?'':' disabled title="Keep at least one Wildkin on your team"'}>Store</button>${S.box.length?`<button class="btn sm" data-sact="swap">Swap</button>`:''}<button class="btn sm" data-sact="cancel">Done</button>`;
+  else bar=`<span class="who">${N} <small style="color:var(--mute)">· in storage</small></span>${sm.egg?'':`<button class="btn sm" data-sact="sum">Summary</button>`}<button class="btn sm pri" data-sact="take"${S.party.length>=6?' disabled':''}>${S.party.length>=6?'Team is full':'Add to team'}</button><button class="btn sm" data-sact="swap">Swap with team</button><button class="btn sm" data-sact="cancel">Done</button>`}
+ else bar=`<span class="who" style="color:var(--mute)">Tap a Wildkin to store it, add it to your team or swap.</span>`;
+ const types=['all',...TYPES].map(t=>`<option value="${t}"${STO.type===t?' selected':''}>${t==='all'?'All types':cap1(t)}</option>`).join('');
+ const sorts=[['new','Newest first'],['old','Oldest first'],['lvl','Level'],['dex','Codex number'],['name','Name'],['type','Type']].map(([k,n])=>`<option value="${k}"${STO.sort===k?' selected':''}>${n}</option>`).join('');
+ openPanel(head('Wildkin Storage','Store, bring back or swap Wildkin. Works anywhere.')
+  +`<div class="sto-sec"><h3>Your team</h3><span>${S.party.length}/6</span></div><div class="sto-grid">${team}</div>`
+  +`<div class="sto-sec"><h3>Storage</h3><span id="stoc">${L.length}${L.length!==S.box.length?' of '+S.box.length:''} Wildkin</span></div>`
+  +`<div class="sto-top"><input id="stoq" class="inp" placeholder="Search by name" value="${esc(STO.q)}" autocomplete="off" aria-label="Search storage"><select id="stot" aria-label="Filter by type">${types}</select><select id="stos" aria-label="Sort">${sorts}</select></div>`
+  +`<div class="sto-grid" id="stobox">${box}</div><div class="sto-bar">${bar}</div>`);
+ const sc=pn.scrollTop;paintAll();
+ const q=$('stoq');q.addEventListener('input',()=>{STO.q=q.value;const L2=stoList();$('stoc').textContent=`${L2.length}${L2.length!==S.box.length?' of '+S.box.length:''} Wildkin`;$('stobox').innerHTML=L2.length?L2.map(([m,i])=>stoTile(m,'b'+i)).join(''):'<p class="shnote" style="grid-column:1/-1">No stored Wildkin match that filter.</p>';paintAll()});
+ $('stot').addEventListener('change',e=>{STO.type=e.target.value;storagePanel()});$('stos').addEventListener('change',e=>{STO.sort=e.target.value;storagePanel()});
+ return sc}
+function stoRefresh(){const st=pn.scrollTop;storagePanel();pn.scrollTop=st}
+function stoPick(key){if(STO.swap&&STO.sel&&key[0]!==STO.sel[0]){const a=STO.sel[0]==='p'?STO.sel:key,b=STO.sel[0]==='p'?key:STO.sel,pi=+a.slice(1),bi=+b.slice(1),pm=S.party[pi],bm=S.box[bi];if(!bm.egg||S.party.some((m,j)=>j!==pi&&!m.egg)){S.party[pi]=bm;S.box[bi]=pm;sfx('click');save();status();STO.sel=null;STO.swap=false;return stoRefresh()}}
+ STO.swap=false;STO.sel=STO.sel===key?null:key;sfx('click');stoRefresh()}
+async function stoAct(a){const m=stoGet(STO.sel);if(a==='cancel'){STO.sel=null;STO.swap=false;return stoRefresh()}if(!m)return;
+ if(a==='sum'){const k=STO.sel;STO.sel=null;return summary(k)}
+ if(a==='swap'){STO.swap=true;return stoRefresh()}
+ if(a==='store'){const i=+STO.sel.slice(1);if(!canStore(i))return;S.box.push(S.party.splice(i,1)[0]);STO.sel=null;sfx('click');save();status();return stoRefresh()}
+ if(a==='take'){if(S.party.length>=6)return;const i=+STO.sel.slice(1);S.party.push(S.box.splice(i,1)[0]);STO.sel=null;sfx('click');save();status();return stoRefresh()}}
 const MAPN={town:[40,272],meadow:[40,214],fernbrook:[40,156],lake:[124,156],marisport:[208,156],ridge:[208,102],cavern:[268,102],stonereach:[208,48],hollow:[290,48],duskhollow:[372,48],summit:[372,108],galecrest:[372,168],peak:[372,226]};
 const MAPE=[['town','meadow'],['meadow','fernbrook'],['fernbrook','lake'],['lake','marisport'],['marisport','ridge'],['ridge','cavern'],['ridge','stonereach'],['stonereach','hollow'],['hollow','duskhollow'],['duskhollow','summit'],['summit','galecrest'],['galecrest','peak']];
 const isCity=id=>id==='town'||CITY_ORDER.includes(id);
@@ -1391,10 +1477,10 @@ function tutorPanel(ci){const price=300*(ci+1);openPanel(head('Move Tutor',`I ca
 function teachPick(ci,id){tutSel=[ci,id];openPanel(head(`Teach ${MOVES[id].n}`,'Choose a Wildkin.',`$${S.money}`)+S.party.map((m,i)=>rowHTML(m,canTeach(m,id)&&!(m.mv||[]).includes(id)?`data-tt="${i}"`:'disabled style="opacity:.45"')).join('')+`<p><button class="btn" data-tutb="${ci}">◀ Back</button></p>`);paintAll()}
 function givePanel(k){openPanel(head(`Give ${ITEMS[k].n}`,'Choose who holds it. Anything it already holds goes back to your Bag.')+S.party.map((m,i)=>rowHTML(m,`data-gv="${k}:${i}"`)).join(''));paintAll()}
 pn.addEventListener('click',e=>{const t=e.target.closest('[data-dcd],[data-dcw],[data-ach],[data-card]');if(!t)return;e.stopPropagation();const d=t.dataset;if(d.ach!=null)return achPanel();if(d.card!=null)return cardPanel();const D=S.dc;if(d.dcd!=null){if(D.m.length<2&&S.party.filter(x=>!x.egg).length>1){D.m.push(S.party.splice(+d.dcd,1)[0]);D.steps=0}}else if(S.party.length<6){S.party.push(D.m.splice(+d.dcw,1)[0]);D.egg=0;D.steps=0}sfx('click');save();status();daycarePanel()},true);
-pn.addEventListener('click',async e=>{const t=e.target.closest('[data-nk],[data-stor],[data-dep],[data-wd],[data-map],[data-tv],[data-rn],[data-give],[data-gv],[data-take],[data-tut],[data-tt],[data-tutb]');if(!t)return;e.stopPropagation();const d=t.dataset;
+pn.addEventListener('click',async e=>{const t=e.target.closest('[data-nk],[data-stor],[data-ss],[data-sact],[data-dep],[data-wd],[data-map],[data-tv],[data-rn],[data-give],[data-gv],[data-take],[data-tut],[data-tt],[data-tutb]');if(!t)return;e.stopPropagation();const d=t.dataset;
  if(d.nk!=null&&nkRes){const v=($('nkin').value||'').trim().replace(/[<>&"]/g,'').slice(0,12);const r=nkRes;nkRes=null;closePanel();r(d.nk==='save'?v:null);return}
- if(d.stor!=null)return storagePanel();
- if(d.dep!=null){if(S.party.length>1){S.box.push(S.party.splice(+d.dep,1)[0]);sfx('click');save();status()}return storagePanel()}
+ if(d.stor!=null){STO.sel=null;STO.swap=false;return storagePanel()}
+ if(d.ss!=null)return stoPick(d.ss);if(d.sact!=null)return stoAct(d.sact);if(d.dep!=null){if(S.party.length>1){S.box.push(S.party.splice(+d.dep,1)[0]);sfx('click');save();status()}return storagePanel()}
  if(d.wd!=null){if(S.party.length<6){S.party.push(S.box.splice(+d.wd,1)[0]);sfx('click');save();status()}return storagePanel()}
  if(d.map!=null)return mapPanel();
  if(d.tv!=null){const sp=travelSpot(d.tv);closePanel();sfx('door');flash('#bfe6ff');warpTo(sp);return}

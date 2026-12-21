@@ -71,3 +71,8 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Shop: tabs (Capsules/Healing/Status/Held/Other/Sell), quantity stepper, locked items preview, sell for half price, buy 10 Kin Capsules get 1 free.
 - Starter lines only appear with the player and rival Juno: replaced on Scout Finn, Fisher Ray, Ranger Theo, Explorer Tom, Fern (Mossback ace), Marina (Shoalguard ace), Elite Torren, Champion Aria.
 - Battle remembers Fight/Bag menu between turns; Back returns to the main menu.
+
+## UI pass (Dec 20, 2026)
+- Navy & gold look from the ChatGPT mockup: gold-framed battle cards and message box (diamond corners), gold Fight button, type-tinted move buttons with a type icon, Power/PP chips and Strong/Weak/No effect tags, pill Move info/Back. Panels get a gold edge.
+- 17 simple SVG type icons (ticon/TIC), also used in every type badge. Swap for ChatGPT art later.
+- Storage rebuilt: open from Team > Storage anywhere. Grid of team (6 slots) and stored Wildkin; tap to select, then Store / Add to team / Swap / Summary. Search by name, filter by type, sort (newest, oldest, level, Codex no., name, type). Always keeps at least one non-egg Wildkin on the team.
