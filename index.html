@@ -916,7 +916,7 @@ function gridSprite(sp,back,shiny){const c=document.createElement('canvas');c.wi
 // Base stats: [HP, Atk, Def, SpA, SpD, Spe]. Totals follow stage: base ~300, middle ~405, final ~520, single-stage ~460, pseudo-legend 600, legends 600-655.
 const DEXFIX={
 Pudlet:{cov:'fighting',ab:'aura',b:[50,55,45,35,45,55]},Pudlorn:{cov:'fighting',ab:'aura',b:[105,75,60,45,60,70]},Pudlossus:{cov:'fighting',ab:'aura',b:[100,105,80,55,80,95]},
-Embit:{cov:'ground',ab:'heart',b:[45,52,43,65,50,64]},Pyrowl:{cov:'ground',ab:'heart',b:[58,66,56,82,62,81]},Blazeroc:{cov:'ground',ab:'heart',b:[78,84,72,109,85,102]},
+Embit:{cov:'ground',ab:'heart',b:[44,50,40,65,50,60]},Pyrowl:{cov:'ground',ab:'heart',b:[58,66,56,82,62,81]},Blazeroc:{cov:'ground',ab:'heart',b:[78,84,72,109,85,102]},
 Drizzop:{cov:'ice',ab:'heart',b:[55,45,60,55,60,40]},Tidemaw:{cov:'ice',ab:'heart',b:[75,60,80,72,78,50]},Abyssaur:{cov:'ice',ab:'heart',b:[100,80,100,92,98,60]},
 Sproutle:{cov:'poison',ab:'heart',b:[50,50,62,48,62,45]},Thornox:{cov:'poison',ab:'heart',b:[65,72,80,58,78,62]},Verdantor:{cov:'poison',ab:'heart',b:[85,95,100,80,95,75]},
 Zappik:{cov:'ice',ab:'static',b:[40,40,40,60,45,70]},Voltarra:{cov:'ice',ab:'static',b:[55,55,55,85,60,95]},Stormagus:{cov:'ice',ab:'static',b:[60,75,75,115,85,105]},
@@ -930,14 +930,14 @@ Chitter:{cov:'poison',ab:'fleet',b:[55,50,40,25,35,55]},Carapex:{cov:'poison',ab
 Pebblin:{cov:'ground',ab:'bedrock',b:[45,70,85,30,40,25]},Bouldrax:{cov:'ground',ab:'bedrock',b:[70,95,115,40,55,35]},Monolos:{cov:'ground',ab:'bedrock',b:[95,125,145,60,75,40]},
 Wispy:{cov:'dark',ab:'hover',b:[30,35,40,65,55,65]},Phantorn:{cov:'dark',ab:'hover',b:[55,50,55,90,75,85]},Revenarch:{cov:'dark',ab:'hover',b:[65,65,70,125,100,95]},
 Drakling:{cov:'fire',ab:'aura',b:[52,64,45,50,45,44]},Wyrmrex:{cov:'fire',ab:'aura',b:[60,90,65,65,60,70]},Apexwyrm:{cov:'fire',ab:'aura',b:[100,130,95,100,85,90]},
-Shadepup:{cov:'ghost',ab:'aura',b:[55,60,40,40,40,65]},Nocturrow:{cov:'ghost',ab:'aura',b:[65,85,55,55,55,90]},Umbraxis:{cov:'ghost',ab:'aura',b:[85,115,75,75,70,110]},
+Shadepup:{cov:'ghost',ab:'aura',b:[45,60,40,40,40,65]},Nocturrow:{cov:'ghost',ab:'aura',b:[65,85,55,55,55,90]},Umbraxis:{cov:'ghost',ab:'aura',b:[85,115,75,75,70,110]},
 Rivetto:{cov:'ground',ab:'iron',b:[50,55,75,40,55,30]},Ferrogon:{cov:'ground',ab:'iron',b:[65,80,105,50,70,40]},Aegisteel:{cov:'ground',ab:'iron',b:[85,105,140,65,95,45]},
 Aurorath:{cov:'ice',ab:'voltsink',b:[95,85,90,125,95,110]},
 Cindle:{cov:'dark',ab:'ember',b:[45,60,40,55,45,65]},Pyrelynx:{cov:'dark',ab:'ember',b:[70,105,70,95,70,105]},
 Ashwarden:{t2:'rock',cov:'ground',ab:'ember',b:[85,105,100,75,70,40]},
-Puddlit:{cov:'ice',ab:'mend',b:[60,35,50,50,55,40]},Leviathorn:{cov:'ice',ab:'raindash',b:[85,105,75,80,85,75]},
+Puddlit:{cov:'ice',ab:'mend',b:[60,35,50,50,55,40]},Leviathorn:{cov:'ice',ab:'raindash',b:[75,105,75,80,85,75]},
 Shoalguard:{cov:'rock',ab:'thick',b:[85,90,110,55,80,50]},
-Budling:{cov:'poison',ab:'sundash',b:[60,40,50,60,55,45]},Bloomaw:{cov:'poison',ab:'sundash',b:[100,85,75,105,80,65]},
+Budling:{cov:'poison',ab:'sundash',b:[70,40,50,60,55,45]},Bloomaw:{cov:'poison',ab:'sundash',b:[100,85,75,105,80,65]},
 Mossback:{cov:'ground',ab:'thick',b:[110,85,115,55,80,35]},
 Scampit:{cov:'electric',ab:'fleet',b:[50,50,40,30,40,75]},Scamperon:{cov:'electric',ab:'fleet',b:[80,95,65,50,65,125]},
 Mothlet:{cov:'psychic',ab:'sharp',b:[55,35,40,50,50,50]},Lumoth:{cov:'psychic',ab:'sharp',b:[75,50,65,95,90,105]},
@@ -945,23 +945,23 @@ Flitlet:{cov:'steel',ab:'fleet',b:[35,55,40,40,40,75]},Skyrook:{cov:'steel',ab:'
 Ampshell:{cov:'steel',ab:'voltsink',b:[70,90,105,75,65,60]},
 Rimewisp:{cov:'water',ab:'hover',b:[65,50,60,100,85,95]},
 Grapplor:{cov:'ground',ab:'iron',b:[100,115,80,40,70,55]},
-Blightcap:{cov:'ground',ab:'venom',b:[90,70,85,80,90,40]},
+Blightcap:{cov:'ground',ab:'venom',b:[120,70,85,80,90,40]},
 Dunewyrm:{cov:'rock',ab:'thick',b:[85,110,85,60,65,80]},
 Cragmaw:{cov:'dark',ab:'bedrock',b:[90,115,125,50,70,40]},
 Lanternis:{cov:'dark',ab:'hover',b:[60,50,70,110,90,85]},
-Duskprowl:{cov:'ghost',ab:'fleet',b:[80,110,60,60,60,110]},
+Duskprowl:{cov:'ghost',ab:'fleet',b:[90,110,60,60,60,110]},
 Gearhound:{cov:'electric',ab:'iron',b:[75,100,105,55,70,80]},
 Vaelstrix:{cov:'grass',ab:'heart',b:[100,95,95,135,100,130]},
-Vaelshade:{cov:'dark',ab:'heart',b:[95,130,85,125,90,130]}};
+Vaelshade:{cov:'psychic',ab:'heart',b:[95,130,85,125,90,130]}};
 Object.assign(DEXFIX,{
 Embrat:{cov:'ground',ab:'ember',b:[45,58,42,40,40,62]},Magmaul:{cov:'rock',ab:'ember',t2:'ground',b:[68,82,66,55,55,70]},Calderox:{cov:'rock',ab:'ember',t2:'ground',b:[92,112,90,70,72,84]},
 Cinderling:{cov:'ground',ab:'bedrock',t2:'fire',b:[50,55,70,45,45,30]},Basaltusk:{cov:'ground',ab:'bedrock',t2:'fire',b:[95,110,120,60,70,45]},
 Ashwing:{cov:'dark',ab:'sundash',t2:'flying',b:[70,65,65,100,75,105]},
-Frostfin:{cov:'normal',ab:'insulated',t2:'ice',b:[55,45,50,60,55,55]},Glaciray:{cov:'flying',ab:'insulated',t2:'ice',b:[80,65,80,105,100,85]},
+Frostfin:{cov:'normal',ab:'insulated',t2:'ice',b:[45,45,50,60,55,55]},Glaciray:{cov:'flying',ab:'insulated',t2:'ice',b:[80,65,80,105,100,85]},
 Snoat:{cov:'normal',ab:'thick',b:[65,55,55,35,45,40]},Rimehorn:{cov:'rock',ab:'thick',b:[80,80,75,45,60,55]},Avalancor:{cov:'ground',ab:'thick',t2:'rock',b:[105,118,110,55,75,60]},
 Mistrel:{cov:'psychic',ab:'hover',t2:'flying',b:[75,55,60,95,90,110]},
-Bogsprout:{cov:'ground',ab:'venom',t2:'poison',b:[50,40,50,60,55,40]},Mirelotus:{cov:'water',ab:'venom',t2:'poison',b:[85,60,80,105,100,70]},
-Slimetoad:{cov:'ground',ab:'venom',t2:'water',b:[55,60,50,55,45,55]},Marshmaw:{cov:'dark',ab:'venom',t2:'water',b:[95,105,85,75,70,75]},
+Bogsprout:{cov:'ground',ab:'venom',t2:'poison',b:[70,40,50,60,55,40]},Mirelotus:{cov:'water',ab:'venom',t2:'poison',b:[85,60,80,105,100,70]},
+Slimetoad:{cov:'ground',ab:'venom',t2:'water',b:[35,60,50,55,45,55]},Marshmaw:{cov:'dark',ab:'venom',t2:'water',b:[95,105,85,75,70,75]},
 Gnatling:{cov:'flying',ab:'fleet',t2:'poison',b:[60,50,35,40,35,95]},Plaguewing:{cov:'flying',ab:'fleet',t2:'poison',b:[95,100,65,60,60,120]},
 Voltbit:{cov:'normal',ab:'voltsink',t2:'steel',b:[40,35,55,60,45,55]},Circuitron:{cov:'psychic',ab:'voltsink',t2:'steel',b:[60,50,80,85,65,75]},Overclox:{cov:'psychic',ab:'voltsink',t2:'steel',b:[70,70,100,120,85,95]},
 Neonix:{cov:'dark',ab:'static',t2:'psychic',b:[65,50,60,110,90,115]},
@@ -1128,12 +1128,44 @@ ghost:{wp:'Shade Sneak',ws:'Haunt',st:'Dread Gaze',mp:'Shade Claw',ms:'Night Wai
 dragon:{wp:'Drake Talon',ws:'Drake Spark',st:'Scale Polish',mp:'Wyrm Bite',ms:'Drake Pulse',sp:'Wyrm Crash',ss:'Wyrm Fury',n:'Apex Breath',pri:'Drake Rush'},
 dark:{wp:'Snap',ws:'Spite Pulse',st:'Taunting Glare',mp:'Shade Slash',ms:'Dark Hex',sp:'Night Rend',ss:'Gloom Pulse',n:'Void Maw',pri:'Ambush'},
 steel:{wp:'Metal Tap',ws:'Chrome Ping',st:'Iron Plating',mp:'Gear Grind',ms:'Magnet Pull',sp:'Steel Crash',ss:'Iron Bolt',n:'Forge Cannon'}};
+// Movepools v2 (Dec 21, 2026): built from each Wildkin's own types, its physical/special lean, its stage,
+// one coverage type per line, plus FLAVOR moves that fit its design (bites for jaws, songs for birds, shells for crabs...).
+// Normal-type filler (Rush, Hyper Slam, Roar Wave) only goes to Normal types or where a design calls for it.
+const FLAVOR={
+ Embrat:[[8,'Snap'],[26,'Sand Grind']],Magmaul:[[8,'Snap'],[26,'Sand Grind']],Calderox:[[8,'Snap'],[26,'Sand Grind'],[60,'Tectonic Rift']],
+ Cinderling:[[6,'Harden Shell'],[24,'Blaze Dash']],Basaltusk:[[6,'Harden Shell'],[24,'Blaze Dash']],
+ Ashwing:[[10,'Swoop'],[30,'Taunting Glare']],Cindle:[[14,'Blaze Dash']],Pyrelynx:[[14,'Blaze Dash'],[30,'Ambush']],
+ Frostfin:[[6,'Mist Veil']],Glaciray:[[6,'Mist Veil'],[30,'Updraft']],
+ Snoat:[[9,'Body Check']],Rimehorn:[[9,'Body Check']],Avalancor:[[9,'Body Check'],[30,'Harden Shell']],
+ Mistrel:[[8,'Sonic Hum'],[22,'Shrill Burst'],[44,'Roar Wave']],
+ Bogsprout:[[6,'Spore Cloud'],[18,'Sap Drain']],Mirelotus:[[6,'Spore Cloud'],[18,'Sap Drain'],[34,'Mist Veil']],
+ Slimetoad:[[10,'Acid Splash'],[20,'Undertow']],Marshmaw:[[10,'Acid Splash'],[20,'Undertow'],[30,'Snap']],
+ Gnatling:[[10,'Leech Bite']],Plaguewing:[[10,'Leech Bite'],[30,'Swoop']],
+ Voltbit:[[6,'Magnet Pull'],[16,'Arc Snap']],Circuitron:[[6,'Magnet Pull'],[16,'Arc Snap']],Overclox:[[6,'Magnet Pull'],[16,'Arc Snap'],[60,'Forge Cannon']],
+ Neonix:[[14,'Hypno Wave'],[28,'Ambush']],Gearlet:[[6,'Gear Grind']],Cogsentry:[[6,'Gear Grind'],[22,'Counter Step']],
+ Chitter:[[10,'Leech Bite']],Carapex:[[10,'Leech Bite'],[20,'Harden Shell']],Hexamander:[[10,'Leech Bite'],[20,'Blaze Dash']],
+ Mothlet:[[10,'Hypno Wave']],Lumoth:[[10,'Hypno Wave'],[30,'Mind Pulse']],Glacimoth:[[24,'Hypno Wave']],
+ Flitlet:[[6,'Swoop']],Skyrook:[[6,'Swoop'],[26,'Iron Plating']],Fliffet:[[6,'Swoop']],Galeclaw:[[6,'Swoop']],Tempestra:[[6,'Swoop']],
+ Ampshell:[[8,'Ripple Claw'],[16,'Harden Shell']],Shoalguard:[[8,'Harden Shell']],Mossback:[[8,'Harden Shell'],[30,'Timber Slam']],
+ Cragmaw:[[6,'Snap'],[30,'Void Maw']],Duskprowl:[[6,'Ambush'],[20,'Shade Sneak']],Gearhound:[[6,'Snap'],[20,'Gear Grind']],
+ Grapplor:[[6,'Counter Step'],[14,'Body Check']],Blightcap:[[6,'Spore Cloud']],Dunewyrm:[[8,'Sand Grind'],[16,'Dig In']],
+ Lanternis:[[10,'Heat Haze']],Rimewisp:[[10,'Mist Veil']],Budling:[[8,'Spore Cloud']],Bloomaw:[[8,'Spore Cloud'],[30,'Sap Drain']],
+ Scampit:[[6,'Quick Strike']],Scamperon:[[6,'Quick Strike']],Shadepup:[[6,'Snap']],Nocturrow:[[6,'Snap']],Umbraxis:[[6,'Snap']],
+ Drakling:[[8,'Drake Rush']],Wyrmrex:[[8,'Drake Rush']],Apexwyrm:[[8,'Drake Rush'],[40,'Scale Polish']],Puddlit:[[10,'Drake Rush']],Leviathorn:[[10,'Drake Rush']],
+ Mindot:[[10,'Hypno Wave']],Psyrene:[[10,'Hypno Wave']],Cerebrix:[[10,'Hypno Wave']],Pebblin:[[8,'Harden Shell']],Bouldrax:[[8,'Harden Shell']],Monolos:[[8,'Harden Shell']],
+ Moundle:[[8,'Sand Grind']],Quakmole:[[8,'Sand Grind']],Terradon:[[8,'Sand Grind']],Zappik:[[8,'Arc Snap']],Voltarra:[[8,'Arc Snap']],Stormagus:[[8,'Arc Snap']],
+ Wispy:[[8,'Shade Sneak']],Phantorn:[[8,'Shade Sneak']],Revenarch:[[8,'Shade Sneak']],Rivetto:[[8,'Magnet Pull']],Ferrogon:[[8,'Magnet Pull']],Aegisteel:[[8,'Magnet Pull']],
+ Punchet:[[8,'Counter Step']],Brawlrok:[[8,'Counter Step']],Titanfist:[[8,'Counter Step']],Oozle:[[8,'Acid Splash']],Venomire:[[8,'Acid Splash']],Toxitan:[[8,'Acid Splash']],
+ Vaelstrix:[[1,'Scale Polish'],[40,'Second Wind']],Vaelshade:[[1,'Taunting Glare'],[40,'Second Wind']],Aurorath:[[1,'Charge Up'],[40,'Scale Polish']]};
 const LSC={};
-// Learnsets follow common sense: moves match the Wildkin's own types and its stronger attack stat (physical or special),
-// plus one coverage type per evolution line. A nuke is only learned if its category fits.
-function learnset(sid){if(LSC[sid])return LSC[sid];const sp=SP[sid],t=sp.type,t2=sp.type2,c=sp.cov,s=sty(sid),R=ROLEMV,g=(ty,k)=>ty&&R[ty]&&R[ty][k]?mvN(R[ty][k]):null,w=s==='p'?'wp':'ws',m=s==='p'?'mp':'ms',st=s==='p'?'sp':'ss',nk=ty=>{const i=g(ty,'n');return i!=null&&MOVES[i].c===s?i:null};
- const L=[[1,g('normal','wp')],[1,g('normal','st')],[5,t==='normal'?g('normal','pri'):g(t,w)],[9,t==='normal'?g('normal',m):g(t,'st')],[12,g(c,w)],[15,t2?g(t2,w):(s==='p'?g('normal','mp'):g('normal','ms'))],[19,g(t,m)],[23,s==='p'?(g(t,'pri')!=null&&MOVES[g(t,'pri')].c==='p'?g(t,'pri'):g('normal','pri')):mvN('Second Wind')],[27,g(c,m)],[30,t2?g(t2,m):(g(t,'ex')!=null&&MOVES[g(t,'ex')].c===s?g(t,'ex'):g(c,'st'))],[34,g(t,st)],[38,g('normal',st)],[42,g(c,st)],[46,t2?g(t2,st):g(t,'st')],[50,nk(t)],[56,t2?nk(t2):nk(c)]];
- if(t==='normal')L.push([19,mvN('Second Wind')]);
+function learnset(sid){if(LSC[sid])return LSC[sid];const sp=SP[sid],t=sp.type,t2=sp.type2,c=sp.cov,b=sp.b,s=sty(sid),o=s==='p'?'s':'p',mixed=Math.abs((b.atk||0)-(b.spa||0))<=12,R=ROLEMV,
+ g=(ty,k)=>ty&&R[ty]&&R[ty][k]?mvN(R[ty][k]):null,W=(ty,cat)=>g(ty,cat==='p'?'wp':'ws'),Md=(ty,cat)=>g(ty,cat==='p'?'mp':'ms'),St=(ty,cat)=>g(ty,cat==='p'?'sp':'ss'),
+ nk=ty=>{const i=g(ty,'n');return i!=null&&(MOVES[i].c===s||mixed)?i:null},ex=ty=>{const i=g(ty,'ex');return i!=null&&(MOVES[i].c===s||MOVES[i].c==='x')?i:null},
+ pr=ty=>{const i=g(ty,'pri');return i!=null&&MOVES[i].c===s?i:null},bulky=(b.hp||0)>=90||sp.ab==='mend'||sp.ab==='thick',fin=sp.next==null,sec=t2||c;
+ const L=[[1,W(t,s)],[1,t==='normal'?g('normal','st'):W(t,o)],[4,g(t,'st')],[7,W(sec,s)],[11,Md(t,s)],[15,t2?W(c,s):pr(t)],[19,ex(t)||Md(t,o)],[23,Md(sec,s)],[27,t2?Md(c,s):(pr(t)?null:g(c,'st'))],
+  [31,bulky?mvN('Second Wind'):(pr(sec)||Md(t,o))],[35,St(t,s)],[39,St(sec,s)],[43,mixed?St(t,o):(t2?Md(c,s):g(sec,'st'))],[47,t2?St(c,s):null],[52,fin?nk(t):null],[58,fin&&t2?nk(t2):null]];
+ if(t==='normal')L.push([20,g('normal','pri')],[38,St('normal',s)]);
+ (FLAVOR[sp.name]||[]).forEach(([l,n])=>L.push([l,mvN(n)]));
  const seen=new Set();return LSC[sid]=L.filter(([l,id])=>{if(id==null||id<0||seen.has(id))return false;seen.add(id);return true}).sort((a,b)=>a[0]-b[0])}
 const learnAt=(sid,lv)=>learnset(sid).filter(x=>x[0]===lv).map(x=>x[1]);
 // Smart starting moves (Dec 21, 2026): best attack of each of its own types, one coverage attack, at most one status move, then its strongest other attacks.
