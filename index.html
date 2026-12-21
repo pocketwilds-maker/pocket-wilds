@@ -81,7 +81,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #esp{width:31%;top:5%;right:11%}#msp{width:37%;bottom:18.5%;left:11%}
 #esp.lgd{width:44%;top:0;right:4%}#msp.lgd{width:50%;bottom:8%;left:2%}
 #ecard{top:4%;left:3%}#mcard{bottom:22%;right:3%}
-#cap{position:absolute;top:26%;right:21%;width:7%;aspect-ratio:2/3;border-radius:40%;background:linear-gradient(#7c3aed 50%,#ffd23f 50%);border:2px solid #22172a;display:none;z-index:2}
+#cap{position:absolute;top:29%;right:21%;width:7%;aspect-ratio:2/3;border-radius:40%;background:linear-gradient(#7c3aed 50%,#ffd23f 50%);border:2px solid #22172a;display:none;z-index:2}
 #fxc{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;z-index:3}
 #fx{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:4}
 .hit{animation:hit .45s}
@@ -90,7 +90,13 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .lungeE{animation:lungeE .3s}@keyframes lungeE{50%{translate:-14% 6%}}
 .inE{animation:inE .55s ease-out}@keyframes inE{from{translate:120% 0}}
 .inM{animation:inM .55s ease-out}@keyframes inM{from{translate:-120% 0}}
-.wob{animation:wob .5s}@keyframes wob{25%{rotate:-25deg}75%{rotate:25deg}}
+.wob{animation:wob .7s ease-in-out}@keyframes wob{0%{rotate:0deg}12%{rotate:-24deg;translate:-6% 0}30%{rotate:20deg;translate:6% 0}48%{rotate:-12deg;translate:-3% 0}66%{rotate:6deg}82%{rotate:-2deg}100%{rotate:0deg;translate:0 0}}
+#cap{transform-origin:50% 100%}#cap.capthrow{animation:capthrow .55s linear}@keyframes capthrow{0%{translate:-520% 300%;rotate:-900deg;scale:1.3}45%{translate:-230% -70%;rotate:-400deg}80%{translate:-30% -50%}100%{translate:0 -45%;rotate:0deg;scale:1}}
+#cap.capdrop{animation:capdrop .5s ease-in}@keyframes capdrop{0%{translate:0 -45%}55%{translate:0 0}72%{translate:0 -14%;animation-timing-function:ease-in}100%{translate:0 0}}
+#cap.capbreak{animation:capbreak .32s ease-out forwards}@keyframes capbreak{40%{scale:1.35;filter:brightness(2.2)}100%{scale:1.9;opacity:0;filter:brightness(3)}}
+#cap.capdone{animation:capdone .8s ease-out}@keyframes capdone{0%{scale:1;filter:brightness(1)}15%{scale:.85 1.12}30%{scale:1.1 .9;filter:brightness(1.8);box-shadow:0 0 14px 6px #fff6a8}60%{scale:1;box-shadow:0 0 22px 10px #ffd23f88}100%{filter:brightness(.82);box-shadow:none}}
+.suck{animation:suck .32s ease-in forwards!important}@keyframes suck{0%{filter:brightness(1)}35%{filter:brightness(3) saturate(0)}100%{scale:.05;opacity:0;filter:brightness(3) saturate(0);translate:0 15%}}
+.popout{animation:popout .4s ease-out}@keyframes popout{0%{scale:.1;opacity:0;filter:brightness(3) saturate(0)}60%{scale:1.08;opacity:1}100%{scale:1;filter:none}}
 .gone{opacity:0!important;translate:0 30px;animation:none}
 #title{position:absolute;inset:0;z-index:7;background:radial-gradient(120% 80% at 50% 0%,#3b3478 0%,#171a33 55%,#0b0e18 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.2cqh;text-align:center;overflow:hidden}
 #title .stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(rgba(255,255,255,.6) 1px,transparent 1.5px);background-size:11cqw 13cqh,7cqw 9cqh;background-position:0 0,3cqw 4cqh;opacity:.45;animation:drift 40s linear infinite}
@@ -1206,13 +1212,13 @@ async function doCatch(k){
  if(B.tr){await say("You can't catch another trainer's Wildkin!",1500);return menu()}
  if(!S.items[k]){await say('You are out of those!',900);return menu()}
  S.items[k]--;B.busy=true;lock();const es=$('esp'),cap=$('cap');cap.style.background={gcap:'linear-gradient(#1f7ae0 50%,#e8f0ff 50%)',dcap:'linear-gradient(#18a0c8 50%,#e8f8ff 50%)',pcap:'linear-gradient(#d4a017 50%,#2a2a2a 50%)',tcap:'linear-gradient(#3a2a6b 50%,#9ad0ff 50%)',scap:'linear-gradient(#ff7a2a 50%,#fff2c0 50%)',acap:'linear-gradient(#9a4bff 50%,#ffe066 50%)'}[k]||'';
- sfx('throw');await say(`You threw a ${ITEMS[k].n}!`,700);flash('#ffd23f');es.classList.add('gone');cap.style.display='block';await wait(400);
+ sfx('throw');const thr=say(`You threw a ${ITEMS[k].n}!`,700);cap.style.display='block';await cls(cap,'capthrow',550);flash('#ffd23f');await cls(es,'suck',320);es.classList.add('gone');await cls(cap,'capdrop',500);await thr;await wait(300);
  const s=stats(B.foe),sp=SP[B.foe.sid];let rate=sp.legend?.03+.25*(1-B.foe.hp/s.hp):.08+.6*(1-.75*B.foe.hp/s.hp)*(RARE.includes(sp.type)?.55:1)*(sp.evo?(sp.evo===2?.45:.65):1);const fx_={gcap:1.5,pcap:2,dcap:['water','bug'].includes(sp.type)?3:1,tcap:isNight()?3:1,scap:(B.turn||0)<=1?4:1}[k]||1;rate=Math.min(1,rate*fx_*(B.foe.st==='slp'||B.foe.st==='frz'?2:B.foe.st?1.5:1));if(k==='acap')rate=1;if(B.tut)rate=Math.max(rate,B.foe.hp/s.hp<.7?.97:.6);
- let ok=true;for(let i=0;i<3;i++){sfx('wobble');await cls(cap,'wob',500);await wait(250);if(Math.random()>Math.pow(rate,1/3)){ok=false;break}}
- if(ok){flash('#ffffff');sfx('catch');await say(`Gotcha! ${nm(B.foe)} was caught!`,1400);if(!B.tut){const nk=await nickPanel(B.foe);if(nk)B.foe.nick=nk}B.foe.hp=Math.max(1,B.foe.hp);S.caught[B.foe.sid]=1;if(B.foe.sh)S.shiny[B.foe.sid]=1;B.foe.ct={at:M().short||M().name,lv:B.foe.lvl,cap:k,ot:S.name};delete B.foe.roam;if(S.party.length<6)S.party.push(B.foe);else{S.box.push(B.foe);await say(`${nm(B.foe)} was sent to the box.`,1000)}const lg=B.legend?B.lflag:null,tut=B.tut;endBattle();
+ let ok=true;for(let i=0;i<3;i++){sfx('wobble');await cls(cap,'wob',700);await wait(380);if(Math.random()>Math.pow(rate,1/3)){ok=false;break}}
+ if(ok){sfx('catch');cls(cap,'capdone',800);await wait(250);flash('#ffffff');await say(`Gotcha! ${nm(B.foe)} was caught!`,1400);if(!B.tut){const nk=await nickPanel(B.foe);if(nk)B.foe.nick=nk}B.foe.hp=Math.max(1,B.foe.hp);S.caught[B.foe.sid]=1;if(B.foe.sh)S.shiny[B.foe.sid]=1;B.foe.ct={at:M().short||M().name,lv:B.foe.lvl,cap:k,ot:S.name};delete B.foe.roam;if(S.party.length<6)S.party.push(B.foe);else{S.box.push(B.foe);await say(`${nm(B.foe)} was sent to the box.`,1000)}const lg=B.legend?B.lflag:null,tut=B.tut;endBattle();
   if(tut){F().tut=1;mode='talk';await talk(["Prof. Linden: Splendid! That's your very first catch!","Your Codex records every Wildkin you catch, and the Quest menu always shows your next goal.","Fernbrook is at the north end of this trail. Its Warden, Fern, guards the first of five Seals.","Take these Tonics, and good luck. I'll call you on your Trail Comm now and then!"]);S.items.pot+=3;sfx('item');await say('You got 3 Tonics!',1600);mode='walk';hideMsg();goalUpdated();save()}
   if(lg==='legend'){F().legend=1;ending(true)}else if(lg){F()[lg]=1;save()}return}
- cap.style.display='none';es.classList.remove('gone');await say('Oh no! It broke free!',900);await foeTurn();if(!await checkFaint())menu()}
+ flash('#ffffff');await cls(cap,'capbreak',320);cap.style.display='none';es.classList.remove('gone');cls(es,'popout',400);await say('Oh no! It broke free!',900);await foeTurn();if(!await checkFaint())menu()}
 async function sendIn(k){const x=S.party[k];if(!x||x.hp<=0)return;B.busy=true;B.me=x;const ms=$('msp');paintMe();ms.classList.remove('gone');cls(ms,'inM',550);refresh();await say(`Go, ${nm(x)}!`,800);menu()}
 async function act(a){
  if(!B||B.busy)return;sfx('click');
