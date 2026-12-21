@@ -951,7 +951,7 @@ Cragmaw:{cov:'dark',ab:'bedrock',b:[90,115,125,50,70,40]},
 Lanternis:{cov:'dark',ab:'hover',b:[60,50,70,110,90,85]},
 Duskprowl:{cov:'ghost',ab:'fleet',b:[90,110,60,60,60,110]},
 Gearhound:{cov:'electric',ab:'iron',b:[75,100,105,55,70,80]},
-Vaelstrix:{cov:'grass',ab:'heart',b:[100,95,95,135,100,130]},
+Vaelstrix:{cov:'psychic',ab:'heart',b:[100,95,95,135,100,130]},
 Vaelshade:{cov:'psychic',ab:'heart',b:[95,130,85,125,90,130]}};
 Object.assign(DEXFIX,{
 Embrat:{cov:'ground',ab:'ember',b:[45,58,42,40,40,62]},Magmaul:{cov:'rock',ab:'ember',t2:'ground',b:[68,82,66,55,55,70]},Calderox:{cov:'rock',ab:'ember',t2:'ground',b:[92,112,90,70,72,84]},
@@ -971,7 +971,7 @@ SP[63].evn=1;
 // Typing rework (Dec 21, 2026, agreed with Carlos): Frostub > Glacimoth is now a 2-stage line, Cryolith stands alone,
 // and these typings were changed for variety and to fit their designs.
 {const T=n=>SP.find(x=>x.name===n),setT=(n,a,b)=>{const x=T(n);x.type=a;x.type2=b||null};
- setT('Ashwing','fire','dark');setT('Ashwarden','fire','fighting');setT('Tidemaw','water','dark');setT('Abyssaur','water','dark');setT('Thornox','grass','ground');setT('Verdantor','grass','ground');setT('Lumoth','bug','psychic');setT('Hexamander','bug','fire');setT('Vaelshade','dragon','dark');setT('Blightcap','poison','ghost');
+ setT('Ashwing','fire','dark');setT('Ashwarden','fire','fighting');setT('Tidemaw','water','dark');setT('Abyssaur','water','dark');setT('Thornox','grass','ground');setT('Verdantor','grass','ground');setT('Lumoth','bug','psychic');setT('Hexamander','bug','fire');setT('Vaelshade','dragon','dark');setT('Vaelstrix','dragon','grass');setT('Blightcap','poison','ghost');
  const fr=T('Frostub'),gm=T('Glacimoth'),cr=T('Cryolith');fr.evl=28;gm.next=null;delete gm.evl;gm.evo=2;cr.evo=1;cr.fam='Cryolith'}
 const evoText=sp=>sp.legend?'Legendary':sp.next==null?(SP.some(x=>x.next===sp.id)?'Final form':'Does not evolve'):sp.evl?`Evolves at Lv ${sp.evl}${sp.evn?' at night':''}`:`Evolves with a ${ITEMS[sp.evs].n}`;
 const SPAWN={meadow:[[0,'c'],[27,'c'],[33,'c'],[61,'c'],[58,'u'],[65,'u'],[21,'u'],[12,'r'],[63,'r'],[60,'v']],
@@ -1743,7 +1743,7 @@ function drawProf(c){c.width=16;c.height=16;const x=c.getContext('2d');x.clearRe
 const INTRO=[
  "Ah, you made it! Come in, come in. Mind the boxes, the lab's a bit of a mess.",
  "I'm Professor Linden. I study the creatures of this valley, mostly by getting my boots muddy in the tall grass.",
- "This land is full of creatures we call Wildkin. We know of 78 kinds across 17 types, and old stories tell of a green leaf-winged dragon, Vaelstrix, that guards our skies.",
+ "This land is full of creatures we call Wildkin. We know of over 100 kinds across 17 types, and old stories tell of a green leaf-winged dragon, Vaelstrix, that guards our skies.",
  "Lately a strange storm has been swirling over the Summit, and the Wildkin are restless. I need someone brave to find out why.",
  "Before we go any further, tell me a little about yourself. Are you a boy or a girl?",
  "And what's your name?",
@@ -1874,7 +1874,7 @@ function status(){hud();const l=S.party[0];$('stat').textContent=l?`${S.name?S.n
 function profTalk(){if(!S.started){ii=0;introPanel();return}const c=Object.keys(S.caught).length;openPanel(`<div class="prof"><canvas id="profc" width="16" height="24"></canvas><div class="bub"><b>Prof. Linden</b>${esc(S.name||'Trainer')}! You've caught ${c} of ${SP.length} Wildkin and earned ${sealCount()} of 5 Seals. Here's what I'd do next: ${esc(objective())}</div></div>`);drawProf($('profc'));if(mode==='talk')mode='walk'}
 function pickStarter(id){S.party=[mk(id,5)];S.starter=id;S.seen[id]=S.caught[id]=1;S.started=true;F().introDone=1;mode='walk';save();closePanel();status();sfx('catch');
  setTimeout(async()=>{mode='talk';await say(`You received ${SP[id].name}!`,1800);const j=WORLD.lab.ents.find(e=>e.id==='junoLab');interact(j)},300)}
-function ending(caught){mode='ending';const n=esc(S.name||'Trainer');playMusic('title');openPanel(`<div class="prof"><canvas id="profc" width="16" height="24"></canvas><div class="bub"><b>Prof. Linden</b>${n}, you did it! The storm over the Summit has cleared, and the Wildkin are calm again.<br><br>${caught?'And Vaelshade is calm at last. It chose to travel with you!':'Vaelshade has flown off, calm at last. Maybe one day you will meet it again.'}<br><br>And there's more: people say the real Vaelstrix has been seen gliding over the trails. And something ancient is resting on Summit Peak...<br><br>Vex and the Stormcallers have disbanded, and Juno says {she}'s proud to call you {her_p} rival. There's still more out there. Can you fill the whole Codex?</div></div><p class="end">The End... for now</p>`);drawProf($('profc'));save();goalUpdated()}
+function ending(caught){mode='ending';const n=esc(S.name||'Trainer');playMusic('title');openPanel(`<div class="prof"><canvas id="profc" width="16" height="24"></canvas><div class="bub"><b>Prof. Linden</b>${n}, you did it! The storm over the Summit has cleared, and the Wildkin are calm again.<br><br>${caught?'And Vaelshade is calm at last. It chose to travel with you!':'Vaelshade has flown off, calm at last. Maybe one day you will meet it again.'}<br><br>And there's more: people say the real Vaelstrix has been seen circling above Summit Peak. And something ancient is resting on Summit Peak...<br><br>Vex and the Stormcallers have disbanded, and Juno says {she}'s proud to call you {her_p} rival. There's still more out there. Can you fill the whole Codex?</div></div><p class="end">The End... for now</p>`);drawProf($('profc'));save();goalUpdated()}
 function newGamePanel(){openPanel(head('Start a new game?','This erases your current save on this device, including your team and Codex. It cannot be undone.')+`<button class="btn danger" data-ngy="1">Yes, erase and start over</button><button class="btn" data-ngcancel="1">Keep my game</button>`);if(mode==='title')pn.querySelector('.x').style.display='none'}
 function newGame(){try{localStorage.removeItem('pocketwilds2');localStorage.removeItem('pocketwilds1')}catch(e){}S=fresh();window.claude?.hot?.snapshot?.(()=>S);try{history.replaceState(null,'',location.pathname)}catch(e){}if(B)endBattle();genderPick()}
 function genderPick(){mode='start';openPanel(head('Who are you?','Pick how your trainer looks.')+`<div class="gpick"><button data-g0="m"><canvas id="gpm" width="16" height="16"></canvas><b>Boy</b></button><button data-g0="f"><canvas id="gpf" width="16" height="16"></canvas><b>Girl</b></button></div>`);drawPerson(0,0,0,2,ME,$('gpm').getContext('2d'),1);drawPerson(0,0,0,2,JUNO,$('gpf').getContext('2d'),1);pn.querySelector('.x').style.display='none'}
