@@ -1880,7 +1880,7 @@ const boot=()=>{window.claude?.hot?.ready?window.claude.hot.ready(start):start(w
 </script>
 <script>
 (function () {
-  var KEY_ID = 'galewild_guest_id', KEY_NAME = 'galewild_trainer_name';
+  var KEY_ID = 'galewild_guest_id';
 
   function guestId() {
     var id = null;
@@ -1893,16 +1893,9 @@ const boot=()=>{window.claude?.hot?.ready?window.claude.hot.ready(start):start(w
   }
 
   function trainerName() {
-    // Uses the save's name if the game has one, otherwise asks once.
+    // Uses the name the player typed in Prof. Linden's intro.
     try { if (typeof S !== 'undefined' && S && S.name) return S.name; } catch (e) {}
-    var n = null;
-    try { n = localStorage.getItem(KEY_NAME); } catch (e) {}
-    if (!n) {
-      n = (prompt('Pick a trainer name (shown only to the game owner):') || '').trim().slice(0, 16);
-      if (!n) n = 'Guest';
-      try { localStorage.setItem(KEY_NAME, n); } catch (e) {}
-    }
-    return n;
+    return 'New player';
   }
 
   function beat() {
