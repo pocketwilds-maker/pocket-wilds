@@ -81,3 +81,8 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Level-up evolutions are queued (EVQ) and play after the battle ends: "What? X is evolving!", white silhouette flicking between old and new forms faster and faster, light rays and sparkles, white flash, reveal, fanfare, "Congratulations!" Stop button cancels (it tries again next level). New-form moves for the current level are learned after. Kindle Stone uses the same scene (no Stop).
 - Codex: eye = seen, Kin Capsule = caught, on tiles, the header and the wild foe's battle card (eye only if seen before this battle). Seen-only entries show the colored image and name, nothing else; caught entries show type, habitat, ability etc.
 - Capsule throw (Dec 20): JS-driven arc from the player's side with spin and shrink, pops open above the foe with a flash and sparkles while the Wildkin is pulled in, falls onto the platform with two bounces, wobbles with a glint each time, gold stars on a catch, light burst on break-free (capThrow/capSpark/capReset).
+
+## Boy/girl choice (Dec 20, 2026)
+- New game asks "Are you a boy or a girl?" before the name (S.gender 'm'/'f'; old saves count as boy).
+- Boy: player = Carlos look (ME), rival = Juno (girl). Girl: player = Juno look, rival = Kai, a boy with the Carlos look (gets a scarf after Stonereach like Juno does).
+- Rival lines keep "Juno" + pronoun tokens {She}/{she}/{her_o}/{her_p}; rvT() swaps name and pronouns at display time in say() and openPanel(). Rival looks go through RIVAL_L / RIVAL_L2, player through PME(). Rival boy name lives in RVN().
