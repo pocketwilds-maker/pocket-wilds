@@ -920,7 +920,7 @@ Embit:{cov:'ground',ab:'heart',b:[45,52,43,65,50,64]},Pyrowl:{cov:'ground',ab:'h
 Drizzop:{cov:'ice',ab:'heart',b:[55,45,60,55,60,40]},Tidemaw:{cov:'ice',ab:'heart',b:[75,60,80,72,78,50]},Abyssaur:{cov:'ice',ab:'heart',b:[100,80,100,92,98,60]},
 Sproutle:{cov:'poison',ab:'heart',b:[50,50,62,48,62,45]},Thornox:{cov:'poison',ab:'heart',b:[65,72,80,58,78,62]},Verdantor:{cov:'poison',ab:'heart',b:[85,95,100,80,95,75]},
 Zappik:{cov:'ice',ab:'static',b:[40,40,40,60,45,70]},Voltarra:{cov:'ice',ab:'static',b:[55,55,55,85,60,95]},Stormagus:{cov:'ice',ab:'static',b:[60,75,75,115,85,105]},
-Frostub:{cov:'ground',ab:'insulated',b:[50,55,45,60,50,55]},Glacimoth:{cov:'ground',ab:'sharp',b:[60,50,55,85,70,85]},Cryolith:{cov:'ground',ab:'bedrock',b:[95,115,125,60,75,45]},
+Frostub:{cov:'ground',ab:'insulated',b:[50,55,45,60,50,55]},Glacimoth:{cov:'flying',ab:'sharp',b:[70,60,70,105,85,105]},Cryolith:{cov:'ground',ab:'bedrock',b:[90,105,115,55,70,45]},
 Punchet:{cov:'rock',ab:'iron',b:[55,70,45,30,40,50]},Brawlrok:{cov:'rock',ab:'iron',b:[65,100,70,40,60,60]},Titanfist:{cov:'rock',ab:'iron',b:[100,130,90,50,75,70]},
 Oozle:{cov:'ground',ab:'venom',b:[55,45,55,55,55,45]},Venomire:{cov:'ground',ab:'venom',b:[75,70,60,70,60,80]},Toxitan:{cov:'ground',ab:'venom',b:[85,95,80,95,80,90]},
 Moundle:{cov:'rock',ab:'thick',b:[55,65,65,30,40,40]},Quakmole:{cov:'rock',ab:'thick',b:[65,95,90,40,55,50]},Terradon:{cov:'rock',ab:'thick',b:[100,125,120,50,70,55]},
@@ -949,7 +949,7 @@ Blightcap:{cov:'ground',ab:'venom',b:[90,70,85,80,90,40]},
 Dunewyrm:{cov:'rock',ab:'thick',b:[85,110,85,60,65,80]},
 Cragmaw:{cov:'dark',ab:'bedrock',b:[90,115,125,50,70,40]},
 Lanternis:{cov:'dark',ab:'hover',b:[60,50,70,110,90,85]},
-Duskprowl:{cov:'ghost',ab:'fleet',b:[70,110,60,60,60,110]},
+Duskprowl:{cov:'ghost',ab:'fleet',b:[80,110,60,60,60,110]},
 Gearhound:{cov:'electric',ab:'iron',b:[75,100,105,55,70,80]},
 Vaelstrix:{cov:'grass',ab:'heart',b:[100,95,95,135,100,130]},
 Vaelshade:{cov:'dark',ab:'heart',b:[95,130,85,125,90,130]}};
@@ -959,7 +959,7 @@ Cinderling:{cov:'ground',ab:'bedrock',t2:'fire',b:[50,55,70,45,45,30]},Basaltusk
 Ashwing:{cov:'dark',ab:'sundash',t2:'flying',b:[70,65,65,100,75,105]},
 Frostfin:{cov:'normal',ab:'insulated',t2:'ice',b:[55,45,50,60,55,55]},Glaciray:{cov:'flying',ab:'insulated',t2:'ice',b:[80,65,80,105,100,85]},
 Snoat:{cov:'normal',ab:'thick',b:[65,55,55,35,45,40]},Rimehorn:{cov:'rock',ab:'thick',b:[80,80,75,45,60,55]},Avalancor:{cov:'ground',ab:'thick',t2:'rock',b:[105,118,110,55,75,60]},
-Mistrel:{cov:'psychic',ab:'hover',t2:'flying',b:[65,55,60,95,90,110]},
+Mistrel:{cov:'psychic',ab:'hover',t2:'flying',b:[75,55,60,95,90,110]},
 Bogsprout:{cov:'ground',ab:'venom',t2:'poison',b:[50,40,50,60,55,40]},Mirelotus:{cov:'water',ab:'venom',t2:'poison',b:[85,60,80,105,100,70]},
 Slimetoad:{cov:'ground',ab:'venom',t2:'water',b:[55,60,50,55,45,55]},Marshmaw:{cov:'dark',ab:'venom',t2:'water',b:[95,105,85,75,70,75]},
 Gnatling:{cov:'flying',ab:'fleet',t2:'poison',b:[60,50,35,40,35,95]},Plaguewing:{cov:'flying',ab:'fleet',t2:'poison',b:[95,100,65,60,60,120]},
@@ -968,6 +968,11 @@ Neonix:{cov:'dark',ab:'static',t2:'psychic',b:[65,50,60,110,90,115]},
 Gearlet:{cov:'normal',ab:'iron',b:[50,60,75,30,45,35]},Cogsentry:{cov:'electric',ab:'iron',t2:'fighting',b:[90,115,120,50,75,60]}});
 SP.forEach(sp=>{const f=DEXFIX[sp.name];if(!f)return;sp.cov=f.cov;sp.ab=f.ab;if(f.t2)sp.type2=f.t2;const[hp,atk,def,spa,sdf,spd]=f.b;sp.b={hp,atk,def,spa,sdf,spd}});
 SP[63].evn=1;
+// Typing rework (Dec 21, 2026, agreed with Carlos): Frostub > Glacimoth is now a 2-stage line, Cryolith stands alone,
+// and these typings were changed for variety and to fit their designs.
+{const T=n=>SP.find(x=>x.name===n),setT=(n,a,b)=>{const x=T(n);x.type=a;x.type2=b||null};
+ setT('Ashwing','fire','dark');setT('Ashwarden','fire','fighting');setT('Tidemaw','water','dark');setT('Abyssaur','water','dark');setT('Thornox','grass','ground');setT('Verdantor','grass','ground');setT('Lumoth','bug','psychic');setT('Hexamander','bug','fire');setT('Vaelshade','dragon','dark');
+ const fr=T('Frostub'),gm=T('Glacimoth'),cr=T('Cryolith');fr.evl=28;gm.next=null;delete gm.evl;gm.evo=2;cr.evo=1;cr.fam='Cryolith'}
 const evoText=sp=>sp.legend?'Legendary':sp.next==null?(SP.some(x=>x.next===sp.id)?'Final form':'Does not evolve'):sp.evl?`Evolves at Lv ${sp.evl}${sp.evn?' at night':''}`:`Evolves with a ${ITEMS[sp.evs].n}`;
 const SPAWN={meadow:[[0,'c'],[27,'c'],[33,'c'],[61,'c'],[58,'u'],[65,'u'],[21,'u'],[12,'r'],[63,'r'],[60,'v']],
  lake:[[27,'c'],[12,'c'],[15,'c'],[30,'c'],[52,'u'],[65,'u'],[61,'u'],[67,'r'],[1,'r'],[68,'v']],
@@ -975,8 +980,8 @@ const SPAWN={meadow:[[0,'c'],[27,'c'],[33,'c'],[61,'c'],[58,'u'],[65,'u'],[21,'u
  ridge:[[36,'c'],[24,'c'],[18,'c'],[48,'u'],[37,'u'],[25,'u'],[69,'r'],[54,'r'],[52,'r'],[71,'v']],
  cavern:[[36,'c'],[39,'c'],[24,'c'],[48,'u'],[45,'u'],[72,'r'],[75,'r'],[42,'v']],
  hollow:[[39,'c'],[45,'c'],[21,'c'],[30,'u'],[40,'u'],[22,'u'],[63,'u'],[73,'r'],[74,'r'],[70,'r'],[42,'v']],
- summit:[[28,'c'],[16,'c'],[66,'c'],[31,'u'],[43,'u'],[49,'u'],[68,'r'],[67,'r'],[57,'r'],[42,'v']]};
-Object.assign(SPAWN,{cinder:[[78,'c'],[81,'c'],[83,'u'],[79,'u'],[82,'r'],[68,'r']],frost:[[84,'c'],[86,'c'],[89,'u'],[87,'u'],[85,'r'],[88,'v']],bog:[[90,'c'],[92,'c'],[94,'c'],[95,'u'],[93,'r'],[91,'r']],circuit:[[96,'c'],[100,'c'],[99,'u'],[97,'u'],[101,'r'],[98,'v']]});
+ summit:[[28,'c'],[16,'c'],[66,'c'],[31,'u'],[43,'u'],[49,'u'],[68,'r'],[67,'r'],[57,'r'],[17,'r'],[42,'v']]};
+Object.assign(SPAWN,{cinder:[[78,'c'],[81,'c'],[83,'u'],[79,'u'],[82,'r'],[68,'r']],frost:[[84,'c'],[86,'c'],[89,'u'],[87,'u'],[85,'r'],[17,'r'],[88,'v']],bog:[[90,'c'],[92,'c'],[94,'c'],[95,'u'],[93,'r'],[91,'r']],circuit:[[96,'c'],[100,'c'],[99,'u'],[97,'u'],[101,'r'],[98,'v']]});
 const TIERW={c:30,u:12,r:3,v:.4},TIERN={c:'common',u:'uncommon',r:'rare',v:'very rare'};
 const PLACE={meadow:'Meadow Trail',lake:'Lakeshore Trail',lakeShore:'Lakeshore shoreline',ridge:'Ridge Trail',cavern:'Ridge Cavern',hollow:'Hollow Trail',summit:'Summit Trail',cinder:'Cinder Trail',frost:'Frostmere Trail',bog:'Bog Trail',circuit:'Circuit Road'};
 
