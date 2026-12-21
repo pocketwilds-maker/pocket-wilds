@@ -1466,7 +1466,7 @@ const tween=(dur,fn,ease=t=>t)=>new Promise(r=>{const t0=performance.now();const
 const capAt=(c,x,y,rot=0,sc=1)=>{c.style.left=x+'%';c.style.top=y+'%';c.style.transform=`rotate(${rot}deg) scale(${sc})`};
 function capReset(c){if(!c)return;c.classList.remove('capdone','capbreak','wob','open');c.style.filter='';capAt(c,CAP_REST[0],CAP_REST[1])}
 function capSpark(c,n,kind){if(reduce)return;const host=c.parentNode,x=parseFloat(c.style.left)+4.5,y=parseFloat(c.style.top)+(kind==='open'?5:7);for(let i=0;i<n;i++){const s=document.createElement('i');s.className='cspk '+kind;const a=kind==='star'?(-Math.PI/2+(i-(n-1)/2)*.55):Math.random()*Math.PI*2,r=kind==='tick'?5:kind==='star'?13:9+Math.random()*7;s.style.left=x+'%';s.style.top=y+'%';s.style.setProperty('--dx',Math.cos(a)*r+'cqw');s.style.setProperty('--dy',Math.sin(a)*r+'cqh');s.addEventListener('animationend',()=>s.remove());host.appendChild(s);setTimeout(()=>s.remove(),kind==='tick'?480:760)}}
-async function capThrow(c,es){const[x0,y0]=[16,60],[x1,y1]=CAP_OPEN;c.classList.remove('capdone','capbreak');c.style.filter='';capAt(c,x0,y0,0,1.6);c.style.display='block';
+async function capThrow(c,es){const[x0,y0]=[-12,58],[x1,y1]=CAP_OPEN;c.classList.remove('capdone','capbreak');c.style.filter='';capAt(c,x0,y0,0,1.6);c.style.display='block';
  // arc toward the foe, spinning, getting smaller as it flies away
  await tween(720,t=>{const x=x0+(x1-x0)*t,y=y0+(y1-y0)*t-34*4*t*(1-t)*.5;capAt(c,x,y,-1080*(1-t),1.5-.7*t)});
  // pop open: flash and pull the Wildkin in
