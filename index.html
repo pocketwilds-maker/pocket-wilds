@@ -1377,7 +1377,7 @@ const today=()=>new Date().toDateString().replace(/ /g,'');
 const rmTeam=e=>e.team().map(([sd,l])=>{let id=sd;const L=Math.min(80,l+34);while(SP[id].next!=null&&SP[id].evl&&L>=SP[id].evl)id=SP[id].next;return[id,L]});
 async function startBattle(opt={}){
  mode='battle';B={me:lead(),busy:true,tr:opt.npc||null,legend:!!opt.legend,queue:[]};
- if(B.tr){B.queue=B.tr.team().map(([sid,lv])=>mk(sid,lv));B.foe=B.queue.shift()}else if(B.legend){B.foe=mk(opt.sid||77,opt.lv||50);B.lflag=opt.flag||'legend'}else{B.foe=wild();B.tut=F().tutStart&&!F().tut}
+ if(B.tr){B.queue=B.tr.team().map(([sid,lv])=>mk(sid,lv));B.foe=B.queue.shift()}else if(B.legend){B.foe=mk(opt.sid||77,opt.lv||50,Math.random()<(F().rcharm?.03:.01));B.lflag=opt.flag||'legend'}else{B.foe=wild();B.tut=F().tutStart&&!F().tut}
  B.wx=M().interior?'':weatherOf(S.map);B.ps={[B.foe.sid]:!!S.seen[B.foe.sid]};S.seen[B.foe.sid]=1;
  playMusic(B.legend||(B.tr&&B.tr.seal!=null)?'seal':'battle');sfx('start');
  pad.classList.add('off');bact.classList.remove('off');lock();
@@ -1387,7 +1387,7 @@ async function startBattle(opt={}){
  if(B&&B.tr){const T=B.tr,F0=B.foe;await say(`${T.name} wants to battle!`,1400);if(B)await say(`${T.name} sent out ${nm(F0)}!`,1100)}
  if(B&&B.wx){$('wxc').textContent=WXN[B.wx];$('wxc').style.display='block';const wk=S.map+B.wx+new Date().toDateString()+Math.floor(new Date().getHours()/3);if(window.__wxSeen!==wk&&!B.dbl){window.__wxSeen=wk;await say({rain:'It is raining.',sun:'The sunlight is harsh.',sand:'A sandstorm is blowing.',snow:'Snow is falling hard.'}[B.wx],1100)}}else $('wxc').style.display='none';
  if(B){for(const[a,d]of[[B.me,B.foe],[B.foe,B.me]])if(abOf(a)==='aura'&&abOf(d)!=='iron'){B.stg=B.stg||{};const S_=B.stg[d.uid]=B.stg[d.uid]||{};S_.atk=Math.max(-6,(S_.atk||0)-1)}}
- if(!B)return;if(B.tr){}else if(B.legend)await say(B.foe.sid===77?'Vaelshade, the storm Wildkin, blocks the peak!':`${SP[B.foe.sid].name} descends from the clouds!`,1800);
+ if(!B)return;if(B.tr){}else if(B.legend){await say(B.foe.sid===77?'Vaelshade, the storm Wildkin, blocks the peak!':`${SP[B.foe.sid].name} descends from the clouds!`,1800);if(B&&B.foe.sh){playFX('sparkle',true);await say(`It's radiant! ✦`,2200)}}
  else{await wait(300);if(B.foe.sh){playFX('sparkle',true);await say(`Whoa! A radiant ${SP[B.foe.sid].name} appeared! ✦`,2200)}else await say(`A wild ${SP[B.foe.sid].name} appeared!`)}
  if(!B)return;await say(`Go, ${nm(B.me)}!`,800);
  if(!B)return;if(B.tut)await talk(["Prof. Linden: Here's your chance! Attack once or twice to weaken it, but don't knock it out.","When its HP bar turns yellow or red, open the Bag and throw a Kin Capsule!"]);
