@@ -1461,18 +1461,18 @@ async function useItem(k){
  await foeTurn();if(!await checkFaint())menu()}
 
 // ---------- capsule throw animation ----------
-const CAP_REST=[69,33],CAP_OPEN=[69,12];
+const CAP_REST=[69,33],CAP_OPEN=[69.5,2];
 const tween=(dur,fn,ease=t=>t)=>new Promise(r=>{const t0=performance.now();const f=now=>{const t=Math.min(1,(now-t0)/dur);fn(ease(t),t);if(t<1)requestAnimationFrame(f);else r()};requestAnimationFrame(f)});
 const capAt=(c,x,y,rot=0,sc=1)=>{c.style.left=x+'%';c.style.top=y+'%';c.style.transform=`rotate(${rot}deg) scale(${sc})`};
 function capReset(c){if(!c)return;c.classList.remove('capdone','capbreak','wob','open');c.style.filter='';capAt(c,CAP_REST[0],CAP_REST[1])}
 function capSpark(c,n,kind){const host=c.parentNode,x=parseFloat(c.style.left)+4.5,y=parseFloat(c.style.top)+(kind==='open'?5:7);for(let i=0;i<n;i++){const s=document.createElement('i');s.className='cspk '+kind;const a=kind==='star'?(-Math.PI/2+(i-(n-1)/2)*.55):Math.random()*Math.PI*2,r=kind==='tick'?5:kind==='star'?13:9+Math.random()*7;s.style.left=x+'%';s.style.top=y+'%';s.style.setProperty('--dx',Math.cos(a)*r+'cqw');s.style.setProperty('--dy',Math.sin(a)*r+'cqh');host.appendChild(s);setTimeout(()=>s.remove(),1200)}}
 async function capThrow(c,es){const[x0,y0]=[16,60],[x1,y1]=CAP_OPEN;c.classList.remove('capdone','capbreak');c.style.filter='';capAt(c,x0,y0,0,1.6);c.style.display='block';
  // arc toward the foe, spinning, getting smaller as it flies away
- await tween(720,t=>{const x=x0+(x1-x0)*t,y=y0+(y1-y0)*t-34*4*t*(1-t)*.5;capAt(c,x,y,-1080*(1-t),1.6-.6*t)});
+ await tween(720,t=>{const x=x0+(x1-x0)*t,y=y0+(y1-y0)*t-34*4*t*(1-t)*.5;capAt(c,x,y,-1080*(1-t),1.5-.7*t)});
  // pop open: flash and pull the Wildkin in
  sfx('wobble');c.classList.add('open');capSpark(c,12,'open');flash('#fff6c8');await cls(es,'suck',380);es.classList.add('gone');c.classList.remove('open');await wait(120);
  // fall to the ground and bounce
- const[xr,yr]=CAP_REST,drop=(a,b,d,e)=>tween(d,t=>capAt(c,xr,a+(b-a)*t),e);
+ const[xr,yr]=CAP_REST,drop=(a,b,d,e)=>tween(d,t=>capAt(c,xr,a+(b-a)*t,0,a===y1?.8+.2*t:1),e);
  await drop(y1,yr,380,t=>t*t);sfx('wobble');await drop(yr,yr-7,170,t=>1-(1-t)*(1-t));await drop(yr-7,yr,170,t=>t*t);await drop(yr,yr-2.5,110,t=>1-(1-t)*(1-t));await drop(yr-2.5,yr,110,t=>t*t);capAt(c,xr,yr)}
 async function doCatch(k){
  if(B.tr){await say("You can't catch another trainer's Wildkin!",1500);return menu()}
