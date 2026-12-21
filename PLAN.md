@@ -90,3 +90,6 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Animations (Dec 20): no longer turned off by the OS "reduce motion" setting (Windows "Animation effects" off was killing every battle animation). Settings > Animations: On (default) / Reduced; html.rmo class + `reduce` flag.
 - Admin progress report (Dec 20): only with ?dev (Quest > Progress report, or top of the Dev menu). Ready/On track/Behind gauge vs the next Warden's levels, team stats/moves/abilities, storage, bag, Copy report button (plain text to paste to Claude).
 - Puddlit now evolves at 28 (was 34).
+
+## Custom domain (Dec 20, 2026)
+- Bought galewild.com at Porkbun ($11.81/yr). DNS: 4 GitHub A records (185.199.108-111.153) + CNAME www -> pocketwilds-maker.github.io. CNAME file in repo. Supabase Site URL/redirects need https://galewild.com.

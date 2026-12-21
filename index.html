@@ -9,7 +9,7 @@
 <title>Galewild</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v=2"><meta property="og:title" content="Galewild"><meta property="og:description" content="A monster-catching adventure. Calm the storm over the Summit."><meta property="og:image" content="https://pocketwilds-maker.github.io/pocket-wilds/og-image.png"><meta property="og:url" content="https://pocketwilds-maker.github.io/pocket-wilds/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v=2"><meta property="og:title" content="Galewild"><meta property="og:description" content="A monster-catching adventure. Calm the storm over the Summit."><meta property="og:image" content="https://galewild.com/og-image.png"><meta property="og:url" content="https://galewild.com/"><meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1154,7 +1154,7 @@ if(sb)sb.auth.onAuthStateChange((ev,session)=>{const u=session&&session.user||nu
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&user&&cloudReady)cloudPush()});
 function accountPanel(fromIntro){
  let h=`<h2>Cloud save</h2>`;
- if(!sb)h+=`<p>Cloud saves only work on the Galewild website: pocketwilds-maker.github.io/pocket-wilds</p>`;
+ if(!sb)h+=`<p>Cloud saves only work on the Galewild website: galewild.com</p>`;
  else if(user)h+=`<p>Signed in as <b>${esc(user.email||'')}</b>. Your progress saves to the cloud automatically, so you can sign in on any device and keep playing.</p>${cloudErr?`<div class="err">Last cloud save failed: ${esc(cloudErr)}</div>`:''}<button class="btn" data-push="1">Save to cloud now</button><button class="btn" data-out="1">Sign out</button><div class="ok" id="amsg"></div>`;
  else h+=`<p>Sign in with your email to save your progress online and continue on any device. No password needed: we email you a sign-in link.</p><input id="email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email" class="inp"><div class="err" id="aerr"></div><button class="btn" data-mail="1" style="margin-top:8px">Email me a sign-in link</button><div class="ok" id="amsg"></div>`;
  if(fromIntro)h+=`<p style="margin-top:14px"><button class="btn" data-back="1">◀ Back</button></p>`;
