@@ -1158,11 +1158,16 @@ const FLAVOR={
  Punchet:[[8,'Counter Step']],Brawlrok:[[8,'Counter Step']],Titanfist:[[8,'Counter Step']],Oozle:[[8,'Acid Splash']],Venomire:[[8,'Acid Splash']],Toxitan:[[8,'Acid Splash']],
  Vaelstrix:[[1,'Scale Polish'],[40,'Second Wind']],Vaelshade:[[1,'Taunting Glare'],[40,'Second Wind']],Aurorath:[[1,'Charge Up'],[40,'Scale Polish']]};
 const LSC={};
+function isStarterLine(sid){for(const st of [3,6,9]){let i=st;while(i!=null){if(i===sid)return true;i=SP[i]&&SP[i].next}}return false}
 function learnset(sid){if(LSC[sid])return LSC[sid];const sp=SP[sid],t=sp.type,t2=sp.type2,c=sp.cov,b=sp.b,s=sty(sid),o=s==='p'?'s':'p',mixed=Math.abs((b.atk||0)-(b.spa||0))<=12,R=ROLEMV,
  g=(ty,k)=>ty&&R[ty]&&R[ty][k]?mvN(R[ty][k]):null,W=(ty,cat)=>g(ty,cat==='p'?'wp':'ws'),Md=(ty,cat)=>g(ty,cat==='p'?'mp':'ms'),St=(ty,cat)=>g(ty,cat==='p'?'sp':'ss'),
  nk=ty=>{const i=g(ty,'n');return i!=null&&(MOVES[i].c===s||mixed)?i:null},ex=ty=>{const i=g(ty,'ex');return i!=null&&(MOVES[i].c===s||MOVES[i].c==='x')?i:null},
  pr=ty=>{const i=g(ty,'pri');return i!=null&&MOVES[i].c===s?i:null},bulky=(b.hp||0)>=90||sp.ab==='mend'||sp.ab==='thick',fin=sp.next==null,sec=t2||c;
- const L=[[1,W(t,s)],[1,t==='normal'?g('normal','st'):W(t,o)],[4,g(t,'st')],[7,W(sec,s)],[11,Md(t,s)],[15,t2?W(c,s):pr(t)],[19,ex(t)||Md(t,o)],[23,Md(sec,s)],[27,t2?Md(c,s):(pr(t)?null:g(c,'st'))],
+ // Starter lines (Embit, Drizzop, Sproutle and their evolutions) begin with one Normal attack and one status move,
+ // and learn their own-type moves as they level: first attack at 6, status at 9, second attack at 13.
+ const stl=isStarterLine(sid);
+ const head=stl?[[1,g('normal','wp')],[1,g('normal','st')],[6,W(t,s)],[9,g(t,'st')],[13,W(t,o)]]:[[1,W(t,s)],[1,t==='normal'?g('normal','st'):W(t,o)],[4,g(t,'st')]];
+ const L=[...head,[7,W(sec,s)],[11,Md(t,s)],[15,t2?W(c,s):pr(t)],[19,ex(t)||Md(t,o)],[23,Md(sec,s)],[27,t2?Md(c,s):(pr(t)?null:g(c,'st'))],
   [31,bulky?mvN('Second Wind'):(pr(sec)||Md(t,o))],[35,St(t,s)],[39,St(sec,s)],[43,mixed?St(t,o):(t2?Md(c,s):g(sec,'st'))],[47,t2?St(c,s):null],[52,fin?nk(t):null],[58,fin&&t2?nk(t2):null]];
  if(t==='normal')L.push([20,g('normal','pri')],[38,St('normal',s)]);
  (FLAVOR[sp.name]||[]).forEach(([l,n])=>L.push([l,mvN(n)]));
