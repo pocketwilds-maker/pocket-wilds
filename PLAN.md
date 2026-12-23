@@ -114,3 +114,10 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Dialogue: speaker name shown as a gold nameplate above the line instead of "Name:".
 - Starter pick: smaller sprites on phones, buttons scroll into view.
 - WebP: sprites/wildkin.webp (lossless) and sprites/people/*.webp (q90). PNGs kept for the Roblox port. Load ~3.7 MB → ~1.9 MB.
+
+## Town makeovers (Dec 23, 2026)
+- TOWNART: every town after Linden Town has its own hand-made layout, landmark (props in m.bld with b.prop) and hidden item. Building order (hall, center, house2, house3) must stay the same: interiors and saves depend on it.
+- New ground: b planks, d paving, i ice (slides until something stops you), v lava, h cliff, y gravestone, = fence, l lamp.
+- 26 townsfolk + 4 one-time favors (fav_ember: show a Water type, fav_frost: give a Tonic, fav_mire: have a nickname, fav_volt: show an Electric type).
+- Saves standing on a spot that is now solid are moved to the Rest Center door (onEnter).
+- The Roblox port still has the old town layouts.
