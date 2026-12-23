@@ -122,9 +122,8 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Saves standing on a spot that is now solid are moved to the Rest Center door (onEnter).
 - The Roblox port still has the old town layouts.
 
-## Pixel portraits (Dec 23, 2026)
-- All 29 dialogue portraits are now real pixel art: 66 px tall, 36 colors, dark outline, saved 4x as sprites/people/NAME.webp (loaded with ?v=2). The smooth originals are kept as NAME.png. Full-body battle art unchanged.
-
-## Story expressions (Dec 23, 2026)
-- Juno and Kai (player art): sad, angry, happy, shocked. Vex: sad, angry, shocked. Files sprites/people/NAME_MOOD.webp, drawn by tools/portrait_expressions.py from the 66px portraits (juno/player/vex.webp shrunk 4x).
-- MOODS table maps the start of a story line to a face. If a line's wording changes, update its entry there or it falls back to the normal face.
+## Portraits (Dec 23, 2026)
+- Dialogue portraits are the head and shoulders of the battle sprites (NAME_full.png) at true pixel size, saved 4x as sprites/people/NAME.webp (?v=3). Same face in dialogue and battle. The older painted 3/4-view portraits looked too AI; originals kept as NAME.png.
+- Expressions: Juno and Kai (player art) sad/angry/happy/shocked, Vex sad/angry/shocked. Keep them subtle: eye shape, brow angle, tiny mouth. No teeth, tears or blush.
+- tools/portraits.py makes everything: python3 tools/portraits.py sprites/people
+- MOODS table in index.html maps the start of a story line to a face. If a line's wording changes, update its entry or it falls back to the normal face.
