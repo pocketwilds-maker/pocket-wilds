@@ -123,7 +123,8 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - The Roblox port still has the old town layouts.
 
 ## Portraits (Dec 23, 2026)
-- Dialogue portraits are the head and shoulders of the battle sprites (NAME_full.png) at true pixel size, saved 4x as sprites/people/NAME.webp (?v=3). Same face in dialogue and battle. The older painted 3/4-view portraits looked too AI; originals kept as NAME.png.
-- Expressions: Juno and Kai (player art) sad/angry/happy/shocked, Vex sad/angry/shocked. Keep them subtle: eye shape, brow angle, tiny mouth. No teeth, tears or blush.
+- Dialogue portraits are the head and shoulders of the battle sprites (NAME_full.png) at true pixel size, saved 4x as sprites/people/NAME.webp (?v=4). Same face in dialogue and battle. The older painted 3/4-view portraits looked too AI; originals kept as NAME.png.
+- Expressions: Juno and Kai (player art) sad/angry/happy/shocked, Vex sad/angry/shocked, all 8 Wardens NAME_win (shown on their Seal line).
+- Rule from Carlos: it must look like the real sprite making the face. Only move the sprite's own pixels: lids close over its own eyes, its own brows tilt, small mouth in the skin's darker tone. No teeth, tears or blush.
 - tools/portraits.py makes everything: python3 tools/portraits.py sprites/people
 - MOODS table in index.html maps the start of a story line to a face. If a line's wording changes, update its entry or it falls back to the normal face.
