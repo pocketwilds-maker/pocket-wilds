@@ -33,6 +33,10 @@ class P:
         return y
     def blob(s,cx,cy,rx,ry,col,al=1):
         m=((s.X-cx)/rx)**2+((s.Y-cy)/ry)**2<=1; s.a[m]=s.a[m]*(1-al)+c(col)*al if isinstance(col,str) else s.a[m]*(1-al)+col*al; return m
+    def glow(s,cx,cy,rx,ry,col,al=.6):
+        d=np.sqrt(((s.X-cx)/rx)**2+((s.Y-cy)/ry)**2); k=np.clip(1-d,0,1)**1.4
+        lv=np.floor(k*6+BAY*.95)/6*al  # stepped and dithered, so the light fades out in pixels
+        s.a=s.a*(1-lv[...,None])+c(col)*lv[...,None]
     def cloud(s,x,y,w,hi,lo):
         n=max(4,w//9)
         for col,dy in((lo,2),(hi,0)):
@@ -112,13 +116,13 @@ def ridge():
 def cavern():
     p=P(5); p.grad(['#1a1626','#2c2538','#4a3c4c'],0,HZ+10); g=p.noise2(22)*.6+p.noise2(8)*.4
     for t,col in((.5,'#352c42'),(.62,'#43384e')): m=(g>t)&(p.Y<HZ+8); p.a[m]=c(col)
-    p.blob(228,HZ,120,44,'#8a5a3c',.28); p.blob(228,HZ,66,28,'#e09a50',.25)
+    p.glow(228,HZ-6,130,58,'#d08a4c',.6)
     for _ in range(46):
         x=p.r.uniform(0,W); h=p.r.uniform(10,46)*(1 if abs(x-228)>90 else .5); w=h*.17+2
         for k in range(int(h)): q=w*(1-k/h); p.rect(x-q,k,q*2+1,1,'#120f1c'); p.rect(x-q,k,q*.7+.6,1,'#54465e')
     p.ground(['#6a5a5e','#4d4250','#332b3c'],patch='#5b4d56'); p.tufts(60,['#3b3244','#8a7a78'],kind='stone')
     for x,y,h,co in((26,104,34,('#8a5cf0','#c9a8ff')),(52,112,22,('#4aa8f0','#b8e6ff')),(430,108,38,('#4aa8f0','#b8e6ff')),(404,116,22,('#8a5cf0','#c9a8ff')),(226,96,16,('#8a5cf0','#c9a8ff'))):
-        p.blob(x,y-h*.4,h*1.3,h,co[0],.22)
+        p.glow(x,y-h*.4,h*1.7,h*1.3,co[0],.75)
         for o,k in((-.35,.7),(.35,.8),(0,1)):
             hh=h*k; bx=x+o*h*.5
             for t in range(int(hh)): q=h*.13*min(1,(hh-t)/(hh*.3)); xx=bx+o*t*.35; p.rect(xx-q,y-t,q*2,1,co[0]); p.rect(xx-q,y-t,q,1,co[1])
@@ -126,13 +130,13 @@ def cavern():
 def hollow():
     p=P(21); p.grad(['#17123a','#3a2a66','#7a5390'],0,HZ+4)
     for _ in range(90): p.rect(p.r.uniform(0,W),p.r.uniform(0,58),1,1,['#ffffff','#b9a8e8'][p.r.integers(2)])
-    p.blob(372,28,26,26,'#e8dcff',.15); p.blob(372,28,16,16,'#f6eeff'); p.blob(367,24,4,3,'#d8c8ee'); p.blob(377,33,3,2,'#d8c8ee')
+    p.glow(372,28,46,40,'#c8b4f4',.7); p.blob(372,28,16,16,'#f6eeff'); p.blob(367,24,4,3,'#d8c8ee'); p.blob(377,33,3,2,'#d8c8ee')
     p.range_(80,34,90,'#3c2e6a','#33275c'); p.range_(88,24,60,'#2c2150','#251b45')
     p.round_trees(93,('#33225e','#4a3280','#6a4aa6'),26,11,trunk='#1c1430')
     for x,h in((20,34),(66,24),(196,20),(428,38),(392,22)): p.dead(x,112,h,'#150f28')
     for y in range(84,104): p.a[y]=mix(p.a[y],c('#a98cd0'),.32*(1-abs(y-94)/11))
     p.ground(['#5a4a84','#423468','#2a2148'],98,patch='#4a3b74'); p.tufts(150,['#7a62ac','#352a58','#5f8a8a']); 
-    for x,y in((52,120),(418,124),(214,104)): p.line(x,y,x,y-18,'#1c1430',2); p.blob(x,y-20,13,11,'#ffb85a',.25); p.rect(x-2,y-24,5,7,'#ffd27a')
+    for x,y in((52,120),(418,124),(214,104)): p.line(x,y,x,y-18,'#1c1430',2); p.glow(x,y-20,24,20,'#ffb85a',.8); p.rect(x-2,y-24,5,7,'#ffd27a')
     p.plats('#6d5a9c','#8871b8','#30254f',['#8068b4','#4a3b74']); p.save('hollow')
 def summit():
     p=P(31); p.grad(['#6fa6dc','#a9d0f0','#eef7fd'],0,HZ+4); p.cloud(20,40,90,'#ffffff','#d5e6f4'); p.cloud(330,30,96,'#ffffff','#d5e6f4')
@@ -142,7 +146,7 @@ def cinder():
     p=P(41); p.grad(['#2a0f1c','#6a1f22','#d05a2a'],0,HZ+4); [p.cloud(*q,'#4a2028','#33141e') for q in((10,26,110),(180,16,80),(330,30,120))]
     p.range_(80,36,70,'#4a2430','#3a1a26')
     for y in range(26,92): t=(y-26)/66; w=16+t**1.4*92; p.rect(228-w,y,w*2,1,'#3a1c26'); p.rect(228-w,y,w*.8,1,'#542a30')
-    p.blob(228,26,40,18,'#ff8a3a',.35); p.rect(213,25,31,3,'#ffd25a'); 
+    p.glow(228,26,80,36,'#ff8a3a',.95); p.rect(213,25,31,3,'#ffd25a'); 
     for x0,s_ in((220,-.5),(232,.35),(240,.9)):
         x=x0
         for y in range(27,92): x+=s_*.6+p.r.uniform(-.8,.8); p.rect(x-1,y,3,1,'#ff6a2a'); p.rect(x,y,1,1,'#ffd25a')
@@ -199,7 +203,7 @@ def circuit():
     for x in(30,424):
         for s_ in(-1,1): p.line(x+s_*9,112,x+s_*2,40,'#5a5a86',2)
         for yy,q in((54,16),(72,12),(92,9)): p.line(x-q,yy,x+q,yy,'#5a5a86'); p.rect(x-q-1,yy-1,3,3,'#28e6ff'); p.rect(x+q-1,yy-1,3,3,'#ff46dc')
-        p.blob(x,38,9,8,'#28e6ff',.3); p.rect(x-2,36,5,5,'#c8fbff')
+        p.glow(x,38,24,20,'#28e6ff',.8); p.rect(x-2,36,5,5,'#c8fbff')
     for cx,cy,rx,ry in((333,105,76,12.5),(114,198,112,20)): p.blob(cx,cy+2,rx+5,ry+3,'#28e6ff',.35)
     p.disc(333,105,76,12.5,'#3a3568','#4b4684','#28e6ff'); p.disc(114,198,112,20,'#3a3568','#4b4684','#28e6ff'); p.save('circuit')
 def peak():
