@@ -124,3 +124,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 
 ## Pixel portraits (Dec 23, 2026)
 - All 29 dialogue portraits are now real pixel art: 66 px tall, 36 colors, dark outline, saved 4x as sprites/people/NAME.webp (loaded with ?v=2). The smooth originals are kept as NAME.png. Full-body battle art unchanged.
+
+## Story expressions (Dec 23, 2026)
+- Juno and Kai (player art): sad, angry, happy, shocked. Vex: sad, angry, shocked. Files sprites/people/NAME_MOOD.webp, drawn by tools/portrait_expressions.py from the 66px portraits (juno/player/vex.webp shrunk 4x).
+- MOODS table maps the start of a story line to a face. If a line's wording changes, update its entry there or it falls back to the normal face.
