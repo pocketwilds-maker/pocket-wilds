@@ -379,8 +379,8 @@ textarea.code{width:100%;min-height:90px;font:14px/1.3 ui-monospace,monospace;bo
 @keyframes cspk{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 @keyframes cspkstar{0%{transform:translate(0,0) scale(.3) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(160deg);opacity:0}}
 
-.gpick{display:flex;gap:14px;justify-content:center;margin:6px 0 4px}
-.gpick button{display:grid;justify-items:center;gap:6px;width:150px;padding:14px 10px 12px;border-radius:18px;border:3px solid rgba(231,184,76,.45);background:linear-gradient(180deg,#232e52,#161d38);color:#fbf3dc;font-size:18px}
+.gpick{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:6px 0 4px}
+.gpick button{display:grid;justify-items:center;gap:6px;width:min(150px,30%);min-width:96px;padding:14px 10px 12px;border-radius:18px;border:3px solid rgba(231,184,76,.45);background:linear-gradient(180deg,#232e52,#161d38);color:#fbf3dc;font-size:18px}
 .gpick button:hover,.gpick button.on{border-color:#e7b84c;box-shadow:0 0 0 3px rgba(231,184,76,.25)}
 .gpick canvas{width:96px;height:96px;image-rendering:pixelated}
 .mvb .ef.stab{background:#ffd23f;color:#3a2600}
@@ -803,7 +803,53 @@ const ME={S:'#d9a27a',K:'#1d1418',h:'#241913',H:'#4a3426',B:'#2c3a66',w:'#d8dde8
 "...BBBBBB.....",
 "...DD..DD.....",
 "...DD..DD....."]};
-function drawPerson(px,py,step,dir,look,c=ctx,noSh){if(look&&look.alt)look=look.alt();const C=Object.assign({},PLAYER,look||{});const G=C.grid||KID,top=C.grid?14-G.length+1:3,fr=C.face||[3,5],bk=C.back||'h',rows=C.rows||G.length;px=Math.round(px);py=Math.round(py);if(!noSh){c.fillStyle='rgba(0,0,0,.22)';c.beginPath();c.ellipse(px+8,py+14.5,5,1.8,0,0,7);c.fill()}G.forEach((row,j)=>{if(j>=rows)return;for(let i=0;i<row.length;i++){let ch=row[i];if(ch==='.')continue;if(dir===0){if(j>=fr[0]&&j<=fr[1]&&'SKPG'.includes(ch))ch=bk;if(ch==='w')ch='B'}else if((dir===1||dir===3)&&'KPG'.includes(ch)&&((dir===1)!==(i>5)))ch='S';let yy=j;if(j>=G.length-2&&step&&((i<6)===(step===1)))yy-=1;c.fillStyle=C[ch]||'#ff00ff';c.fillRect(px+1+i,py+top+yy,1,1)}})}
+// Felix the dog (the real one: black coat, white blaze, muzzle, chest and toes, red collar): the 'Neither' player look
+const FELIX={dog:1,G:'#24222a',g:'#131118',W:'#f3f1ec',K:'#0b0a0e',E:'#6b3a22',N:'#3d3a44',C:'#c8343c',T:'#ec8ea0',P:'#d9909c',
+ front:[
+"..ggg....ggg..",
+".gPgGGWGGGgPg.",
+".g.GGGWGGGG.g.",
+"...GEGWGGEG...",
+"...GGGWWGGG...",
+"...GGWWWWGG...",
+"....WWNNWW....",
+"....WWTTWW....",
+"...CCCCCCCC...",
+"...GGWWWWGG...",
+"...GGWWWWGG...",
+"...GG.GG.GG...",
+"...WW....WW..."],
+ back:[
+"..ggg....ggg..",
+".ggGGGGGGGGgg.",
+".g.GGGGGGGG.g.",
+"...GGGGGGGG...",
+"...GGGGGGGG...",
+"...GGGGGGGG...",
+"....GGGGGG....",
+"....GGGGGG....",
+"...CCCCCCCC...",
+"...GGGGGGGG...",
+"...GGGGGGGG...",
+"...GG.GG.GG...",
+"...WW....WW..."],
+ side:[
+"........gg....",
+".......gPgg...",
+".......GGGGGG.",
+".......GGEGGWW",
+".g.....GGGWWWN",
+"..g....GGGWWW.",
+"..gG...CCCTT..",
+"...GGGGGGWW...",
+"...GGGGGGWW...",
+"...GGGGGGGW...",
+"...GGGGGGGG...",
+"...GG.GG..GG..",
+"...WW.WW..WW.."]};
+function drawDog(px,py,step,dir,C,c){const G=dir===0?C.back:dir===2?C.front:C.side,flip=dir===3,top=14-G.length+1;
+ G.forEach((row,j)=>{for(let i=0;i<row.length;i++){const ch=row[i];if(ch==='.')continue;let yy=j;if(j>=G.length-2&&step&&((i<7)===(step===1)))yy-=1;c.fillStyle=C[ch]||'#ff00ff';c.fillRect(px+1+(flip?13-i:i),py+top+yy,1,1)}})}
+function drawPerson(px,py,step,dir,look,c=ctx,noSh){if(look&&look.alt)look=look.alt();if(look&&look.dog){px=Math.round(px);py=Math.round(py);if(!noSh){c.fillStyle='rgba(0,0,0,.22)';c.beginPath();c.ellipse(px+8,py+14.5,5,1.8,0,0,7);c.fill()}drawDog(px,py,step,dir,look,c);return}const C=Object.assign({},PLAYER,look||{});const G=C.grid||KID,top=C.grid?14-G.length+1:3,fr=C.face||[3,5],bk=C.back||'h',rows=C.rows||G.length;px=Math.round(px);py=Math.round(py);if(!noSh){c.fillStyle='rgba(0,0,0,.22)';c.beginPath();c.ellipse(px+8,py+14.5,5,1.8,0,0,7);c.fill()}G.forEach((row,j)=>{if(j>=rows)return;for(let i=0;i<row.length;i++){let ch=row[i];if(ch==='.')continue;if(dir===0){if(j>=fr[0]&&j<=fr[1]&&'SKPG'.includes(ch))ch=bk;if(ch==='w')ch='B'}else if((dir===1||dir===3)&&'KPG'.includes(ch)&&((dir===1)!==(i>5)))ch='S';let yy=j;if(j>=G.length-2&&step&&((i<6)===(step===1)))yy-=1;c.fillStyle=C[ch]||'#ff00ff';c.fillRect(px+1+i,py+top+yy,1,1)}})}
 function drawBike(sx,sy,dir){const x=Math.round(sx),y=Math.round(sy),F='#9e2a2b',T='#1d1418',M='#c9d0e6',N='#2c3a66';ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.ellipse(x+8,y+14.5,6,1.8,0,0,7);ctx.fill();const r=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x+a,y+b,w,h)};if(dir===1||dir===3){for(const wx of[4,12]){r(wx-2,12,1,3,T);r(wx+2,12,1,3,T);r(wx-1,11,3,1,T);r(wx-1,15,3,1,T);r(wx,13,1,1,M)}r(5,12,7,1,F);r(7,10,2,2,F);r(6,9,3,1,N);const hx=dir===1?11:4;r(hx,8,1,4,M);r(hx-(dir===1?0:1),8,2,1,M)}else{r(7,10,2,6,T);r(7,9,2,2,F);r(3,9,10,1,M);r(7,12,2,1,M)}}
 const PROFLOOK=PROF_L,_oldPL={R:'#c9c4bd',S:'#f2c9a0',B:'#f7f5ee',D:'#4a3d55',h:'#c9c4bd'};
 const ITEMSPR=(()=>{const c=document.createElement('canvas');c.width=c.height=14;const im=new Image();im.onload=()=>{const a=document.createElement('canvas');a.width=a.height=42;const ax=a.getContext('2d');ax.imageSmoothingQuality='high';ax.drawImage(im,0,0,42,42);const s=document.createElement('canvas');s.width=s.height=14;const sx=s.getContext('2d');sx.imageSmoothingQuality='high';sx.filter='saturate(1.5) brightness(1.15) contrast(1.1)';sx.drawImage(a,0,0,14,14);sx.filter='none';const d=sx.getImageData(0,0,14,14);for(let i=0;i<d.data.length;i+=4){d.data[i+3]=d.data[i+3]>90?255:0}sx.putImageData(d,0,0);const o=document.createElement('canvas');o.width=o.height=14;const ox=o.getContext('2d');ox.drawImage(s,0,0);ox.globalCompositeOperation='source-in';ox.fillStyle='#14101f';ox.fillRect(0,0,14,14);const x=c.getContext('2d');c.width=c.height=16;for(const[dx,dy]of[[0,1],[2,1],[1,0],[1,2]])x.drawImage(o,dx,dy);x.drawImage(s,1,1);c.ok=1};im.src='sprites/capsules/cap.png';return c})();
@@ -1291,7 +1337,7 @@ const JUNO={S:'#f3cdb6',K:'#2b3a52',P:'#ec9a9a',r:'#9e2a2b',H:'#c8463c',B:'#2623
 "...JJ..JJ.....",
 "...SS..SS....."]},VEX=VEX_L,GRUNT=GRUNT_L;
 const JUNO2=Object.assign({},JUNO,{grid:JUNO.grid.map((r,j)=>j===7?'.rrZZZZZZrr...':j===8?'..rSZBBBSr....':r),Z:'#c2563c'});const KAI2=Object.assign({},ME,{grid:ME.grid.map((r,j)=>j===7?'..ZZZZZZZZ....':j===8?'..SZBwwBBS....':r),Z:'#c2563c'});
-const isF=()=>!!(S&&S.gender==='f'),PME=()=>isF()?JUNO:ME;
+const isF=()=>!!(S&&S.gender==='f'),PME=()=>S&&S.gender==='n'?FELIX:isF()?JUNO:ME;
 const RIVAL_L={alt:()=>{const s2=S&&S.flags&&S.flags.juno2;return isF()?(s2?KAI2:ME):(s2?JUNO2:JUNO)}},RIVAL_L2={alt:()=>isF()?KAI2:JUNO2};
 const RVN=()=>isF()?'Kai':'Juno';
 function rvT(t){if(typeof t!=='string')return t;const f=isF();t=t.replace(/\{(She|she|her_o|her_p)\}/g,(_,k)=>(f?{She:'He',she:'he',her_o:'him',her_p:'his'}:{She:'She',she:'she',her_o:'her',her_p:'her'})[k]);return f?t.replace(/\bJuno\b/g,RVN()):t}
@@ -1518,7 +1564,7 @@ async function startBattle(opt={}){
  if(B)menu()}
 const menuHTML=()=>`<button data-a="fight">Fight</button><button data-a="bag">Bag</button><button data-a="team">Team</button><button data-a="run"${B&&(B.tr||B.legend)?' class="dim"':''}>Run</button>`;
 function lock(){if(!bact.querySelector('button'))bact.innerHTML=menuHTML();bact.querySelectorAll('button').forEach(b=>b.disabled=true)}
-function menu(){B.busy=false;msg.style.display='block';msg.classList.remove('wait');msg.textContent=`What will ${nm(B.me)} do?`;if(B.mm==='fight'&&B.foe)return fightMenu();if(B.mm==='bag')return bagMenu();bact.innerHTML=menuHTML()}
+function menu(){B.busy=false;if(!B.g0){B.g0=1;const n=performance.now();bGuard=n+(n-lastTapT<600?700:250)}msg.style.display='block';msg.classList.remove('wait');msg.textContent=`What will ${nm(B.me)} do?`;if(B.mm==='fight'&&B.foe)return fightMenu();if(B.mm==='bag')return bagMenu();bact.innerHTML=menuHTML()}
 function fightMenu(){const L=moves(B.me),none=L.every(v=>v.pp<=0);if(!B.foe)return;const btn=(i,m,dis)=>{const e=m.c==='x'?1:effS(m.t,B.foe.sid),st=hasT(B.me.sid,m.t)&&m.c!=='x',tag=m.c==='x'?'':e>1?'<em class="ef up">Strong</em>':e===0?'<em class="ef dn">No effect</em>':e<1?'<em class="ef dn">Weak</em>':'';return`<button class="mvb" data-m="${i}" style="--tc:${TC[m.t]}"${dis?' disabled':''}><span class="mvi">${ticon(m.t)}</span><span class="mvn">${m.n}${st?'<em class="ef stab" title="Same type as your Wildkin: 1.5× damage">STAB</em>':''}${tag}</span><span class="mvc"><i>${m.c==='x'?'Status':'Power '+m.p}</i><i>PP ${m.pp}/${m.ppm}</i></span></button>`};bact.innerHTML=(none?btn(-1,Object.assign({},FLAIL,{pp:'∞',ppm:'∞'})):'')+L.map((m,i)=>btn(i,m,m.pp<=0)).join('')+`<button class="pill" data-a="mvinfo">${ICO_I} Move info</button><button class="pill" data-a="back">${ICO_B} Back</button>`}
 const ICO_I='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><rect x="10.6" y="10" width="2.8" height="8" rx="1" fill="#141a2b"/><circle cx="12" cy="6.7" r="1.7" fill="#141a2b"/></svg>',ICO_B='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 3.5 10.5 9 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 10.5h9a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>';
 function bagMenu(){const it=S.items,list=[];if(!B.tr)['cap','gcap','dcap','bcap','pcap','tcap','scap','acap'].forEach(k=>{if(it[k])list.push([k,`${ITEMS[k].n}<small>×${it[k]}</small>`])});if(it.pot)list.push(['pot',`Tonic<small>×${it.pot} · +40 HP</small>`]);if(it.spot)list.push(['spot',`Mega Tonic<small>×${it.spot} · +120 HP</small>`]);if(it.rev)list.push(['rev',`Rally Seed<small>×${it.rev}</small>`]);Object.keys(ITEMS).filter(k=>ITEMS[k].cure&&it[k]).forEach(k=>list.push([k,`${ITEMS[k].n}<small>×${it[k]}</small>`]));if(it.charm)list.push(['charm',`Lucky Charm<small>Heals whole team</small>`]); bact.innerHTML=(list.length?list.map(([k,l])=>`<button class="bgi" data-u="${k}">${k==='charm'?'':icon(k)}<span>${l}</span></button>`).join(''):'<button disabled>Nothing usable</button>')+`<button class="w" data-a="back">Back</button>`}
@@ -1640,7 +1686,9 @@ async function useMove(i){
  if(!B)return;await residual();if(await checkFaint())return;
  if(!B)return;if(B.tut&&B.foe.hp/stats(B.foe).hp<.7)await say('Prof. Linden: It looks weak! Open the Bag and throw a capsule!',2200);
  menu()}
-bact.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.sw){if(!B)return;sendIn(+b.dataset.sw);return}if(b.dataset.tg!=null){if(!B||B.busy||dblPend==null)return;const i=dblPend;dblPend=null;runDbl(i,+b.dataset.tg);return}if(b.dataset.m)useMove(+b.dataset.m);else if(b.dataset.u){if(!B||B.busy)return;sfx('click');useItem(b.dataset.u)}else act(b.dataset.a)});
+// stop taps meant for the D-pad from hitting the battle menu (Run etc.) as a battle opens: taps are ignored until the player stops tapping for a moment
+let bGuard=0,lastTapT=0;document.addEventListener('pointerdown',()=>{const n=performance.now();if(B&&n<bGuard)bGuard=n+400;lastTapT=n},true);
+bact.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(B&&performance.now()<bGuard)return;if(b.dataset.sw){if(!B)return;sendIn(+b.dataset.sw);return}if(b.dataset.tg!=null){if(!B||B.busy||dblPend==null)return;const i=dblPend;dblPend=null;runDbl(i,+b.dataset.tg);return}if(b.dataset.m)useMove(+b.dataset.m);else if(b.dataset.u){if(!B||B.busy)return;sfx('click');useItem(b.dataset.u)}else act(b.dataset.a)});
 
 // ---------- panels ----------
 const head=(t,sub,chip)=>`<div class="ph"><div><h2>${t}</h2>${sub?`<p>${sub}</p>`:''}</div>${chip?`<span class="chip">${chip}</span>`:''}</div>`;
@@ -1761,7 +1809,7 @@ const INTRO=[
  "I'm Professor Linden. I study the creatures of this valley, mostly by getting my boots muddy in the tall grass.",
  "This land is full of creatures we call Wildkin. We know of over 100 kinds across 17 types, and old stories tell of a green leaf-winged dragon, Vaelstrix, that guards our skies.",
  "Lately a strange storm has been swirling over the Summit, and the Wildkin are restless. I need someone brave to find out why.",
- "Before we go any further, tell me a little about yourself. Are you a boy or a girl?",
+ "Before we go any further, tell me a little about yourself. Are you a boy, a girl, or neither?",
  "And what's your name?",
  "{n}, is it? That's a fine name!",
  "Eight towns lie along the road to the Summit, and each has a Warden. Earn their Seals, and you'll be strong enough to face whatever is causing that storm.",
@@ -1771,7 +1819,7 @@ const INTRO=[
 const ASK=5,GASK=4;
 let ii=0,tyT=null,full='';
 function introPanel(){mode='start';const line=(ii===GASK&&S.gender?'Before we go any further, tell me a little about yourself.':INTRO[ii]).replaceAll('{n}',S.name||'Trainer'),ask=ii===ASK;
- openPanel(`<div class="prof"><canvas id="profc" width="16" height="24"></canvas><div class="bub"><b>Prof. Linden</b><span id="pt"></span>${ask?`<input id="pname" maxlength="12" autocomplete="off" placeholder="Your name" aria-label="Your name" class="inp"><div class="err" id="perr"></div>`:''}</div></div><p style="text-align:right;margin-top:12px">${ii===0&&sb?'<button class="btn" data-acin="1">I have a cloud save</button>':''}${ii===GASK&&!S.gender?'':`<button class="btn pri" data-next="1">${ii===INTRO.length-1?'Choose a partner':'Next ▶'}</button>`}</p>`+(ii===GASK&&!S.gender?`<div class="gpick"><button data-gen="m" class="${S.gender!=='f'&&S.gender?'on':''}"><canvas id="gpm" width="16" height="16"></canvas><b>Boy</b></button><button data-gen="f" class="${S.gender==='f'?'on':''}"><canvas id="gpf" width="16" height="16"></canvas><b>Girl</b></button></div>`:''));if(ii===GASK&&!S.gender){drawPerson(0,0,0,2,ME,$('gpm').getContext('2d'),1);drawPerson(0,0,0,2,JUNO,$('gpf').getContext('2d'),1)}
+ openPanel(`<div class="prof"><canvas id="profc" width="16" height="24"></canvas><div class="bub"><b>Prof. Linden</b><span id="pt"></span>${ask?`<input id="pname" maxlength="12" autocomplete="off" placeholder="Your name" aria-label="Your name" class="inp"><div class="err" id="perr"></div>`:''}</div></div><p style="text-align:right;margin-top:12px">${ii===0&&sb?'<button class="btn" data-acin="1">I have a cloud save</button>':''}${ii===GASK&&!S.gender?'':`<button class="btn pri" data-next="1">${ii===INTRO.length-1?'Choose a partner':'Next ▶'}</button>`}</p>`+(ii===GASK&&!S.gender?`<div class="gpick"><button data-gen="m" class="${S.gender==='m'?'on':''}"><canvas id="gpm" width="16" height="16"></canvas><b>Boy</b></button><button data-gen="f" class="${S.gender==='f'?'on':''}"><canvas id="gpf" width="16" height="16"></canvas><b>Girl</b></button><button data-gen="n" class="${S.gender==='n'?'on':''}"><canvas id="gpn" width="16" height="16"></canvas><b>Neither</b></button></div>`:''));if(ii===GASK&&!S.gender){drawPerson(0,0,0,2,ME,$('gpm').getContext('2d'),1);drawPerson(0,0,0,2,JUNO,$('gpf').getContext('2d'),1);drawPerson(0,0,0,2,FELIX,$('gpn').getContext('2d'),1)}
  pn.querySelector('.x').style.display='none';drawProf($('profc'));
  const el=$('pt');full=line;let k=0;clearInterval(tyT);tyT=setInterval(()=>{k+=TSTEP[SET.text];el.textContent=full.slice(0,k);if(k>=full.length){clearInterval(tyT);tyT=null}},28);
  if(ask){const inp=$('pname');inp.value=S.name||'';inp.addEventListener('input',()=>{$('perr').textContent=''});inp.addEventListener('keydown',e=>{if(e.key==='Enter')introNext()});setTimeout(()=>inp.focus(),50)}}
@@ -1853,7 +1901,7 @@ const fmtT=s=>`${Math.floor(s/3600)}h ${String(Math.floor(s/60)%60).padStart(2,'
 function nextBoss(){const h=Object.values(WORLD).flatMap(m=>m.ents||[]).filter(e=>e.seal!=null&&e.team&&!F()[e.flag||e.id]).sort((a,b)=>a.seal-b.seal)[0];if(!h)return null;const t=h.team();return{name:h.name,lvs:t.map(x=>x[1]),max:Math.max(...t.map(x=>x[1]))}}
 function progText(){const L=[],c=nCaught(),nb=nextBoss(),st=m=>{const s=stats(m);return`HP ${m.hp}/${s.hp} · Atk ${s.atk} · Def ${s.def} · SpA ${s.spa} · SpD ${s.sdf} · Spe ${s.spd}`};
  L.push(`Galewild progress report (${new Date().toLocaleString()})`);
- L.push(`Trainer: ${S.name||'Trainer'} (${S.gender==='f'?'girl':'boy'}) · Play time ${fmtT(S.time||0)} · $${S.money}`);
+ L.push(`Trainer: ${S.name||'Trainer'} (${S.gender==='f'?'girl':S.gender==='n'?'neither':'boy'}) · Play time ${fmtT(S.time||0)} · $${S.money}`);
  L.push(`Location: ${M().name} · Seals ${sealCount()}/${SEALS.length} · Codex ${c} caught, ${Object.keys(S.seen).length} seen`);
  L.push(`Current goal: ${rvT(objective())}`);
  if(nb)L.push(`Next Warden: ${nb.name} (team levels ${nb.lvs.join(', ')})`);
@@ -1885,7 +1933,8 @@ const encodeSave=()=>'PW1-'+btoa(unescape(encodeURIComponent(JSON.stringify(S)))
 async function copySave(){const code=encodeSave(),o=$('ocode');o.value=code;o.classList.remove('off');try{await navigator.clipboard.writeText(code);$('cmsg').textContent='Copied! Paste it into Settings on your other device.'}catch(e){o.focus();o.select();$('cmsg').textContent='Select the code above and copy it.'}}
 function loadSave(){const v=$('lcode').value.trim();let d=null;try{if(!v.startsWith('PW1-'))throw 0;d=JSON.parse(decodeURIComponent(escape(atob(v.slice(4)))));if(!d||!Array.isArray(d.party))throw 0}catch(e){$('lerr').textContent="That code doesn't look right. Copy the whole code, including PW1- at the start.";return}
  applySave(migrate(d));say(`Save loaded! Welcome back, ${S.name||'Trainer'}.`,2500)}
-function hud(){$('loc').textContent=M().name;const p=$('party');p.innerHTML=S.party.map((m,i)=>`<div><canvas id="ph${i}" width="32" height="32"></canvas><i style="width:${Math.max(0,m.hp/stats(m).hp*100)}%;background:${m.hp/stats(m).hp>.5?'#46d36a':m.hp/stats(m).hp>.2?'#ffc531':'#ff5a5a'}"></i></div>`).join('');S.party.forEach((m,i)=>m.egg?drawEgg($('ph'+i)):paint($('ph'+i),m.sid,{shiny:m.sh}));p.classList.toggle('off',!S.party.length)}
+let hudSig='';setInterval(()=>{try{if(mode!=='walk'||!S||!S.party||!S.started)return;const sg=S.party.map(m=>m.sid+':'+m.hp+(m.egg?'e':'')).join();if(sg!==hudSig)hud()}catch(e){}},600);
+function hud(){hudSig=S.party.map(m=>m.sid+':'+m.hp+(m.egg?'e':'')).join();$('loc').textContent=M().name;const p=$('party');p.innerHTML=S.party.map((m,i)=>`<div><canvas id="ph${i}" width="32" height="32"></canvas><i style="width:${Math.max(0,m.hp/stats(m).hp*100)}%;background:${m.hp/stats(m).hp>.5?'#46d36a':m.hp/stats(m).hp>.2?'#ffc531':'#ff5a5a'}"></i></div>`).join('');S.party.forEach((m,i)=>m.egg?drawEgg($('ph'+i)):paint($('ph'+i),m.sid,{shiny:m.sh}));p.classList.toggle('off',!S.party.length)}
 function status(){hud();const l=S.party[0];$('stat').textContent=l?`${S.name?S.name+' · ':''}${nm(l)} Lv${l.lvl} · $${S.money} · Seals ${sealCount()}/${SEALS.length} · Codex ${Object.keys(S.caught).length}/${SP.length}`:''}
 function profTalk(){if(!S.started){ii=0;introPanel();return}const c=Object.keys(S.caught).length;openPanel(`<div class="prof"><canvas id="profc" width="16" height="24"></canvas><div class="bub"><b>Prof. Linden</b>${esc(S.name||'Trainer')}! You've caught ${c} of ${SP.length} Wildkin and earned ${sealCount()} of ${SEALS.length} Seals. Here's what I'd do next: ${esc(objective())}</div></div>`);drawProf($('profc'));if(mode==='talk')mode='walk'}
 function pickStarter(id){S.party=[mk(id,5)];S.starter=id;S.seen[id]=S.caught[id]=1;S.started=true;F().introDone=1;mode='walk';save();closePanel();status();sfx('catch');
@@ -1893,7 +1942,7 @@ function pickStarter(id){S.party=[mk(id,5)];S.starter=id;S.seen[id]=S.caught[id]
 function ending(caught){mode='ending';const n=esc(S.name||'Trainer');playMusic('title');openPanel(`<div class="prof"><canvas id="profc" width="16" height="24"></canvas><div class="bub"><b>Prof. Linden</b>${n}, you did it! The storm over the Summit has cleared, and the Wildkin are calm again.<br><br>${caught?'And Vaelshade is calm at last. It chose to travel with you!':'Vaelshade has flown off, calm at last. I bet it will come back to the peak to see you again.'}<br><br>The old tales were right: the sky has two halves. Vaelshade carries the storm and Vaelstrix keeps the calm, and the sky only rests when both are at peace. Now that the storm has settled, people say Vaelstrix has been seen circling above Summit Peak. And something even older is resting up there...<br><br>Vex gave up the Stormcall Orb, the Stormcallers have disbanded, Warden Volt is back in his hall, and Juno says {she}'s proud to call you {her_p} rival. There's still more out there. Can you fill the whole Codex?</div></div><p class="end">The End... for now</p>`);drawProf($('profc'));save();goalUpdated()}
 function newGamePanel(){openPanel(head('Start a new game?','This erases your current save on this device, including your team and Codex. It cannot be undone.')+`<button class="btn danger" data-ngy="1">Yes, erase and start over</button><button class="btn" data-ngcancel="1">Keep my game</button>`);if(mode==='title')pn.querySelector('.x').style.display='none'}
 function newGame(){try{localStorage.removeItem('pocketwilds2');localStorage.removeItem('pocketwilds1')}catch(e){}S=fresh();window.claude?.hot?.snapshot?.(()=>S);try{history.replaceState(null,'',location.pathname)}catch(e){}if(B)endBattle();genderPick()}
-function genderPick(){mode='start';openPanel(head('Who are you?','Pick how your trainer looks.')+`<div class="gpick"><button data-g0="m"><canvas id="gpm" width="16" height="16"></canvas><b>Boy</b></button><button data-g0="f"><canvas id="gpf" width="16" height="16"></canvas><b>Girl</b></button></div>`);drawPerson(0,0,0,2,ME,$('gpm').getContext('2d'),1);drawPerson(0,0,0,2,JUNO,$('gpf').getContext('2d'),1);pn.querySelector('.x').style.display='none'}
+function genderPick(){mode='start';openPanel(head('Who are you?','Pick how your trainer looks.')+`<div class="gpick"><button data-g0="m"><canvas id="gpm" width="16" height="16"></canvas><b>Boy</b></button><button data-g0="f"><canvas id="gpf" width="16" height="16"></canvas><b>Girl</b></button><button data-g0="n"><canvas id="gpn" width="16" height="16"></canvas><b>Neither</b></button></div>`);drawPerson(0,0,0,2,ME,$('gpm').getContext('2d'),1);drawPerson(0,0,0,2,JUNO,$('gpf').getContext('2d'),1);drawPerson(0,0,0,2,FELIX,$('gpn').getContext('2d'),1);pn.querySelector('.x').style.display='none'}
 function beginGame(){closePanel();hideTitle();mode='walk';onEnter();status();setTimeout(()=>{mode='talk';talk(["...","You wake up in your room in Linden Town. Today feels different.","(Walk with the arrow keys or the pad, or drag your finger on the screen. Walk into people to talk to them.)"]).then(()=>{mode='walk';hideMsg()})},400)}
 // ---------- title ----------
 function showTitle(){mode='title';scr.dataset.m='title';title.classList.remove('off');pad.classList.add('off');$('tCont').classList.toggle('off',!(S.started&&S.party.length)&&!S.flags.mom);$('tNew').textContent=S.started||S.flags.mom?'New game':'Start';[['tp1',3],['tp2',6],['tp3',9]].forEach(([i,id])=>paint($(i),id))}
