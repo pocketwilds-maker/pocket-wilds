@@ -103,3 +103,14 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - 102 Wildkin. Stat totals by tier: base 285-320, middle 395-420, 3-stage final 515-540, 2-stage final 480-515, single 455-490, Apexwyrm 600, legends 600-655.
 - Movepools v2 (types + physical/special lean + coverage + FLAVOR moves). Move animations by category (physical contact, special projectile/beam, status glow/haze).
 - Roblox port (Project-style layout) mirrors all of this; its Data module is generated from this file.
+
+## Review fixes (Dec 23, 2026)
+- Prof. Linden gives the other two starters (Lv 5) after the storm (flag starters2), so the Codex can be finished.
+- Summit League +16 levels (Elites 74-78, Aria 79-80). Juno's post-storm rematch 74-76. Warden rematches 65-82 by Seal order.
+- Late-game XP: ×(1 + (foe level − 40)/25) above level 40. Simulated team of 3 now meets Ash/Rime/Vela/Vex HQ/Vaelshade within ±2 levels.
+- Quest header shows Seals x / 8. Prof's intro, starter pick and ending panels use the new prof portrait.
+- Phones/tablets in portrait: taller game screen (4:5, 16×20 tiles). Small rooms zoom in to fill the screen.
+- Trails list and type chart moved from under the game into Codex tabs (Wildkin / Trails / Type chart).
+- Dialogue: speaker name shown as a gold nameplate above the line instead of "Name:".
+- Starter pick: smaller sprites on phones, buttons scroll into view.
+- WebP: sprites/wildkin.webp (lossless) and sprites/people/*.webp (q90). PNGs kept for the Roblox port. Load ~3.7 MB → ~1.9 MB.
