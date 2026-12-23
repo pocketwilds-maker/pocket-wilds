@@ -121,3 +121,6 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - 26 townsfolk + 4 one-time favors (fav_ember: show a Water type, fav_frost: give a Tonic, fav_mire: have a nickname, fav_volt: show an Electric type).
 - Saves standing on a spot that is now solid are moved to the Rest Center door (onEnter).
 - The Roblox port still has the old town layouts.
+
+## Pixel portraits (Dec 23, 2026)
+- All 29 dialogue portraits are now real pixel art: 66 px tall, 36 colors, dark outline, saved 4x as sprites/people/NAME.webp (loaded with ?v=2). The smooth originals are kept as NAME.png. Full-body battle art unchanged.
