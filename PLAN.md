@@ -158,8 +158,12 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Saves are locked to one server at a time (`_lock` in DataService), so nobody can duplicate Wildkin by hopping servers.
 
 ## Player battles on Roblox
-- Leaderboard > a name > BATTLE > "Everyone at Lv 50" or "Real levels". The other player sees which before accepting.
+- Leaderboard > a name > BATTLE > a fair battle (everyone Lv 50, or everyone Lv 100) or real levels. The other player sees which before accepting.
 - Server: `ServerScriptService.Galewild.Duel` (uses `BS.Core` from BattleService). Windows and clock: `ReplicatedStorage.Galewild.DuelUI`.
 - Both teams are healed copies: no XP, money, items or HP changes on real Wildkin. Wins are kept in `p.duel.w/l` and shown on the Info card.
 - 45 seconds a turn; the third missed turn in a row loses. No bag items. Leaving or giving up loses.
 - Test in Studio (server, during play): `ServerStorage.GalewildDuel:Invoke("many", nil, 400)` plays 400 whole battles; `"start", player, "50"` starts one against a pretend player.
+
+## Roblox menus
+- Party cards, Codex, Trainer Card, player Info, Mystery Gift, rename and first partner live in `ReplicatedStorage.Galewild.MenusUI`; all menus use `UIX.shell` (slate frame, coloured bar, white cards).
+- In Studio: `PlayerGui.GalewildMenus:Invoke("openCodex", view)` opens a menu by name for testing.
