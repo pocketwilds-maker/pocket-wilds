@@ -128,3 +128,15 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Rule from Carlos: it must look like the real sprite making the face. Only move the sprite's own pixels: lids close over its own eyes, its own brows tilt, small mouth in the skin's darker tone. No teeth, tears or blush.
 - tools/portraits.py makes everything: python3 tools/portraits.py sprites/people
 - MOODS table in index.html maps the start of a story line to a face. If a line's wording changes, update its entry or it falls back to the normal face.
+
+## Legendaries plan (agreed with Carlos, Dec 23, 2026; not built yet)
+- Every legendary is half of a pair of forces. No plain sun/moon, no time/space (another game's ideas).
+  - Calm Vaelstrix / Storm Vaelshade. Waking Solvane (Fire/Psychic stag) / Dreaming Noctelle (Ghost/Flying owl).
+  - Growth Eldermoss (Grass/Ground bison with a hill on its back) / Memory Fathomere (Water/Ghost whale). Stillness Rimeholm (Ice/Steel glacier with a gate) / Motion Galvarn (Electric/Steel beetle, coil horn).
+  - Aurorath is the Balance. Vex throwing off Calm and Storm woke the other pairs.
+- 30-minute event: at :00 and :30, same time and place in every server; Solvane, Noctelle, Fathomere take turns; stays 10 minutes; own battle for everyone; one try per spawn; about 1 in 20 per capsule when weak. Level matches the trail. Discord bot can ping.
+- Rimeholm (Frostmere), Eldermoss (bog), Galvarn (Voltara, after Vex) are hidden with small puzzles.
+- The world reacts when one appears. Catch both halves: Codex story page and a title. All four pairs: radiant Aurorath.
+- Apex Capsules: never sold for in-game money. Earned by first League win and Codex rewards. Robux on Roblox only.
+- The website never sells anything that helps you win.
+- Proposed, not agreed yet: nature change $100,000 after the storm; League full pay once a day then 25%; lower rematch pay; losing costs 10% (max $5,000) in both games.
