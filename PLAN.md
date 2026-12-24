@@ -15,11 +15,11 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 8. Never touch players' saves in Supabase, his real Roblox save, or his passwords / keys / tokens. This file is public: no private details in it.
 
 ### Where things stand
-- Roblox published: version 131 (trading + player battles). Saved but NOT published: version 135 (restyled menus; BATTLE asks Fair Battle or Real Levels, then Level 50 or Level 100).
+- Roblox published: version 131 (trading + player battles). Saved but NOT published (Carlos is looking at pictures first): restyled menus; BATTLE asks Fair Battle or Real Levels, then Level 50 or Level 100; Warden rematches with Hard Mode.
 - Tested Dec 24 in one window with a pretend player: trade / battle on-off switches (block requests, survive a rejoin), the picker, 60 more battles. The crashed test's scripts and attributes are gone; no Roblox script uses the old name.
 - Pretend player asks you through the real request code: `ServerStorage.GalewildDuel:Invoke("request", player, "50" | "100" | "real" | "trade")` (set `GalewildTestSave` and `GalewildTestGroup` on Workspace first; clear both before saving).
 - Still to test on Roblox: trading and battling between two real people on their own devices, and the menus on a phone.
-- Suggested next for Roblox, waiting on his OK: Warden rematches (once a day after the storm), Move Tutors, Quest menu without the journal; optional Hard Mode rematch (all Lv 100, no items, earns a title, never sold).
+- Next for Roblox, agreed order: Warden rematches (built Dec 24), Move Tutors, Quest menu without the journal.
 
 ## Session 1 – Characters & story (DONE Dec 19: looks, portraits, Juno scenes + journal + Lucky Charm + rematch, shoes, bike from Rico, dev menu at ?dev. Not done: Juno 2v2 → session 3 double battles)
 - Unique look for every NPC (no cap clones). Player = Carlos look (curly dark hair w/ fade, tan skin, navy hoodie, no beard). Juno = girlfriend look (long wavy red hair, fair rosy skin, black top). Already in game.
@@ -189,3 +189,10 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 
 ## Website only (decided)
 - Dialogue faces stay on the website. Do not add them to Roblox: the Roblox audience is 17+ and they would not look right there.
+
+## Warden rematches on Roblox (Dec 24, 2026)
+- After the storm (flag `legend`), talking to a beaten Warden opens Rematch or Hard Mode. Each is once a day per Warden (after a win; resets at midnight UTC = 7 PM Eastern in winter). Server: `ServerScriptService.Galewild.Rematch`; window: `DuelUI`.
+- Rematch: the website's rules (Lv 65-82, x20 money the first time, then x12).
+- Hard Mode: copies at Lv 100, six Wildkin, no items, losing costs nothing; the Warden is `Duel.Think`. $5,000 a win. First win against each Warden: their ace, radiant, Lv 50. Titles at 1 / 4 / 8 Wardens: Challenger, Storm Breaker, Grand Warden (player list, Trainer Card, Info; earned only, never sold). All eight: Apex Capsule + Nature Change.
+- Test: `GalewildDuel:Invoke("wardens", nil, 20)` plays every Hard Mode team; `"storm"` unlocks rematches on a throwaway save; `"weaken"` speeds up a win.
+- Studio must be on screen (not minimized) while testing, or the game does not draw and prompts do not work.
