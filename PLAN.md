@@ -220,8 +220,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Roblox: `UIX.small()` = a phone-sized screen, `UIX.onSize(fn)` = lay something out now and again when the size changes. Never read the screen size only once while the script starts: it isn't known yet. Checked in Studio's preview on iPhone 7 (narrowest) and Galaxy S22 (shortest).
 - Every `UIX.something` name is shared by all the Roblox menu files. Search for a name before using it: the pass-gifting window once took `UIX.openGift` from Mystery Gift (it is `UIX.openPassGift` now).
 
-## On hold: name colors from Discord roles (Carlos's idea, Dec 24, 2026; "keep the idea but hold on")
-- Do NOT build until he says so. In the Roblox player list every name is white. Any other color comes from a role in the Discord server. Beating the Champion makes your name yellow, after you submit proof in the Discord.
-- Today: staff of the Roblox group are red and VIP is gold (client, `rebuild()` in the player list). Both would turn white.
-- To settle first: the VIP pass is sold with a "Gold name", which clashes with yellow meaning Champion. Which Discord roles get a color. Roblox has to ask our server who has which color, so HTTP requests would need turning on in the game's settings.
-- A way to do proof: a bot command with your Roblox name and a screenshot, which staff approve with a button.
+## Name colors in the Roblox player list (Dec 24, 2026)
+- Carlos: everyone's name is white; any other color comes from a role in the Roblox group (not Discord). `ServerScriptService.Galewild.NameColors` has the list: Owner red, Admin orange, Manager purple, Moderator blue, Champion yellow. First match wins. It checks on join and every 3 minutes.
+- Champion: beat the Champion, send proof in the Discord, and Carlos or staff give the group role named exactly "Champion". He has to make that role in the group himself.
+- VIP no longer colors the player list; it keeps the gold name and tag in chat. Tests: `GalewildTestRoles` on Workspace ("Champion,Admin" or "none").
