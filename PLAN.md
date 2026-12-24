@@ -2,6 +2,26 @@
 
 Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, cutscene pose and battle intro. Same pixel style, palette, outline and menu panels everywhere. Full playthrough + PC/tablet/phone check before every release.
 
+## READ THIS FIRST (every chat, before touching anything) – updated Dec 24, 2026
+
+### Rules
+1. **Carlos's PC has 16 GB of RAM** (7700X, 1660 Super). One Roblox Studio window only. NEVER start a multi-player / local-server test (`StudioTestService:ExecuteMultiplayerTestAsync`, "Clients and Servers"): it opens extra Studio windows and took his PC offline on Dec 24. Test with the pretend partners (`ServerStorage.GalewildTrade`, `GalewildDuel`) or on the server only. Keep browser tabs few.
+2. `git pull` before editing; other chats edit this repo too. The website is the main game; Roblox follows it, except where this file says otherwise.
+3. Roblox: saving is fine. **Publishing needs his yes every single time**, and nobody changes who can play (it is private).
+4. No pay-to-win on the website, ever. Robux items are Roblox only. Passes can't be traded. No 2x radiant / 2x legendary items for now.
+5. Website only: dialogue faces. The Roblox audience is 17+, so ask before bringing over anything cute or young-looking.
+6. The name is Galewild. The old name stays only in the GitHub username, the repo name (until he renames it) and the code that moves old saves over.
+7. Everything original, nothing from other monster games. Same style in all menus (Roblox: `UIX.shell`). Test only what changed.
+8. Never touch players' saves in Supabase, his real Roblox save, or his passwords / keys / tokens. This file is public: no private details in it.
+
+### Where things stand
+- Roblox published: version 131 (trading + player battles). Saved but NOT published: version 133 (restyled menus, Lv 100 fair battles).
+- After 133, edited but never run, and maybe lost when the PC went offline: BATTLE asks Fair Battle or Real Levels, then Level 50 or Level 100 (`DuelUI`, `Duel`).
+- **Clean up in Studio before any publish** (left from the test that crashed): delete `ServerScriptService.ZZTwoPlayerTest` and `StarterPlayerScripts.ZZTwoPlayerClient`; clear the Workspace attributes `GalewildTestSave`, `GalewildTestPasses`, `GalewildTestGroup`, `ZZ`. The `GalewildTestGroup` check in `Main.canTrade` only works in Studio.
+- Still to test on Roblox: the trade / battle on-off switches (the code refuses requests when off, but it was never tested), the new picker, trading and battling between two real people on their own devices, menus on a phone.
+- Still to check: Roblox scripts for the old name.
+- Suggested next for Roblox, waiting on his OK: Warden rematches (once a day after the storm), Move Tutors, Quest menu without the journal; optional Hard Mode rematch (all Lv 100, no items, earns a title, never sold).
+
 ## Session 1 – Characters & story (DONE Dec 19: looks, portraits, Juno scenes + journal + Lucky Charm + rematch, shoes, bike from Rico, dev menu at ?dev. Not done: Juno 2v2 → session 3 double battles)
 - Unique look for every NPC (no cap clones). Player = Carlos look (curly dark hair w/ fade, tan skin, navy hoodie, no beard). Juno = girlfriend look (long wavy red hair, fair rosy skin, black top). Already in game.
 - Prof. Linden: gray swept hair, glasses, lab coat, green vest — map sprite must match intro portrait.
