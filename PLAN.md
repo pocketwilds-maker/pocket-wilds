@@ -15,11 +15,11 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 8. Never touch players' saves in Supabase, his real Roblox save, or his passwords / keys / tokens. This file is public: no private details in it.
 
 ### Where things stand
-- Roblox published: version 139 (menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests). Saved but NOT published: version 142 (phone fixes: thumbstick no longer covers pop-up windows or the side menu; side menu stays below Roblox's top buttons).
+- Roblox published: version 142 (menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes). Saved but NOT published: the new moves (see "Moves v3"). Ask Carlos before publishing.
 - Tested Dec 24 in one window with a pretend player: trade / battle on-off switches (block requests, survive a rejoin), the picker, 60 more battles. The crashed test's scripts and attributes are gone; no Roblox script uses the old name.
 - Pretend player asks you through the real request code: `ServerStorage.GalewildDuel:Invoke("request", player, "50" | "100" | "real" | "trade")` (set `GalewildTestSave` and `GalewildTestGroup` on Workspace first; clear both before saving).
 - Still to test on Roblox: trading and battling between two real people on their own devices, and on a real phone (checked on Studio's iPhone preview Dec 24).
-- Next for Roblox, his picks: move variety (every Wildkin ends up with the same 90 / 90 / 110+ power moves because `learnset()` uses one template for all types; Move Tutors hand out 90s too), then gifting passes.
+- Next for Roblox, his pick: gifting passes (gift only, passes are never tradable). Ask before creating any new product.
 
 ## Session 1 – Characters & story (DONE Dec 19: looks, portraits, Juno scenes + journal + Lucky Charm + rematch, shoes, bike from Rico, dev menu at ?dev. Not done: Juno 2v2 → session 3 double battles)
 - Unique look for every NPC (no cap clones). Player = Carlos look (curly dark hair w/ fade, tan skin, navy hoodie, no beard). Juno = girlfriend look (long wavy red hair, fair rosy skin, black top). Already in game.
@@ -200,3 +200,10 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 ## Move Tutors and Quests on Roblox (Dec 24, 2026)
 - Move Tutor: beside every Rest Center door except Linden Town, across from the Skyway Guide (`WB.PlaceSkyway`). Same four moves per town and same prices as the website ($300 x town number). `handlers.tutor` / `req.tutor` in Main, `Rules.canTeach`, screen `UIX.openTutor` in MenusUI.
 - Quests: first button in the side menu. Goals are the website's, in order (STEPS in MenusUI); later steps show ???. After the storm it also shows rematches left today and Hard Mode wins. A "New goal" message shows when the goal changes. No journal.
+
+## Moves v3 (Dec 24, 2026; both games)
+- Carlos: "Some common kin dont need super op moves... but 100-120 is fine for example". 209 moves now (0-208). The 62 new ones are mostly tricks, not raw power.
+- `KIT` in index.html is a hand-written list per FINAL form (its whole line shares it); `learnset()` adds the basics of its types. 14 signature moves (100-120 power) belong to one line only: the three starters, Apexwyrm, Overclox and the nine legendaries. 17 of 57 finals never get a move of 90 or more. Keep it that way when adding Wildkin.
+- New effects: `hits` 2-5 times (average 3), `crit` 33%, `low` x1.8 at a third of HP or less, `prey` x1.7 on a target with a status, `fresh` x1.5 on a target at full HP. Foes heal when under 40% HP.
+- `fixMoves(m)` (Roblox: `Rules.fixMoves`, run in `DataService.Load`) swaps moves a Wildkin can't have. Running it again changes nothing. Moves taught by a tutor stay.
+- Roblox has the same ids, learnsets and tutor lists in `ReplicatedStorage.Galewild.Data` (`D.Moves`, `D.Species[i].learn`, `D.Tutors`). Change both games together.

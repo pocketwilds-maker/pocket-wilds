@@ -1265,7 +1265,7 @@ const MOVES=[["Rush", "normal", 40, 100, 35, "p", "", 0], ["Menace", "normal", 0
 ["Shade Sneak","ghost",40,100,30,"p","",1],["Phantom Lunge","ghost",90,100,15,"p","",0],
 ["Drake Spark","dragon",40,100,30,"s","",0],["Drake Pulse","dragon",70,100,20,"s","",0],["Wyrm Crash","dragon",100,90,10,"p","",0],
 ["Spite Pulse","dark",40,100,30,"s","",0],["Dark Hex","dark",65,100,20,"s","foe:spa-1:20",0],["Night Rend","dark",90,100,15,"p","",0],
-["Chrome Ping","steel",40,100,30,"s","",0],["Steel Crash","steel",90,100,15,"p","flinch10",0]].map(([n,t,p,a,pp,c,e,pri])=>{const o={n,t,p,a,pp,c,pri,e:null};if(e){if(/^(brn|psn|par|slp|frz)\d*$/.test(e)){const m=e.match(/^(\w{3})(\d*)$/);o.e={st:m[1],ch:m[2]?+m[2]/100:1}}else if(/^heal/.test(e))o.e={heal:+e.slice(4)/100};else if(/^flinch/.test(e))o.e={flinch:+e.slice(6)/100};else if(/^drain/.test(e))o.e={drain:+e.slice(5)/100};else if(/^recoil/.test(e))o.e={recoil:+e.slice(6)/100};else{const[who,rest,ch]=e.split(':');const st={};rest.split(',').forEach(x=>{const m=x.match(/^(\w+)([+-]\d)$/);st[m[1]]=+m[2]});o.e={who,stg:st,ch:ch?+ch/100:1}}}return o});
+["Chrome Ping","steel",40,100,30,"s","",0],["Steel Crash","steel",90,100,15,"p","flinch10",0], ["Flurry", "normal", 22, 100, 15, "p", "hits", 0], ["Last Stand", "normal", 60, 100, 10, "p", "low", 0], ["Rally Cry", "normal", 0, 100, 20, "x", "self:atk+1,spa+1", 0], ["Ember Rain", "fire", 22, 95, 15, "s", "hits", 0], ["Kindled Rush", "fire", 50, 100, 20, "p", "self:spd+1", 0], ["Singe", "fire", 0, 85, 15, "x", "brn", 0], ["Bubble Barrage", "water", 22, 100, 15, "s", "hits", 0], ["Riptide", "water", 70, 100, 15, "p", "crit", 0], ["Soothing Rain", "water", 0, 100, 10, "x", "heal50", 0], ["Seed Volley", "grass", 22, 100, 15, "p", "hits", 0], ["Overgrowth", "grass", 60, 100, 10, "s", "low", 0], ["Sunbask", "grass", 0, 100, 10, "x", "heal50", 0], ["Spark Swarm", "electric", 20, 100, 15, "s", "hits", 0], ["Quick Charge", "electric", 55, 100, 20, "p", "self:spd+1", 0], ["Stun Field", "electric", 0, 85, 15, "x", "par", 0], ["Icicle Volley", "ice", 22, 100, 15, "p", "hits", 0], ["Cold Snap", "ice", 65, 100, 15, "s", "prey", 0], ["Razor Frost", "ice", 70, 100, 15, "p", "crit", 0], ["Rapid Fists", "fighting", 22, 100, 15, "p", "hits", 0], ["Comeback Kick", "fighting", 65, 100, 10, "p", "low", 0], ["Guard Breaker", "fighting", 70, 95, 15, "p", "foe:def-1:50", 0], ["Toxic Bloom", "poison", 65, 100, 15, "s", "prey", 0], ["Needle Storm", "poison", 22, 95, 15, "p", "hits", 0], ["Corrode", "poison", 0, 100, 20, "x", "foe:def-1,sdf-1", 0], ["Rubble Toss", "ground", 22, 95, 15, "p", "hits", 0], ["Sinkhole", "ground", 75, 95, 15, "p", "foe:spd-1:100", 0], ["Feather Storm", "flying", 22, 100, 15, "p", "hits", 0], ["Razor Gale", "flying", 70, 95, 15, "s", "crit", 0], ["Tailwind Dive", "flying", 70, 100, 15, "p", "fresh", 0], ["Mind Shards", "psychic", 22, 100, 15, "s", "hits", 0], ["Daze Pulse", "psychic", 65, 100, 15, "s", "prey", 0], ["Clear Thought", "psychic", 0, 100, 10, "x", "heal50", 0], ["Stinger Barrage", "bug", 22, 95, 15, "p", "hits", 0], ["Cocoon Guard", "bug", 0, 100, 20, "x", "self:def+1,sdf+1", 0], ["Weak Spot", "bug", 70, 100, 15, "p", "crit", 0], ["Gravel Burst", "rock", 22, 95, 15, "p", "hits", 0], ["Sharp Edge", "rock", 70, 95, 15, "p", "crit", 0], ["Grudge", "ghost", 65, 100, 10, "p", "low", 0], ["Haunting Echo", "ghost", 65, 100, 15, "s", "prey", 0], ["Soul Siphon", "ghost", 60, 100, 15, "s", "drain50", 0], ["Scale Storm", "dragon", 24, 95, 15, "p", "hits", 0], ["Talon Rake", "dragon", 70, 95, 15, "p", "crit", 0], ["Cheap Shot", "dark", 70, 100, 15, "p", "fresh", 0], ["Cruel Twist", "dark", 65, 100, 15, "p", "prey", 0], ["Night Terror", "dark", 70, 100, 15, "s", "fresh", 0], ["Rivet Shower", "steel", 22, 95, 15, "p", "hits", 0], ["Weld Shut", "steel", 0, 100, 10, "x", "heal50", 0], ["Piston Rush", "steel", 55, 100, 20, "p", "self:spd+1", 0], ["Phoenix Dive", "fire", 120, 90, 5, "s", "recoil33", 0], ["Abyssal Tide", "water", 110, 90, 5, "s", "foe:spd-1:100", 0], ["Ancient Grove", "grass", 110, 90, 5, "p", "drain25", 0], ["Sky Tyrant", "dragon", 120, 90, 5, "p", "self:def-1", 0], ["Overload", "electric", 120, 90, 5, "s", "self:spa-2", 0], ["Emerald Gale", "grass", 110, 95, 5, "s", "drain25", 0], ["Umbral Gale", "dark", 115, 90, 5, "p", "foe:atk-1:30", 0], ["Aurora Crown", "electric", 110, 95, 5, "s", "par20", 0], ["Daybreak", "fire", 110, 95, 5, "s", "self:spa+1:30", 0], ["Endless Dream", "ghost", 100, 100, 5, "s", "prey", 0], ["First Forest", "grass", 100, 95, 5, "p", "drain50", 0], ["Old Song", "ghost", 105, 100, 5, "s", "foe:spa-1:50", 0], ["Still World", "ice", 110, 90, 5, "p", "foe:spd-1:100", 0], ["Perpetual Drive", "electric", 100, 95, 5, "p", "self:spd+1", 0]].map(([n,t,p,a,pp,c,e,pri])=>{const o={n,t,p,a,pp,c,pri,e:null};if(e){if(/^(brn|psn|par|slp|frz)\d*$/.test(e)){const m=e.match(/^(\w{3})(\d*)$/);o.e={st:m[1],ch:m[2]?+m[2]/100:1}}else if(/^(hits|crit|low|prey|fresh)$/.test(e))o.e={[e]:1};else if(/^heal/.test(e))o.e={heal:+e.slice(4)/100};else if(/^flinch/.test(e))o.e={flinch:+e.slice(6)/100};else if(/^drain/.test(e))o.e={drain:+e.slice(5)/100};else if(/^recoil/.test(e))o.e={recoil:+e.slice(6)/100};else{const[who,rest,ch]=e.split(':');const st={};rest.split(',').forEach(x=>{const m=x.match(/^(\w+)([+-]\d)$/);st[m[1]]=+m[2]});o.e={who,stg:st,ch:ch?+ch/100:1}}}return o});
 const MDESC={
 "Rush":"Charges straight into the target with its whole body.","Menace":"Puts on a scary face so the target loses its nerve.","Body Check":"Slams into the target shoulder-first.","Hyper Slam":"A heavy, full-force slam that can leave the target dazed.","Mega Impact":"An all-out tackle so hard the user gets hurt too.","Quick Strike":"A lightning-fast jab that hits before the target can react.",
 "Sonic Hum":"Hums a buzzing note that rattles the target.","Shrill Burst":"Lets out a piercing shriek that hurts to hear.","Roar Wave":"Unleashes a booming roar that shakes the air.","Second Wind":"Catches its breath and recovers half its max HP.",
@@ -1284,7 +1284,69 @@ const MDESC={
 "Haunt":"Spooks the target with a ghostly touch.","Dread Gaze":"A terrifying stare that leaves the target frozen in fear (paralyzed).","Shade Claw":"Slashes with claws made of shadow.","Soul Rend":"Tears at the target's spirit.","Grave Eclipse":"Blots out the light with ghostly power.","Night Wail":"A spine-chilling wail that can weaken the target's attacks.","Shade Sneak":"Slips through the shadows to strike first.","Phantom Lunge":"Vanishes, then lunges out of nowhere.",
 "Drake Talon":"Slashes with sharp dragon claws.","Scale Polish":"Polishes its scales to boost its Attack and Speed.","Wyrm Bite":"Bites with mighty dragon jaws.","Wyrm Fury":"Unleashes a dragon's raging power.","Apex Breath":"Breathes out a blast of pure dragon energy.","Drake Rush":"A dragon charge so fast it strikes first.","Drake Spark":"Spits a small spark of dragon fire.","Drake Pulse":"Fires a shockwave of dragon energy.","Wyrm Crash":"Crashes into the target with its whole dragon body. Hard to aim.",
 "Snap":"A sharp bite that can make the target flinch.","Taunting Glare":"Glares so hard the target drops its guard sharply.","Shade Slash":"Slashes from the shadows.","Gloom Pulse":"Sends a wave of dark energy that can make the target flinch.","Void Maw":"Opens a dark maw and chomps down hard.","Ambush":"Strikes from hiding before the target can move.","Spite Pulse":"Sends a small pulse of spiteful energy.","Dark Hex":"Casts a dark hex that can weaken the target's special attacks.","Night Rend":"A vicious slash with the power of the night.",
-"Metal Tap":"Taps the target with a hard metal part.","Iron Plating":"Covers itself in iron plates to raise its Defense sharply.","Gear Grind":"Grinds the target with spinning gears.","Iron Bolt":"Fires a heavy iron bolt.","Forge Cannon":"Blasts the target with superheated metal. Hard to aim.","Magnet Pull":"Uses magnetism to drag the target and slow it down.","Chrome Ping":"Bounces a ringing metallic beam off the target.","Steel Crash":"Rams the target with a steel body that can make it flinch."};
+"Metal Tap":"Taps the target with a hard metal part.","Iron Plating":"Covers itself in iron plates to raise its Defense sharply.","Gear Grind":"Grinds the target with spinning gears.","Iron Bolt":"Fires a heavy iron bolt.","Forge Cannon":"Blasts the target with superheated metal. Hard to aim.","Magnet Pull":"Uses magnetism to drag the target and slow it down.","Chrome Ping":"Bounces a ringing metallic beam off the target.","Steel Crash":"Rams the target with a steel body that can make it flinch.",
+"Flurry":"Strikes again and again without stopping.",
+"Last Stand":"Fights hardest with its back to the wall.",
+"Rally Cry":"A loud cry that fires itself up.",
+"Ember Rain":"Showers the target with burning cinders.",
+"Kindled Rush":"Charges in flames and keeps picking up speed.",
+"Singe":"A quick lick of flame that leaves a burn.",
+"Bubble Barrage":"Fires a stream of bursting bubbles.",
+"Riptide":"Cuts through the target like a fast current.",
+"Soothing Rain":"Calls a gentle rain and recovers half its max HP.",
+"Seed Volley":"Shoots a burst of hard seeds.",
+"Overgrowth":"Wild vines that grow thicker as it gets weaker.",
+"Sunbask":"Soaks up the light and recovers half its max HP.",
+"Spark Swarm":"Lets loose a crowd of jumping sparks.",
+"Quick Charge":"A buzzing tackle that speeds it up.",
+"Stun Field":"Spreads a field of static that locks the target up.",
+"Icicle Volley":"Hurls sharp icicles one after another.",
+"Cold Snap":"A sudden chill that bites harder when the target is already hurting.",
+"Razor Frost":"Slashes with an edge of clear ice.",
+"Rapid Fists":"A string of quick punches.",
+"Comeback Kick":"A kick with everything it has left.",
+"Guard Breaker":"Smashes right through the target's guard.",
+"Toxic Bloom":"Spores that feed on whatever is already wrong.",
+"Needle Storm":"Throws a handful of poison needles.",
+"Corrode":"Eats away at everything that protects the target.",
+"Rubble Toss":"Kicks up chunks of broken ground.",
+"Sinkhole":"Opens the ground under the target's feet.",
+"Feather Storm":"Lets fly a storm of stiff feathers.",
+"Razor Gale":"A wind with an edge like a blade.",
+"Tailwind Dive":"Dives on a target that hasn't been touched yet.",
+"Mind Shards":"Throws splinters of thought.",
+"Daze Pulse":"A pulse that hits hardest when the target can't focus.",
+"Clear Thought":"Lets go of the pain and recovers half its max HP.",
+"Stinger Barrage":"Jabs over and over with its stinger.",
+"Cocoon Guard":"Wraps itself up to take hits better.",
+"Weak Spot":"Finds the gap and strikes there.",
+"Gravel Burst":"Blasts the target with loose stone.",
+"Sharp Edge":"Slashes with a freshly split stone.",
+"Grudge":"Pays back every hit it has taken.",
+"Haunting Echo":"An echo that preys on the weak.",
+"Soul Siphon":"Pulls a little life out of the target.",
+"Scale Storm":"Sheds a hail of hard scales.",
+"Talon Rake":"Rakes the target with long talons.",
+"Cheap Shot":"Lands the first blow while nobody is ready.",
+"Cruel Twist":"Goes straight for an old wound.",
+"Night Terror":"A fright that works best on a fresh target.",
+"Rivet Shower":"Sprays the target with hot rivets.",
+"Weld Shut":"Welds its own cracks closed and recovers half its max HP.",
+"Piston Rush":"Its pistons get faster with every hit.",
+"Phoenix Dive":"Blazeroc sets itself alight and dives.",
+"Abyssal Tide":"Abyssaur calls the deep up to the surface.",
+"Ancient Grove":"Verdantor lets a whole forest loose.",
+"Sky Tyrant":"Apexwyrm falls on the target from far above.",
+"Overload":"Overclox burns every circuit at once.",
+"Emerald Gale":"The calm wind that follows Vaelstrix.",
+"Umbral Gale":"The storm that follows Vaelshade.",
+"Aurora Crown":"Aurorath's crown lights up the whole sky.",
+"Daybreak":"Solvane brings the morning with it.",
+"Endless Dream":"Noctelle folds the target into a dream.",
+"First Forest":"Eldermoss remembers the first tree.",
+"Old Song":"Fathomere sings something everyone forgot.",
+"Still World":"For a moment Rimeholm stops everything.",
+"Perpetual Drive":"Galvarn's core never slows down."};
 MOVES.forEach(m=>m.d=MDESC[m.n]||"");
 const FLAIL={n:'Flail',t:'normal',p:35,a:100,pp:1,c:'p',pri:0,e:{recoil:.25},id:-1};
 const mvId=(t,k)=>TYPES.indexOf(t)*6+k;
@@ -1307,61 +1369,87 @@ ghost:{wp:'Shade Sneak',ws:'Haunt',st:'Dread Gaze',mp:'Shade Claw',ms:'Night Wai
 dragon:{wp:'Drake Talon',ws:'Drake Spark',st:'Scale Polish',mp:'Wyrm Bite',ms:'Drake Pulse',sp:'Wyrm Crash',ss:'Wyrm Fury',n:'Apex Breath',pri:'Drake Rush'},
 dark:{wp:'Snap',ws:'Spite Pulse',st:'Taunting Glare',mp:'Shade Slash',ms:'Dark Hex',sp:'Night Rend',ss:'Gloom Pulse',n:'Void Maw',pri:'Ambush'},
 steel:{wp:'Metal Tap',ws:'Chrome Ping',st:'Iron Plating',mp:'Gear Grind',ms:'Magnet Pull',sp:'Steel Crash',ss:'Iron Bolt',n:'Forge Cannon'}};
-// Movepools v2 (Dec 21, 2026): built from each Wildkin's own types, its physical/special lean, its stage,
-// one coverage type per line, plus FLAVOR moves that fit its design (bites for jaws, songs for birds, shells for crabs...).
-// Normal-type filler (Rush, Hyper Slam, Roar Wave) only goes to Normal types or where a design calls for it.
-const FLAVOR={
- Embrat:[[8,'Snap'],[26,'Sand Grind']],Magmaul:[[8,'Snap'],[26,'Sand Grind']],Calderox:[[8,'Snap'],[26,'Sand Grind'],[60,'Tectonic Rift']],
- Cinderling:[[6,'Harden Shell'],[24,'Blaze Dash']],Basaltusk:[[6,'Harden Shell'],[24,'Blaze Dash']],
- Ashwing:[[10,'Swoop'],[30,'Taunting Glare']],Cindle:[[14,'Blaze Dash']],Pyrelynx:[[14,'Blaze Dash'],[30,'Ambush']],
- Frostfin:[[6,'Mist Veil']],Glaciray:[[6,'Mist Veil'],[30,'Updraft']],
- Snoat:[[9,'Body Check']],Rimehorn:[[9,'Body Check']],Avalancor:[[9,'Body Check'],[30,'Harden Shell']],
- Mistrel:[[8,'Sonic Hum'],[22,'Shrill Burst'],[44,'Roar Wave']],
- Bogsprout:[[6,'Spore Cloud'],[18,'Sap Drain']],Mirelotus:[[6,'Spore Cloud'],[18,'Sap Drain'],[34,'Mist Veil']],
- Slimetoad:[[10,'Acid Splash'],[20,'Undertow']],Marshmaw:[[10,'Acid Splash'],[20,'Undertow'],[30,'Snap']],
- Gnatling:[[10,'Leech Bite']],Plaguewing:[[10,'Leech Bite'],[30,'Swoop']],
- Voltbit:[[6,'Magnet Pull'],[16,'Arc Snap']],Circuitron:[[6,'Magnet Pull'],[16,'Arc Snap']],Overclox:[[6,'Magnet Pull'],[16,'Arc Snap'],[60,'Forge Cannon']],
- Neonix:[[14,'Hypno Wave'],[28,'Ambush']],Gearlet:[[6,'Gear Grind']],Cogsentry:[[6,'Gear Grind'],[22,'Counter Step']],
- Chitter:[[10,'Leech Bite']],Carapex:[[10,'Leech Bite'],[20,'Harden Shell']],Hexamander:[[10,'Leech Bite'],[20,'Blaze Dash']],
- Mothlet:[[10,'Hypno Wave']],Lumoth:[[10,'Hypno Wave'],[30,'Mind Pulse']],Glacimoth:[[24,'Hypno Wave']],
- Flitlet:[[6,'Swoop']],Skyrook:[[6,'Swoop'],[26,'Iron Plating']],Fliffet:[[6,'Swoop']],Galeclaw:[[6,'Swoop']],Tempestra:[[6,'Swoop']],
- Ampshell:[[8,'Ripple Claw'],[16,'Harden Shell']],Shoalguard:[[8,'Harden Shell']],Mossback:[[8,'Harden Shell'],[30,'Timber Slam']],
- Cragmaw:[[6,'Snap'],[30,'Void Maw']],Duskprowl:[[6,'Ambush'],[20,'Shade Sneak']],Gearhound:[[6,'Snap'],[20,'Gear Grind']],
- Grapplor:[[6,'Counter Step'],[14,'Body Check']],Blightcap:[[6,'Spore Cloud']],Dunewyrm:[[8,'Sand Grind'],[16,'Dig In']],
- Lanternis:[[10,'Heat Haze']],Rimewisp:[[10,'Mist Veil']],Budling:[[8,'Spore Cloud']],Bloomaw:[[8,'Spore Cloud'],[30,'Sap Drain']],
- Scampit:[[6,'Quick Strike']],Scamperon:[[6,'Quick Strike']],Shadepup:[[6,'Snap']],Nocturrow:[[6,'Snap']],Umbraxis:[[6,'Snap']],
- Drakling:[[8,'Drake Rush']],Wyrmrex:[[8,'Drake Rush']],Apexwyrm:[[8,'Drake Rush'],[40,'Scale Polish']],Puddlit:[[10,'Drake Rush']],Leviathorn:[[10,'Drake Rush']],
- Mindot:[[10,'Hypno Wave']],Psyrene:[[10,'Hypno Wave']],Cerebrix:[[10,'Hypno Wave']],Pebblin:[[8,'Harden Shell']],Bouldrax:[[8,'Harden Shell']],Monolos:[[8,'Harden Shell']],
- Moundle:[[8,'Sand Grind']],Quakmole:[[8,'Sand Grind']],Terradon:[[8,'Sand Grind']],Zappik:[[8,'Arc Snap']],Voltarra:[[8,'Arc Snap']],Stormagus:[[8,'Arc Snap']],
- Wispy:[[8,'Shade Sneak']],Phantorn:[[8,'Shade Sneak']],Revenarch:[[8,'Shade Sneak']],Rivetto:[[8,'Magnet Pull']],Ferrogon:[[8,'Magnet Pull']],Aegisteel:[[8,'Magnet Pull']],
- Punchet:[[8,'Counter Step']],Brawlrok:[[8,'Counter Step']],Titanfist:[[8,'Counter Step']],Oozle:[[8,'Acid Splash']],Venomire:[[8,'Acid Splash']],Toxitan:[[8,'Acid Splash']],
- Vaelstrix:[[1,'Scale Polish'],[40,'Second Wind']],Vaelshade:[[1,'Taunting Glare'],[40,'Second Wind']],Aurorath:[[1,'Charge Up'],[40,'Scale Polish']],
- Solvane:[[1,'Heat Haze'],[14,'Blaze Dash'],[40,'Mind Pulse']],Noctelle:[[1,'Hypno Wave'],[14,'Swoop'],[40,'Second Wind']],Eldermoss:[[1,'Harden Shell'],[14,'Sap Drain'],[40,'Timber Slam']],
- Fathomere:[[1,'Mist Veil'],[14,'Undertow'],[40,'Shrill Burst']],Rimeholm:[[1,'Harden Shell'],[14,'Body Check'],[40,'Iron Plating']],Galvarn:[[1,'Magnet Pull'],[14,'Arc Snap'],[40,'Forge Cannon']]};
+// Movepools v3 (Dec 24, 2026): every line has its own kit, written by hand for what it is good at (see "Moves" in PLAN.md).
+// A few basics come from its types (learnset below); the rest is KIT. Big moves (90 and up) are only for Wildkin built for
+// power, and the 100-120 moves at the very end of the list belong to one line each. Common Wildkin stop around 70.
+const KIT={
+ Pudlossus:'14 Quick Strike,20 Flurry,28 Second Wind,37 Last Stand,46 Rally Cry',
+ Scamperon:'6 Quick Strike,20 Flurry,28 Cheap Shot,36 Swoop,45 Rally Cry',
+ Blazeroc:'19 Ember Rain,28 Razor Gale,35 Inferno Burst,43 Updraft,56 Phoenix Dive',
+ Abyssaur:'19 Bubble Barrage,28 Night Terror,35 Tidal Crash,43 Second Wind,56 Abyssal Tide',
+ Verdantor:'19 Seed Volley,28 Sinkhole,35 Timber Slam,43 Dig In,56 Ancient Grove',
+ Stormagus:'15 Arc Snap,22 Spark Swarm,29 Stun Field,37 Daze Pulse,46 Thunder Lance,54 Sky Fracture',
+ Glacimoth:'18 Chill Wind,24 Hypno Wave,31 Signal Buzz,38 Cold Snap,46 Razor Gale',
+ Cryolith:'18 Icicle Volley,26 Rock Lob,33 Harden Shell,40 Razor Frost,47 Sharp Edge',
+ Titanfist:'8 Counter Step,20 Rapid Fists,29 Guard Breaker,38 Comeback Kick,52 Titan Barrage',
+ Toxitan:'8 Acid Splash,20 Needle Storm,29 Corrode,38 Cruel Twist,46 Dig In',
+ Terradon:'19 Sand Grind,27 Rubble Toss,34 Second Wind,42 Sinkhole,54 Tectonic Rift',
+ Tempestra:'6 Swoop,20 Feather Storm,30 Tailwind Dive,40 Quick Charge,52 Sky Strike',
+ Cerebrix:'19 Hypno Wave,27 Mind Shards,34 Daze Pulse,42 Clear Thought,52 Psi Beam',
+ Hexamander:'10 Leech Bite,20 Stinger Barrage,28 Cocoon Guard,36 Kindled Rush,45 Weak Spot',
+ Monolos:'19 Gravel Burst,28 Second Wind,37 Sharp Edge,45 Sinkhole,54 Monolith Drop',
+ Revenarch:'15 Shade Sneak,22 Night Wail,30 Haunting Echo,39 Soul Siphon,52 Soul Rend',
+ Apexwyrm:'15 Drake Rush,23 Scale Storm,31 Talon Rake,38 Kindled Rush,46 Wyrm Crash,58 Sky Tyrant',
+ Umbraxis:'15 Ambush,23 Cheap Shot,32 Cruel Twist,40 Grudge,52 Night Rend',
+ Aegisteel:'8 Magnet Pull,20 Rivet Shower,30 Weld Shut,40 Sinkhole,52 Steel Crash',
+ Pyrelynx:'14 Kindled Rush,22 Ambush,30 Singe,40 Cruel Twist,50 Pyre Crash',
+ Ashwarden:'19 Blaze Dash,27 Rapid Fists,35 Guard Breaker,43 Steady Stance,54 Titan Barrage',
+ Leviathorn:'19 Riptide,28 Drake Rush,37 Talon Rake,50 Torrent Tail',
+ Shoalguard:'8 Harden Shell,20 Riptide,28 Soothing Rain,36 Gravel Burst,45 Guard Breaker',
+ Bloomaw:'18 Sap Drain,26 Toxic Bloom,34 Sunbask,43 Overgrowth,54 World Bloom',
+ Mossback:'8 Harden Shell,20 Seed Volley,28 Sunbask,37 Sand Grind,46 Sinkhole',
+ Lumoth:'10 Hypno Wave,20 Leech Bite,28 Mind Shards,37 Daze Pulse,46 Focus Shift',
+ Skyrook:'6 Swoop,20 Feather Storm,28 Iron Plating,37 Tailwind Dive,46 Piston Rush',
+ Ampshell:'16 Harden Shell,22 Quick Charge,30 Riptide,38 Stun Field,46 Second Wind',
+ Rimewisp:'10 Mist Veil,18 Night Wail,27 Haunting Echo,36 Cold Snap,48 Blizzard Fang',
+ Grapplor:'6 Counter Step,19 Rapid Fists,28 Second Wind,37 Guard Breaker,46 Last Stand',
+ Blightcap:'6 Spore Cloud,20 Toxic Bloom,29 Soul Siphon,38 Corrode,50 Venom Flood',
+ Dunewyrm:'16 Dig In,22 Rubble Toss,30 Talon Rake,38 Sinkhole,50 Quake Drive',
+ Cragmaw:'6 Snap,19 Gravel Burst,28 Sharp Edge,37 Cruel Twist,50 Rockfall',
+ Lanternis:'10 Singe,20 Ember Rain,29 Haunting Echo,38 Heat Haze,50 Soul Rend',
+ Duskprowl:'6 Ambush,20 Shade Sneak,28 Cheap Shot,37 Grudge,50 Night Rend',
+ Gearhound:'6 Snap,20 Rivet Shower,28 Piston Rush,37 Quick Charge,50 Steel Crash',
+ Calderox:'8 Snap,19 Blaze Dash,28 Rubble Toss,37 Kindled Rush,46 Sinkhole',
+ Basaltusk:'6 Harden Shell,20 Gravel Burst,28 Blaze Dash,37 Sharp Edge,52 Rockfall',
+ Ashwing:'10 Swoop,20 Ember Rain,29 Taunting Glare,38 Night Terror,50 Inferno Burst',
+ Glaciray:'18 Bubble Barrage,27 Cold Snap,36 Soothing Rain,45 Razor Gale,54 Maelstrom',
+ Avalancor:'9 Body Check,20 Icicle Volley,29 Harden Shell,38 Sharp Edge,52 Frost Crash',
+ Mistrel:'8 Sonic Hum,19 Cold Snap,28 Razor Gale,37 Updraft,52 Hurricane Lance',
+ Mirelotus:'6 Spore Cloud,18 Sap Drain,27 Sunbask,36 Toxic Bloom,46 Overgrowth',
+ Marshmaw:'10 Acid Splash,20 Needle Storm,29 Riptide,38 Cruel Twist,46 Second Wind',
+ Plaguewing:'10 Leech Bite,20 Stinger Barrage,28 Swoop,37 Weak Spot,46 Corrode',
+ Overclox:'6 Magnet Pull,16 Arc Snap,24 Spark Swarm,33 Stun Field,43 Iron Bolt,56 Overload',
+ Neonix:'14 Hypno Wave,22 Mind Shards,30 Stun Field,39 Daze Pulse,52 Thunder Lance',
+ Cogsentry:'6 Gear Grind,20 Rivet Shower,29 Counter Step,38 Weld Shut,47 Guard Breaker',
+ Vaelstrix:'1 Scale Polish,18 Sap Drain,30 Sunbask,42 Wyrm Fury,60 Emerald Gale',
+ Vaelshade:'1 Taunting Glare,18 Scale Storm,30 Cruel Twist,42 Wyrm Crash,60 Umbral Gale',
+ Aurorath:'1 Charge Up,18 Spark Swarm,30 Stun Field,42 Wyrm Fury,60 Aurora Crown',
+ Solvane:'1 Heat Haze,14 Ember Rain,30 Daze Pulse,42 Clear Thought,58 Daybreak',
+ Noctelle:'1 Hypno Wave,14 Swoop,30 Razor Gale,42 Haunting Echo,58 Endless Dream',
+ Eldermoss:'1 Harden Shell,14 Seed Volley,30 Sinkhole,42 Sunbask,58 First Forest',
+ Fathomere:'1 Mist Veil,14 Bubble Barrage,30 Haunting Echo,42 Soothing Rain,58 Old Song',
+ Rimeholm:'1 Harden Shell,14 Icicle Volley,30 Rivet Shower,42 Iron Plating,58 Still World',
+ Galvarn:'1 Magnet Pull,14 Quick Charge,30 Piston Rush,42 Rivet Shower,58 Perpetual Drive'};
 const LSC={};
 function isStarterLine(sid){for(const st of [3,6,9]){let i=st;while(i!=null){if(i===sid)return true;i=SP[i]&&SP[i].next}}return false}
-function learnset(sid){if(LSC[sid])return LSC[sid];const sp=SP[sid],t=sp.type,t2=sp.type2,c=sp.cov,b=sp.b,s=sty(sid),o=s==='p'?'s':'p',mixed=Math.abs((b.atk||0)-(b.spa||0))<=12,R=ROLEMV,
- g=(ty,k)=>ty&&R[ty]&&R[ty][k]?mvN(R[ty][k]):null,W=(ty,cat)=>g(ty,cat==='p'?'wp':'ws'),Md=(ty,cat)=>g(ty,cat==='p'?'mp':'ms'),St=(ty,cat)=>g(ty,cat==='p'?'sp':'ss'),
- nk=ty=>{const i=g(ty,'n');return i!=null&&(MOVES[i].c===s||mixed)?i:null},ex=ty=>{const i=g(ty,'ex');return i!=null&&(MOVES[i].c===s||MOVES[i].c==='x')?i:null},
- pr=ty=>{const i=g(ty,'pri');return i!=null&&MOVES[i].c===s?i:null},bulky=(b.hp||0)>=90||sp.ab==='mend'||sp.ab==='thick',fin=sp.next==null,sec=t2||c;
+const finalOf=sid=>{while(SP[sid].next!=null)sid=SP[sid].next;return sid};
+function learnset(sid){if(LSC[sid])return LSC[sid];const sp=SP[sid],t=sp.type,sec=sp.type2||sp.cov,s=sty(sid),o=s==='p'?'s':'p',R=ROLEMV,
+ g=(ty,k)=>mvN(R[ty][k]),W=(ty,cat)=>g(ty,cat==='p'?'wp':'ws'),Md=(ty,cat)=>g(ty,cat==='p'?'mp':'ms');
  // Starter lines (Embit, Drizzop, Sproutle and their evolutions) begin with one Normal attack and one status move,
  // and learn their own-type moves as they level: first attack at 6, status at 9, second attack at 13.
- const stl=isStarterLine(sid);
- const head=stl?[[1,g('normal','wp')],[1,g('normal','st')],[6,W(t,s)],[9,g(t,'st')],[13,W(t,o)]]:[[1,W(t,s)],[1,t==='normal'?g('normal','st'):W(t,o)],[4,g(t,'st')]];
- const L=[...head,[7,W(sec,s)],[11,Md(t,s)],[15,t2?W(c,s):pr(t)],[19,ex(t)||Md(t,o)],[23,Md(sec,s)],[27,t2?Md(c,s):(pr(t)?null:g(c,'st'))],
-  [31,bulky?mvN('Second Wind'):(pr(sec)||Md(t,o))],[35,St(t,s)],[39,St(sec,s)],[43,mixed?St(t,o):(t2?Md(c,s):g(sec,'st'))],[47,t2?St(c,s):null],[52,fin?nk(t):null],[58,fin&&t2?nk(t2):null]];
- if(t==='normal')L.push([20,g('normal','pri')],[38,St('normal',s)]);
- (FLAVOR[sp.name]||[]).forEach(([l,n])=>L.push([l,mvN(n)]));
+ const L=[...(isStarterLine(sid)?[[1,g('normal','wp')],[1,g('normal','st')],[6,W(t,s)],[9,g(t,'st')],[13,W(t,o)]]:[[1,W(t,s)],[1,t==='normal'?g('normal','st'):W(t,o)],[4,g(t,'st')]]),
+  [7,W(sec,s)],[11,Md(t,s)],[24,Md(sec,s)]];
+ KIT[SP[finalOf(sid)].name].split(',').forEach(x=>{const i=x.indexOf(' '),id=mvN(x.slice(i+1));if(id<0)console.error('no move',x);L.push([+x.slice(0,i),id])});
  const seen=new Set();return LSC[sid]=L.filter(([l,id])=>{if(id==null||id<0||seen.has(id))return false;seen.add(id);return true}).sort((a,b)=>a[0]-b[0])}
 const learnAt=(sid,lv)=>learnset(sid).filter(x=>x[0]===lv).map(x=>x[1]);
 // Smart starting moves (Dec 21, 2026): best attack of each of its own types, one coverage attack, at most one status move, then its strongest other attacks.
-function initMoves(m){const ty=TY(m.sid),s=sty(m.sid),ids=[...new Set(learnset(m.sid).filter(x=>x[0]<=m.lvl).map(x=>x[1]))],dm=ids.filter(k=>MOVES[k].c!=='x'),st=ids.filter(k=>MOVES[k].c==='x'),val=k=>{const v=MOVES[k];return v.p*(v.a/100)*(v.c===s?1.2:1)*(ty.includes(v.t)?1.5:1)},by=a=>a.slice().sort((x,y)=>val(y)-val(x)),pick=[],add=k=>{if(k!=null&&!pick.includes(k)&&pick.length<4)pick.push(k)};
+function initMoves(m){const ty=TY(m.sid),s=sty(m.sid),ids=[...new Set(learnset(m.sid).filter(x=>x[0]<=m.lvl).map(x=>x[1]))],dm=ids.filter(k=>MOVES[k].c!=='x'),st=ids.filter(k=>MOVES[k].c==='x'),val=k=>{const v=MOVES[k];return v.p*(v.e&&v.e.hits?3:v.e&&(v.e.crit||v.e.prey||v.e.fresh||v.e.low)?1.15:1)*(v.a/100)*(v.c===s?1.2:1)*(ty.includes(v.t)?1.5:1)},by=a=>a.slice().sort((x,y)=>val(y)-val(x)),pick=[],add=k=>{if(k!=null&&!pick.includes(k)&&pick.length<4)pick.push(k)};
  ty.forEach(t=>add(by(dm.filter(k=>MOVES[k].t===t))[0]));add(by(dm.filter(k=>!ty.includes(MOVES[k].t)&&MOVES[k].t!=='normal'))[0]);if(m.lvl>=8&&st.length)add(st[st.length-1]);by(dm).forEach(add);st.slice().reverse().forEach(add);
  m.mv=pick;m.pp=pick.map(k=>MOVES[k].pp)}
 const sty=sid=>{const b=SP[sid].b;return(b.atk||0)>=(b.spa||0)?'p':'s'};
 function moves(m){if(!m.mv)initMoves(m);if(!m.pp||m.pp.length!==m.mv.length)m.pp=m.mv.map(k=>MOVES[k].pp);return m.mv.map((k,i)=>Object.assign({},MOVES[k],{id:k,pp:m.pp[i],ppm:MOVES[k].pp,c:MOVES[k].c}))}
 const CATN={p:'Physical',s:'Special',x:'Status'},STN2={atk:'Attack',def:'Defense',spa:'Sp. Atk',sdf:'Sp. Def',spd:'Speed'},STNAME={brn:'burn',psn:'poison',par:'paralysis',slp:'sleep',frz:'freeze'};
-function effText(mv){const e=mv.e;if(!e)return mv.pri?'Always strikes first.':'';if(e.heal)return '';if(e.st)return (e.ch<1?Math.round(e.ch*100)+'% chance to cause ':'Causes ')+STNAME[e.st]+'.';if(e.flinch)return Math.round(e.flinch*100)+'% chance to make the target flinch.';if(e.drain)return 'Heals the user by half the damage dealt.';if(e.recoil)return 'The user takes some recoil damage.';const parts=Object.entries(e.stg).map(([k,v])=>`${v>0?'raises':'lowers'} ${e.who==='self'?'the user':'the target'}'s ${STN2[k]}${Math.abs(v)>1?' sharply':''}`);return (e.ch<1?Math.round(e.ch*100)+'% chance: ':'')+parts.join(', ')+'.'}
+function effText(mv){const e=mv.e;if(!e)return mv.pri?'Always strikes first.':'';if(e.heal)return '';if(e.hits)return 'Hits 2 to 5 times.';if(e.crit)return 'Lands critical hits often.';if(e.low)return 'Almost twice as strong when the user is under a third of its HP.';if(e.prey)return 'Much stronger if the target is burned, poisoned, paralyzed, asleep or frozen.';if(e.fresh)return 'Stronger if the target has full HP.';if(e.st)return (e.ch<1?Math.round(e.ch*100)+'% chance to cause ':'Causes ')+STNAME[e.st]+'.';if(e.flinch)return Math.round(e.flinch*100)+'% chance to make the target flinch.';if(e.drain)return e.drain>=.5?'Heals the user by half the damage dealt.':'Heals the user by a quarter of the damage dealt.';if(e.recoil)return 'The user takes some recoil damage.';const parts=Object.entries(e.stg).map(([k,v])=>`${v>0?'raises':'lowers'} ${e.who==='self'?'the user':'the target'}'s ${STN2[k]}${Math.abs(v)>1?' sharply':''}`);return (e.ch<1?Math.round(e.ch*100)+'% chance: ':'')+parts.join(', ')+'.'}
 function moveRow(mv,attr){return`<button class="item mvrow" ${attr||'disabled'}>${badge(mv.t)}<div class="t"><b>${mv.n}</b><small>${CATN[mv.c]} · Power ${mv.c==='x'?'—':mv.p} · Acc ${mv.a}%${mv.pp!=null&&mv.ppm!=null?` · PP ${mv.pp}/${mv.ppm}`:` · PP ${mv.pp}`}</small>${mv.d?`<small class="mvd">${mv.d}${effText(mv)?' '+cap1(effText(mv)):''}</small>`:effText(mv)?`<small class="mvd">${cap1(effText(mv))}</small>`:''}</div></button>`}
 let fgRes=null;
 let fgT=0;
@@ -1380,7 +1468,7 @@ const abInfo=sid=>{const sp=SP[sid],k=sp.ab||(sp.legend?'heart':(hash((sp.fam||s
 const stg=(m,k)=>{const n=(B&&B.stg&&B.stg[m.uid]&&B.stg[m.uid][k])||0;return n>=0?(2+n)/2:2/(2-n)};
 const spdOf=m=>stats(m).spd*stg(m,'spd')*(B&&((B.wx==='rain'&&abOf(m)==='raindash')||(B.wx==='sun'&&abOf(m)==='sundash'))?2:1)*(m.st&&abOf(m)==='fleet'?1.5:m.st==='par'?.5:1)*(m.item==='feather'?1.1:1);
 const stTag=m=>m.st?`<span class="stb st-${m.st}">${m.st.toUpperCase()}</span>`:'';
-function pickFoe(){const mv=moves(B.foe).filter(v=>v.pp>0||true),A_=stats(B.foe),sc=b=>b.c==='x'?0:b.p*(b.a/100)*effS(b.t,B.me.sid)*(hasT(B.foe.sid,b.t)?1.5:1)*(b.c==='p'?A_.atk:A_.spa);const smart=B.tut?0:B.tr||B.legend?.8:.6;if(!B.tut&&Math.random()<.15&&B.foe.hp>stats(B.foe).hp*.6){const st=mv.filter(v=>v.c==='x');if(st.length)return st[Math.floor(Math.random()*st.length)]}const dm=mv.filter(v=>v.c!=='x');return Math.random()<smart?mv.reduce((a,b)=>sc(b)>sc(a)?b:a):(dm[Math.floor(Math.random()*dm.length)]||mv[0])}
+function pickFoe(){const mv=moves(B.foe).filter(v=>v.pp>0||true),A_=stats(B.foe),sc=b=>b.c==='x'?0:b.p*powX(b,B.foe,B.me)*(b.e&&b.e.hits?3:b.e&&b.e.crit?1.15:1)*(b.a/100)*effS(b.t,B.me.sid)*(hasT(B.foe.sid,b.t)?1.5:1)*(b.c==='p'?A_.atk:A_.spa);const smart=B.tut?0:B.tr||B.legend?.8:.6;const hl=mv.find(v=>v.e&&v.e.heal&&v.pp>0);if(!B.tut&&hl&&B.foe.hp<stats(B.foe).hp*.4&&Math.random()<.45)return hl;if(!B.tut&&Math.random()<.15&&B.foe.hp>stats(B.foe).hp*.6){const st=mv.filter(v=>v.c==='x'&&!(v.e&&v.e.heal));if(st.length)return st[Math.floor(Math.random()*st.length)]}const dm=mv.filter(v=>v.c!=='x');return Math.random()<smart?mv.reduce((a,b)=>sc(b)>sc(a)?b:a):(dm[Math.floor(Math.random()*dm.length)]||mv[0])}
 async function canAct(m,mine){const N=(mine?'':(B.tr?'Foe ':'Wild '))+nm(m);
  if(m.st==='slp'){m.slp=(m.slp||1)-1;if(m.slp>0){await say(`${N} is fast asleep.`,1000);return false}delete m.st;refresh();await say(`${N} woke up!`,1000)}
  if(m.st==='frz'){if(Math.random()<.2){delete m.st;refresh();await say(`${N} thawed out!`,1000)}else{await say(`${N} is frozen solid!`,1000);return false}}
@@ -1704,7 +1792,7 @@ function refresh(){if(!B)return;if(B.foe)card($('ecard'),B.foe,0);card($('mcard'
 const paintFoe=()=>paint($('esp'),B.foe.sid,{shiny:B.foe.sh});
 const paintMe=()=>paint($('msp'),B.me.sid,{back:true,shiny:B.me.sh});
 const sprOf=m=>B&&m===B.foe2?$('esp2'):B&&m===B.ally?$('asp'):B&&m===B.foe?$('esp'):$('msp');
-function pickMove(att,def,smart){const mv=moves(att).filter(v=>v.pp>0);if(!mv.length)return FLAIL;const A_=stats(att),sc=b=>b.c==='x'?0:b.p*(b.a/100)*effS(b.t,def.sid)*(hasT(att.sid,b.t)?1.5:1)*(b.c==='p'?A_.atk:A_.spa);const dm=mv.filter(v=>v.c!=='x');if(Math.random()<.12){const st=mv.filter(v=>v.c==='x');if(st.length)return st[Math.floor(Math.random()*st.length)]}return Math.random()<smart?mv.reduce((a,b)=>sc(b)>sc(a)?b:a):(dm[Math.floor(Math.random()*dm.length)]||mv[0])}
+function pickMove(att,def,smart){const mv=moves(att).filter(v=>v.pp>0);if(!mv.length)return FLAIL;const A_=stats(att),sc=b=>b.c==='x'?0:b.p*powX(b,att,def)*(b.e&&b.e.hits?3:b.e&&b.e.crit?1.15:1)*(b.a/100)*effS(b.t,def.sid)*(hasT(att.sid,b.t)?1.5:1)*(b.c==='p'?A_.atk:A_.spa);const dm=mv.filter(v=>v.c!=='x');if(Math.random()<.12){const st=mv.filter(v=>v.c==='x'&&!(v.e&&v.e.heal&&att.hp>stats(att).hp*.6));if(st.length)return st[Math.floor(Math.random()*st.length)]}return Math.random()<smart?mv.reduce((a,b)=>sc(b)>sc(a)?b:a):(dm[Math.floor(Math.random()*dm.length)]||mv[0])}
 async function startDouble(o){mode='battle';held=null;B={me:lead(),busy:true,tr:{name:o.name,id:o.id,flag:o.flag,team:()=>o.foes,win:o.win,onWin:o.onWin},dbl:1,stg:{},turn:0,queue:o.foes.map(([sd,l])=>mk(sd,l))};B.foe=B.queue.shift();B.foe2=B.queue.shift();B.ally=mk(o.ally.sid,o.ally.lv);B.allyName=o.ally.name;B.wx='';[B.foe,B.foe2].forEach(f=>S.seen[f.sid]=1);
  playMusic('battle');sfx('start');pad.classList.add('off');bact.classList.remove('off');lock();drawBattleBG(false,M().interior);scr.dataset.m='battle';bt.classList.add('dbl');$('wxc').style.display='none';
  flash('#000');await wait(150);bt.style.display='block';$('cap').style.display='none';capReset($('cap'));['esp','esp2','msp','asp'].forEach(k=>$(k).classList.remove('gone','lgd'));paintFoe();paint($('esp2'),B.foe2.sid,{});paintMe();paint($('asp'),B.ally.sid,{back:true});refresh();
@@ -1798,6 +1886,9 @@ function menu(){B.busy=false;if(!B.g0){B.g0=1;const n=performance.now();bGuard=n
 function fightMenu(){const L=moves(B.me),none=L.every(v=>v.pp<=0);if(!B.foe)return;const btn=(i,m,dis)=>{const e=m.c==='x'||i<0?1:effS(m.t,B.foe.sid),st=hasT(B.me.sid,m.t)&&m.c!=='x',tag=m.c==='x'?'':e>1?'<em class="ef up">Strong</em>':e===0?'<em class="ef dn">No effect</em>':e<1?'<em class="ef dn">Weak</em>':'';return`<button class="mvb" data-m="${i}" style="--tc:${TC[m.t]}"${dis?' disabled':''}><span class="mvi">${ticon(m.t)}</span><span class="mvn">${m.n}${st?'<em class="ef stab" title="Same type as your Wildkin: 1.5× damage">STAB</em>':''}${tag}</span><span class="mvc"><i>${m.c==='x'?'Status':'Power '+m.p}</i><i>PP ${m.pp}/${m.ppm}</i></span></button>`};bact.innerHTML=(none?btn(-1,Object.assign({},FLAIL,{pp:'∞',ppm:'∞'})):'')+L.map((m,i)=>btn(i,m,m.pp<=0)).join('')+`<button class="pill" data-a="mvinfo">${ICO_I} Move info</button><button class="pill" data-a="back">${ICO_B} Back</button>`}
 const ICO_I='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><rect x="10.6" y="10" width="2.8" height="8" rx="1" fill="#141a2b"/><circle cx="12" cy="6.7" r="1.7" fill="#141a2b"/></svg>',ICO_B='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 3.5 10.5 9 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 10.5h9a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>';
 function bagMenu(){const it=S.items,list=[];if(!B.tr)['cap','gcap','dcap','bcap','pcap','tcap','scap','acap'].forEach(k=>{if(it[k])list.push([k,`${ITEMS[k].n}<small>×${it[k]}</small>`])});if(it.pot)list.push(['pot',`Tonic<small>×${it.pot} · +40 HP</small>`]);if(it.spot)list.push(['spot',`Mega Tonic<small>×${it.spot} · +120 HP</small>`]);if(it.rev)list.push(['rev',`Rally Seed<small>×${it.rev}</small>`]);Object.keys(ITEMS).filter(k=>ITEMS[k].cure&&it[k]).forEach(k=>list.push([k,`${ITEMS[k].n}<small>×${it[k]}</small>`]));if(it.charm)list.push(['charm',`Lucky Charm<small>Heals whole team</small>`]); bact.innerHTML=(list.length?list.map(([k,l])=>`<button class="bgi" data-u="${k}">${k==='charm'?'':icon(k)}<span>${l}</span></button>`).join(''):'<button disabled>Nothing usable</button>')+`<button class="w" data-a="back">Back</button>`}
+// how much stronger a move is right now, and how often a "hits 2 to 5 times" move lands (3 on average)
+const powX=(mv,att,def)=>{const e=mv.e;if(!e)return 1;if(e.low)return att.hp<=stats(att).hp/3?1.8:1;if(e.prey)return def.st?1.7:1;if(e.fresh)return def.hp>=stats(def).hp?1.5:1;return 1};
+const hitN=()=>{const r=Math.random();return r<.375?2:r<.75?3:r<.875?4:5};
 async function attack(att,def,mv,mine){if(!B)return;
  const as=sprOf(att),ds=sprOf(def);
  await say(`${B.dbl&&att===B.ally?B.allyName+"'s ":mine?'':(B.tr?'Foe ':'Wild ')}${nm(att)} used ${mv.n}!`,800);
@@ -1811,12 +1902,13 @@ async function attack(att,def,mv,mine){if(!B)return;
  if(mv.t==='electric'&&abOf(def)==='voltsink'){const mx=stats(def).hp;def.hp=Math.min(mx,def.hp+Math.floor(mx/4));refresh();await say(`${nm(def)} soaked up the electricity with Volt Sink!`,1200);return}
  flash(TC[mv.t]);cls(ds,'hit',450);sfx(e>1?'super':'hit');
  const A=stats(att),D=stats(def),ph=mv.c==='p';let a=ph?A.atk*stg(att,'atk'):A.spa*stg(att,'spa'),d=ph?D.def*stg(def,'def'):D.sdf*stg(def,'sdf');if(ph&&att.st==='brn')a*=.5;
- const crit=Math.random()<.0625,stab=hasT(att.sid,mv.t)?1.5:1;
+ const mvp=mv.p*powX(mv,att,def),hits=mv.e&&mv.e.hits?hitN():1,crit=Math.random()<(mv.e&&mv.e.crit?.33:.0625),stab=hasT(att.sid,mv.t)?1.5:1;
  const boost=(B.wx==='rain'?(mv.t==='water'?1.5:mv.t==='fire'?.5:1):B.wx==='sun'?(mv.t==='fire'?1.5:mv.t==='water'?.5:1):1)*(abOf(att)==='heart'&&hasT(att.sid,mv.t)&&att.hp<=stats(att).hp/3?1.3:1)*(abOf(def)==='thick'?.85:1)*(abOf(def)==='insulated'&&(mv.t==='fire'||mv.t==='ice')?.5:1)*(att.item==='pband'&&ph?1.1:att.item==='mband'&&!ph?1.1:1);
- const dmg=Math.max(1,Math.floor((((2*att.lvl/5+2)*mv.p*a/d)/50+2)*stab*e*(.85+Math.random()*.15)*(crit?1.5:1)*boost));
+ const dmg=Math.max(1,Math.floor((((2*att.lvl/5+2)*mvp*a/d)/50+2)*stab*e*(.85+Math.random()*.15)*(crit?1.5:1)*boost))*hits;
  let dm2=dmg;const full=def.hp>=stats(def).hp;if(full&&abOf(def)==='bedrock'&&dm2>=def.hp)dm2=def.hp-1;let mem=0;if(abOf(def)==='memory'&&dm2>=def.hp&&!(B.memo&&B.memo[def.uid])){(B.memo=B.memo||{})[def.uid]=1;mem=1;dm2=def.hp-1}def.hp=Math.max(0,def.hp-dm2);refresh();await wait(450);if(dm2<dmg)await say(`${nm(def)} held on with ${mem?'Undying Memory':'Bedrock'}!`,1100);
  if(def.hp>0&&def.item==='mend'&&def.hp<stats(def).hp/2){def.hp=Math.min(stats(def).hp,def.hp+Math.floor(stats(def).hp*.3));delete def.item;refresh();sfx('heal');await say(`${nm(def)} ate its Mendberry and recovered HP!`,1200)}
  if(ph&&def.hp>0&&att.hp>0&&Math.random()<.3){const sk={ember:'brn',static:'par',venom:'psn',dream:'slp'}[abOf(def)];if(sk&&!att.st){await say(`${nm(def)}'s ${abInfo(def.sid)[0]}!`,800);await setStatus(att,sk,mine)}}
+ if(hits>1)await say(`It hit ${hits} times!`,900);
  if(crit)await say('A critical hit!',800);
  if(e>1)await say("It's super effective!",900);else if(e<1)await say("It's not very effective...",900);
  await applyEff(att,def,mv,mine,dmg)}
@@ -1998,9 +2090,16 @@ async function skywayTalk(){if(!F().pass){await talk(["Skyway Guide: Welcome to 
  await talk(["Skyway Guide: Where would you like to fly today?"]);mode='walk';hideMsg();skywayPanel()}
 function skywayPanel(){const V=S.visited||{},here=S.map;
  openPanel(head('Skyway','Pick a town you have visited and we will fly you there.')+`<div class="list">${['town',...CITY_ORDER].map(k=>V[k]?`<button class="item" data-tv="${k}" ${k===here?'disabled':''}><div class="t"><b>${WORLD[k].name}</b><small>${k===here?'You are here':'Fly here'}</small></div></button>`:`<button class="item" disabled style="opacity:.5"><div class="t"><b>???</b><small>Not visited yet</small></div></button>`).join('')}</div>`)}
-const TUT=[[mvId('normal',5),mvId('grass',5),mvId('bug',5),mvId('normal',2)],[mvId('water',5),mvId('ice',5),mvId('electric',5),mvId('flying',5)],[mvId('ground',5),mvId('rock',5),mvId('fighting',5),mvId('steel',2)],[mvId('ghost',5),mvId('dark',5),mvId('poison',5),mvId('ghost',1)],[mvId('normal',3),mvId('dragon',1),mvId('flying',1),mvId('dragon',5)],
- [mvId('fire',5),mvId('fire',3),mvId('rock',3),mvId('dark',3)],[mvId('ice',3),mvId('water',3),mvId('psychic',5),mvId('flying',3)],[mvId('poison',3),mvId('grass',3),mvId('bug',3),mvId('ground',3)],[mvId('electric',3),mvId('steel',5),mvId('psychic',3),mvId('dragon',3)]];
+const TUT=[["Flurry", "Seed Volley", "Leech Bite", "Rally Cry"], ["Riptide", "Chill Wind", "Arc Snap", "Swoop"], ["Gravel Burst", "Sand Grind", "Guard Breaker", "Gear Grind"], ["Haunting Echo", "Cheap Shot", "Acid Splash", "Dread Gaze"], ["Last Stand", "Scale Polish", "Updraft", "Tailwind Dive"], ["Kindled Rush", "Singe", "Sharp Edge", "Night Terror"], ["Cold Snap", "Soothing Rain", "Daze Pulse", "Razor Gale"], ["Toxic Bloom", "Sunbask", "Weak Spot", "Sinkhole"], ["Stun Field", "Weld Shut", "Clear Thought", "Talon Rake"]].map(a=>a.map(mvN));
 const canTeach=(m,id)=>{const t=MOVES[id].t,sp=SP[m.sid];return t==='normal'||t===sp.type||t===sp.type2||t===sp.cov};
+// A Wildkin keeps a move only if its line learns it by now or a tutor could have taught it. Anything else (from before the
+// December 2026 move change) is swapped for the best move it can have. Safe to run on every load.
+function fixMoves(m){if(!m||!m.mv||!SP[m.sid])return 0;const ok=new Set();SP.forEach((x,i)=>{let k=i;while(k!=null&&k!==m.sid)k=SP[k].next;if(k===m.sid)learnset(i).forEach(([l,id])=>{if(l<=m.lvl)ok.add(id)})});
+ TUT.flat().forEach(id=>{if(canTeach(m,id))ok.add(id)});
+ const bad=m.mv.map((id,i)=>ok.has(id)&&m.mv.indexOf(id)===i?-1:i).filter(i=>i>=0);if(!bad.length)return 0;
+ const best={sid:m.sid,lvl:m.lvl};initMoves(best);const pool=[...best.mv,...learnset(m.sid).filter(x=>x[0]<=m.lvl).map(x=>x[1]).reverse()].filter(id=>!m.mv.includes(id)),out=m.mv.slice(),pp=(m.pp||[]).slice();
+ bad.forEach(i=>{const id=pool.find(x=>!out.includes(x));out[i]=id==null?-1:id;pp[i]=id==null?0:MOVES[id].pp});
+ m.mv=out.filter(x=>x>=0);m.pp=pp.filter((x,i)=>out[i]>=0);return bad.length}
 let tutSel=null;
 function tutorPanel(ci){const price=300*(ci+1);openPanel(head('Move Tutor',`I can teach moves for $${price} each. A Wildkin can learn Normal moves and moves of its own or its coverage type.`,`$${S.money}`)+`<div class="list">${TUT[ci].map(id=>moveRow(Object.assign({},MOVES[id],{ppm:MOVES[id].pp,flex:1}),`data-tut="${ci}:${id}"`)).join('')}</div>`)}
 function teachPick(ci,id){tutSel=[ci,id];openPanel(head(`Teach ${MOVES[id].n}`,'Choose a Wildkin.',`$${S.money}`)+S.party.map((m,i)=>rowHTML(m,canTeach(m,id)&&!(m.mv||[]).includes(id)?`data-tt="${i}"`:'disabled style="opacity:.45"')).join('')+`<p><button class="btn" data-tutb="${ci}">◀ Back</button></p>`);paintAll()}
@@ -2244,7 +2343,7 @@ function migrate(o){if(!o||!o.party)return o;o.cnt=o.cnt||{};if(o.flags&&o.flags
  o.flags=o.flags||{};o.shiny=o.shiny||{};
  if(o.v!==5){if(o.started){Object.assign(o.flags,{mom:1,introDone:1,lab:1,tutStart:1,tut:1,juno1:1,junoF:1})}o.items=o.items||{cap:o.capsules||0,pot:o.potions||0,gcap:0,spot:0,rev:0};delete o.capsules;delete o.potions;if(o.flags.fern&&o.flags.marina)o.flags.grunt1=1;o.map=o.started?'town':'home';o.x=o.started?11:4;o.y=o.started?9:4;o.rest={map:'home',x:4,y:4};o.starter=o.starter||[3,6,9].find(i=>o.caught&&o.caught[i])||3}
  if(!WORLD[o.map]){o.map='town';o.x=11;o.y=9}
- [...o.party,...(o.box||[])].forEach(m=>{if(!m.iv)rollTraits(m,rng(hash('pw'+m.uid+'-'+m.sid)));const mx=stats(m).hp;if(m.hp>mx)m.hp=mx});o.v=5;return o}
+ [...o.party,...(o.box||[])].forEach(m=>{if(!m.iv)rollTraits(m,rng(hash('pw'+m.uid+'-'+m.sid)));const mx=stats(m).hp;if(m.hp>mx)m.hp=mx;if(!m.egg)fixMoves(m)});o.v=5;return o}
 function start(d){
  let saved=null;try{saved=JSON.parse(localStorage.getItem('galewild_save'))}catch(e){}
  S=(d&&d.party)?migrate(d):(saved&&saved.party?migrate(saved):fresh());
