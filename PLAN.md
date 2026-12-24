@@ -15,7 +15,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 8. Never touch players' saves in Supabase, his real Roblox save, or his passwords / keys / tokens. This file is public: no private details in it.
 
 ### Where things stand
-- Roblox published: version 147 (Dec 24: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Saved but NOT published: version 151 (phone layouts, and the fix for the Mystery Gift button, which is broken in 147). Always ask Carlos before publishing.
+- Roblox published: version 153 (Dec 24: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts and the Mystery Gift fix. Nothing is waiting to be published. Always ask Carlos before publishing.
 - Tested Dec 24 in one window with a pretend player: trade / battle on-off switches (block requests, survive a rejoin), the picker, 60 more battles. The crashed test's scripts and attributes are gone; no Roblox script uses the old name.
 - Pretend player asks you through the real request code: `ServerStorage.GalewildDuel:Invoke("request", player, "50" | "100" | "real" | "trade")` (set `GalewildTestSave` and `GalewildTestGroup` on Workspace first; clear both before saving).
 - Still to test on Roblox: trading and battling between two real people on their own devices, and on a real phone (checked on Studio's iPhone preview Dec 24).
