@@ -145,3 +145,9 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 
 - Roblox differs on purpose: there the legendaries (event and hidden three) are found in the tall grass of that trail; on the website they stand on the map like Vaelshade, with a story scene first.
 - Roblox Summit League (Dec 23): floating islands above Galecrest, reached by the wind column (LeagueBuild makes them, League runs it). Same Elites, teams and rewards as the website. On Roblox the crown/Champion title now means beating the League, not Vex.
+
+## Finding bugs (Dec 24, 2026)
+- **Website:** `python3 tools/bug_finder.py` checks all data, maps and menus, talks to everyone at every point of the story and plays random battles and walks. Run it after every bigger change. `--seed N` replays a run, `--trail` shows the taps that led to each bug.
+- **Live website:** errors players hit go to `report_bug()` in Supabase (table `bug_reports`); the Discord bot posts each new kind in #bug-reports. A battle that crashed is freed after a few seconds.
+- **Roblox:** `Watch` (always on: errors, broken saves, falling through the map, getting stuck) and `Doctor` (full check on demand). Both are in the admin panel, tab "Bugs".
+- Rules that came out of it: a battle takes one turn at a time (set `B.busy` before the first `await`), check numbers from a Roblox client with `int()`, Flail hits every type.
