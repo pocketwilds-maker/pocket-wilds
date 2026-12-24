@@ -1,6 +1,6 @@
 import re,asyncio
 from playwright.sync_api import sync_playwright
-s=open('/home/claude/pocket-wilds/index.html').read(); i=s.find('const TIC='); blk=s[i:s.find('};',i)]
+s=open('index.html').read(); i=s.find('const TIC='); blk=s[i:s.find('};',i)]
 T=dict(re.findall(r"(\w+):'((?:[^'])*)'",blk)); order='normal fire water grass electric ice fighting poison ground flying psychic bug rock ghost dragon dark steel'.split()
 assert all(t in T for t in order)
 star=' '.join(f"{'M' if k==0 else 'L'}{12+(10.5 if k%2==0 else 5)*__import__('math').cos(k*3.14159/8-1.5708):.2f} {12+(10.5 if k%2==0 else 5)*__import__('math').sin(k*3.14159/8-1.5708):.2f}" for k in range(16))+'Z'

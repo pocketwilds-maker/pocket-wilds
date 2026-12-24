@@ -51,7 +51,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - 31 achievements, Codex rewards at 20/39/78 caught (Radiant Charm at 78), trainer card with play time. Dev menu: time and weather switches.
 
 ## Renamed to Galewild (Dec 20, 2026)
-- Game title is now Galewild; the starter capsule is the Kin Capsule. Save keys (pocketwilds2) and repo name kept so nobody loses progress.
+- Game title is now Galewild; the starter capsule is the Kin Capsule. Browser saves are now under galewild_save; index.html moves old-name saves over automatically, so keep that block. Never change the 'pw' in rollTraits: it is the seed for every Wildkin's stats. The debug object is window.__gale.
 - Domain: galewild.com (registry check said not found on Dec 20; buy at Cloudflare or Porkbun). Still to do before Roblox: trademark search, Roblox name search, lawyer review.
 
 ## Polish pass (Dec 20, 2026)

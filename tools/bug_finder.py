@@ -138,11 +138,11 @@ async def one(pw, port, part, seed, i, found, notes):
     pg.on('response', lambda r: found.append(f'missing file: {r.url.split("/", 3)[3]} ({r.status})') if r.status >= 400 and 'favicon' not in r.url else None)
     await pg.add_init_script(f'({SETUP})({seed})')
     await pg.goto(f'http://127.0.0.1:{port}/?debug', wait_until='domcontentloaded')
-    await pg.wait_for_function('window.__pw', timeout=20000); await pg.wait_for_timeout(500)
-    await pg.evaluate('c=>{window.__pw.ev(c)}', GAME)
+    await pg.wait_for_function('window.__gale', timeout=20000); await pg.wait_for_timeout(500)
+    await pg.evaluate('c=>{window.__gale.ev(c)}', GAME)
     code = JS[part].replace('__MS__', str({'battles': 75000, 'walk': 60000}.get(part, 0))).replace('__PART__', str(i))
     try:
-        r = await asyncio.wait_for(pg.evaluate('c=>window.__pw.ev("("+c+")")()', code), 420)
+        r = await asyncio.wait_for(pg.evaluate('c=>window.__gale.ev("("+c+")")()', code), 420)
         if r: notes.append(f'{part}: {r}')
     except Exception as e:
         found.append(f'crash: the {part} check stopped: {str(e)[:300]} (story step {await pg.evaluate("window.__done")})')

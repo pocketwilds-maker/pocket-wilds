@@ -18,4 +18,4 @@ svg='''<svg xmlns="http://www.w3.org/2000/svg" width="768" height="768" viewBox=
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']); g=b.new_page(viewport={'width':768,'height':768}); g.set_content('<body style="margin:0;background:transparent">'+svg); g.screenshot(path='court.png',omit_background=True); b.close()
 import os; os.makedirs('/mnt/user-data/outputs/galewild-court',exist_ok=True); Image.open('court.png').save('/mnt/user-data/outputs/galewild-court/hall.png')
-v=Image.new('RGB',(1200,768),'#6aa05c'); c=Image.open('court.png').convert('RGBA'); v.paste(c,(0,0),c); k=Image.open('/home/claude/pocket-wilds/sprites/capsules/cap.png').convert('RGBA').resize((420,420),0); v.paste(k,(775,170),k); v.save('courtv.png')
+v=Image.new('RGB',(1200,768),'#6aa05c'); c=Image.open('court.png').convert('RGBA'); v.paste(c,(0,0),c); k=Image.open('sprites/capsules/cap.png').convert('RGBA').resize((420,420),0); v.paste(k,(775,170),k); v.save('courtv.png')

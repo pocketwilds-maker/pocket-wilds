@@ -409,6 +409,14 @@ textarea.code{width:100%;min-height:90px;font:14px/1.3 ui-monospace,monospace;bo
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
+/* The game used to be called something else: move saves and settings kept under the old names to the new ones, once.
+   The old copy is only removed after the new one is safely written. If both exist, the most recently played one wins. */
+(()=>{const L=localStorage,ed=t=>{try{const o=JSON.parse(t);return o&&o.party?(o.editAt||0):-1}catch(e){return -1}},
+ move=(a,b,keep)=>{const v=L.getItem(a);if(v===null)return;const n=L.getItem(b);if(n===null||keep(v,n))L.setItem(b,v);else{L.removeItem(a);return}if(L.getItem(b)===v)L.removeItem(a)};
+ try{const o='pocket'+'wilds',newer=(v,n)=>ed(v)>ed(n);move(o+'2','galewild_save',newer);move(o+'1','galewild_save',newer);
+  for(const k of['settings','fs','a2hs'])move('pw_'+k,'galewild_'+k,()=>false)}catch(e){}})();
+</script>
+<script>
 {
 const $=i=>document.getElementById(i);
 const TYPES=['normal','fire','water','grass','electric','ice','fighting','poison','ground','flying','psychic','bug','rock','ghost','dragon','dark','steel'];
@@ -1168,9 +1176,9 @@ let mode='title',B=null,anim=null,held=null,lastBump=0,banT=null,msgDone=null;
 let reduce=false;
 
 // ---------- settings ----------
-let SET={text:1,mus:55,sfx:65,mute:false,anim:1};try{Object.assign(SET,JSON.parse(localStorage.getItem('pw_settings'))||{})}catch(e){}
+let SET={text:1,mus:55,sfx:65,mute:false,anim:1};try{Object.assign(SET,JSON.parse(localStorage.getItem('galewild_settings'))||{})}catch(e){}
 const applyAnim=()=>{reduce=!SET.anim;document.documentElement.classList.toggle('rmo',reduce)};applyAnim();
-const saveSet=()=>{try{localStorage.setItem('pw_settings',JSON.stringify(SET))}catch(e){}applyVol()};
+const saveSet=()=>{try{localStorage.setItem('galewild_settings',JSON.stringify(SET))}catch(e){}applyVol()};
 const TSPD=[1.5,1,.55,.25],TSTEP=[1,2,4,999];
 
 // ---------- audio (generated live, no files) ----------
@@ -1394,13 +1402,13 @@ const nm=m=>m.egg?'Egg':(m.sh?'✦':'')+(m.nick||SP[m.sid].name);
 const ITEMS={orb:{n:'Stormcall Orb',d:'Key item. Vex built it to control the storm Wildkin. It calms the storm at Summit Peak.',p:0,lv:99,key:1},cap:{n:'Kin Capsule',d:'Catches wild Wildkin. Weaken them first.',p:20,lv:1,cap:1},pot:{n:'Tonic',d:'Restores 40 HP to one Wildkin.',p:30,lv:1,heal:40},gcap:{n:'Sturdy Capsule',d:'A tougher capsule with a 1.5× catch rate.',p:60,lv:2,cap:1},dcap:{n:'Tide Capsule',d:'3× catch rate on Water and Bug Wildkin.',p:80,lv:2,cap:1},pcap:{n:'Prime Capsule',d:'A high-grade capsule. 2× catch rate.',p:110,lv:3,cap:1},tcap:{n:'Twilight Capsule',d:'3× catch rate at night, and in the Hollow and caves.',p:90,lv:4,cap:1},scap:{n:'Swift Capsule',d:'4× catch rate if thrown on the first turn.',p:120,lv:5,cap:1},acap:{n:'Apex Capsule',d:'The ultimate capsule. It never fails.',p:0,lv:99,cap:1},bcap:{n:'Bloom Capsule',d:'A gentle capsule. The Wildkin it catches is fully healed.',p:70,lv:2,cap:1},purge:{n:'Purge Herb',d:'Cures poison.',p:25,lv:1,cure:'psn'},salve:{n:'Burn Salve',d:'Cures a burn.',p:25,lv:1,cure:'brn'},nerve:{n:'Nerve Tonic',d:'Cures paralysis.',p:25,lv:2,cure:'par'},wake:{n:'Wake Bell',d:'Wakes a sleeping Wildkin.',p:25,lv:2,cure:'slp'},thaw:{n:'Thaw Ember',d:'Thaws a frozen Wildkin.',p:25,lv:3,cure:'frz'},cureall:{n:'Cure-All',d:'Cures any status problem.',p:90,lv:4,cure:'all'},spot:{n:'Mega Tonic',d:'Restores 120 HP to one Wildkin.',p:80,lv:2,heal:120},rev:{n:'Rally Seed',d:'Brings a fainted Wildkin back with half its HP.',p:150,lv:3},kstone:{n:'Kindle Stone',d:'A warm, glowing stone. Makes certain Fire Wildkin evolve.',p:2000,sv:450,lv:3,stone:1},mend:{n:'Mendberry',d:'Held: restores 30% HP once when HP drops below half.',p:40,lv:1,hold:1},clear:{n:'Clearberry',d:'Held: cures a status problem once.',p:40,lv:2,hold:1},pband:{n:'Power Band',d:'Held: physical moves deal 10% more damage.',p:2500,sv:200,lv:3,hold:1},mband:{n:'Mind Band',d:'Held: special moves deal 10% more damage.',p:2500,sv:200,lv:3,hold:1},feather:{n:'Swift Feather',d:'Held: raises Speed by 10%.',p:2500,sv:200,lv:4,hold:1},spray:{n:'Trail Spray',d:'Keeps wild Wildkin away for 100 steps.',p:50,lv:2,use:1},cord:{n:'Warp Cord',d:'Warps you back to the last Rest Center you used.',p:60,lv:2,use:1},charm:{n:'Lucky Charm',d:"Juno's gift. Fully heals your whole team, once.",p:0,lv:99}};
 const IIMG=new Set(['pot','spot','rev','purge','salve','nerve','wake','thaw','cureall','mend','clear','pband','mband','feather','kstone','spray','cord','charm']),icon=(k,big)=>(ITEMS[k]&&ITEMS[k].cap)||IIMG.has(k)?`<span class="ico ico-capimg${big?' big':''}" aria-hidden="true"><img src="sprites/${ITEMS[k]&&ITEMS[k].cap?'capsules':'items'}/${k}.png" alt=""></span>`:`<span class="ico ico-${k}${big?' big':''}" aria-hidden="true"></span>`;
 const fresh=()=>({v:5,editAt:0,syncedAt:0,name:'',started:false,starter:3,flags:{},shiny:{},steps:0,party:[],box:[],items:{cap:0,pot:2,gcap:0,spot:0,rev:0},money:150,map:'room',x:5,y:2,dir:2,rest:{map:'home',x:4,y:4},seen:{},caught:{},uid:1});
-let saveT;function save(edit=true){if(edit)S.editAt=Date.now();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('pocketwilds2',JSON.stringify(S));const t=$('svt');if(t&&Date.now()-(window._svT||0)>45000){window._svT=Date.now();t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1400)}}catch(e){}},200);if(edit)setTimeout(checkAch,0);if(edit&&user&&cloudReady){clearTimeout(cloudT);cloudT=setTimeout(cloudPush,4000)}}
+let saveT;function save(edit=true){if(edit)S.editAt=Date.now();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('galewild_save',JSON.stringify(S));const t=$('svt');if(t&&Date.now()-(window._svT||0)>45000){window._svT=Date.now();t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1400)}}catch(e){}},200);if(edit)setTimeout(checkAch,0);if(edit&&user&&cloudReady){clearTimeout(cloudT);cloudT=setTimeout(cloudPush,4000)}}
 
 const SB_URL='https://ciorciprbaesvgiwqlwe.supabase.co',SB_KEY='sb_publishable_5PIpuIXxOdn_Zt2EB124cQ_nkUFdF4l';
 const OWNER_ID='2acd9fad-8cc1-489f-a2bb-829eef245752';let sb=null,user=null,cloudT=null,cloudReady=false,cloudErr='';
 try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'implicit',persistSession:true,detectSessionInUrl:true,autoRefreshToken:true}})}catch(e){sb=null}
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function cloudPush(){if(!sb||!user||!S.started)return;clearTimeout(cloudT);S.syncedAt=Date.now();try{localStorage.setItem('pocketwilds2',JSON.stringify(S))}catch(e){}const{error}=await sb.from('saves').upsert({user_id:user.id,data:S,updated_at:new Date(S.syncedAt).toISOString()});cloudErr=error?error.message:''}
+async function cloudPush(){if(!sb||!user||!S.started)return;clearTimeout(cloudT);S.syncedAt=Date.now();try{localStorage.setItem('galewild_save',JSON.stringify(S))}catch(e){}const{error}=await sb.from('saves').upsert({user_id:user.id,data:S,updated_at:new Date(S.syncedAt).toISOString()});cloudErr=error?error.message:''}
 function applySave(n){S=n;save(false);window.claude?.hot?.snapshot?.(()=>S);if(B)endBattle();hideTitle();mode='walk';closePanel();onEnter()}
 const sumOf=o=>{const l=o.party&&o.party[0];return`${esc(o.name||'Trainer')}, ${l?esc(SP[l.sid].name)+' Lv'+l.lvl:'no team'}, codex ${Object.keys(o.caught||{}).length}/${SP.length}`};
 let pendingCloud=null;
@@ -2181,7 +2189,7 @@ function pickStarter(id){S.party=[mk(id,5)];S.starter=id;S.seen[id]=S.caught[id]
  setTimeout(async()=>{mode='talk';await say(`You received ${SP[id].name}!`,1800);const j=WORLD.lab.ents.find(e=>e.id==='junoLab');interact(j)},300)}
 function ending(caught){mode='ending';const n=esc(S.name||'Trainer');playMusic('title');openPanel(`<div class="prof"><canvas id="profc" width="16" height="24"></canvas><div class="bub"><b>Prof. Linden</b>${n}, you did it! The storm over the Summit has cleared, and the Wildkin are calm again.<br><br>${caught?'And Vaelshade is calm at last. It chose to travel with you!':'Vaelshade has flown off, calm at last. I bet it will come back to the peak to see you again.'}<br><br>The old tales were right: the sky has two halves. Vaelshade carries the storm and Vaelstrix keeps the calm, and the sky only rests when both are at peace. Now that the storm has settled, people say Vaelstrix has been seen circling above Summit Peak. And something even older is resting up there...<br><br>Vex gave up the Stormcall Orb, the Stormcallers have disbanded, Warden Volt is back in his hall, and Juno says {she}'s proud to call you {her_p} rival. There's still more out there. Can you fill the whole Codex?</div></div><p class="end">The End... for now</p>`);drawProf($('profc'));save();goalUpdated()}
 function newGamePanel(){openPanel(head('Start a new game?','This erases your current save on this device, including your team and Codex. It cannot be undone.')+`<button class="btn danger" data-ngy="1">Yes, erase and start over</button><button class="btn" data-ngcancel="1">Keep my game</button>`);if(mode==='title')pn.querySelector('.x').style.display='none'}
-function newGame(){try{localStorage.removeItem('pocketwilds2');localStorage.removeItem('pocketwilds1')}catch(e){}S=fresh();window.claude?.hot?.snapshot?.(()=>S);try{history.replaceState(null,'',location.pathname)}catch(e){}if(B)endBattle();genderPick()}
+function newGame(){try{localStorage.removeItem('galewild_save')}catch(e){}S=fresh();window.claude?.hot?.snapshot?.(()=>S);try{history.replaceState(null,'',location.pathname)}catch(e){}if(B)endBattle();genderPick()}
 function genderPick(){mode='start';openPanel(head('Who are you?','Pick how your trainer looks.')+`<div class="gpick"><button data-g0="m"><img src="sprites/people/player_full.webp" alt=""><b>Boy</b></button><button data-g0="f"><img src="sprites/people/juno_full.webp" alt=""><b>Girl</b></button><button data-g0="n"><img src="sprites/people/felix_full.webp" alt=""><b>Neither</b></button></div>`);pn.querySelector('.x').style.display='none'}
 function beginGame(){if(S.map==='room'&&!S.started&&S.gender==='n'){S.x=2;S.y=3}closePanel();hideTitle();mode='walk';onEnter();status();setTimeout(()=>{mode='talk';talk(["...",S.gender==='n'?"You wake up in your dog bed in Linden Town. Today feels different.":"You wake up in your room in Linden Town. Today feels different.","(Walk with the arrow keys or the pad, or drag your finger on the screen. Walk into people to talk to them.)"]).then(()=>{mode='walk';hideMsg()})},400)}
 // ---------- title ----------
@@ -2203,12 +2211,12 @@ function steer(d){if(!d){held=null;return}if(held&&held[0]===d[0]&&held[1]===d[1
 // full screen
 const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
 const FSL=on=>on?'✕ Exit full screen':'⛶ Go full screen';
-function setFS(on){document.documentElement.classList.toggle('fs',on);const fb=$('fsSet');if(fb)fb.textContent=FSL(on);try{localStorage.setItem('pw_fs',on?1:0)}catch(_){}scrollTo(0,0)}
+function setFS(on){document.documentElement.classList.toggle('fs',on);const fb=$('fsSet');if(fb)fb.textContent=FSL(on);try{localStorage.setItem('galewild_fs',on?1:0)}catch(_){}scrollTo(0,0)}
 $('pn').addEventListener('click',async e=>{if(!e.target.closest('#fsSet'))return;e.stopPropagation();sfx('click');const on=!document.documentElement.classList.contains('fs');const de=document.documentElement;
- if(on){try{if(de.requestFullscreen)await de.requestFullscreen({navigationUI:'hide'});else if(de.webkitRequestFullscreen)de.webkitRequestFullscreen()}catch(_){}setFS(true);const ios=/iPhone|iPod/.test(navigator.userAgent),standalone=navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches;if(ios&&!standalone&&!localStorage.getItem('pw_a2hs')){try{localStorage.setItem('pw_a2hs',1)}catch(_){}openPanel(head('Play in true full screen','iPhones only allow real full screen for apps on the Home Screen.')+'<p>In Safari, tap the <b>Share</b> button, then <b>Add to Home Screen</b>. Open Galewild from the new icon and it fills the whole screen.</p><p style="color:var(--mute)">Sign in to your account first so your save follows you into the Home Screen app.</p>')}}
+ if(on){try{if(de.requestFullscreen)await de.requestFullscreen({navigationUI:'hide'});else if(de.webkitRequestFullscreen)de.webkitRequestFullscreen()}catch(_){}setFS(true);const ios=/iPhone|iPod/.test(navigator.userAgent),standalone=navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches;if(ios&&!standalone&&!localStorage.getItem('galewild_a2hs')){try{localStorage.setItem('galewild_a2hs',1)}catch(_){}openPanel(head('Play in true full screen','iPhones only allow real full screen for apps on the Home Screen.')+'<p>In Safari, tap the <b>Share</b> button, then <b>Add to Home Screen</b>. Open Galewild from the new icon and it fills the whole screen.</p><p style="color:var(--mute)">Sign in to your account first so your save follows you into the Home Screen app.</p>')}}
  else{try{if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(_){}setFS(false)}});
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!fsEl()&&document.documentElement.classList.contains('fs')&&!window.__fsKeep)setFS(false)}));
-try{if(localStorage.getItem('pw_fs')==='1'){window.__fsKeep=1;setFS(true)}}catch(_){}if(navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches){window.__fsKeep=1;setFS(true)}
+try{if(localStorage.getItem('galewild_fs')==='1'){window.__fsKeep=1;setFS(true)}}catch(_){}if(navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches){window.__fsKeep=1;setFS(true)}
 document.addEventListener('touchmove',e=>{if(document.documentElement.classList.contains('fs')&&!e.target.closest('#pn'))e.preventDefault()},{passive:false});
 document.addEventListener('contextmenu',e=>{if(e.target.closest('.game')&&!e.target.closest('input,textarea'))e.preventDefault()});
 const KEYS={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
@@ -2238,7 +2246,7 @@ function migrate(o){if(!o||!o.party)return o;o.cnt=o.cnt||{};if(o.flags&&o.flags
  if(!WORLD[o.map]){o.map='town';o.x=11;o.y=9}
  [...o.party,...(o.box||[])].forEach(m=>{if(!m.iv)rollTraits(m,rng(hash('pw'+m.uid+'-'+m.sid)));const mx=stats(m).hp;if(m.hp>mx)m.hp=mx});o.v=5;return o}
 function start(d){
- let saved=null;try{saved=JSON.parse(localStorage.getItem('pocketwilds2'))||JSON.parse(localStorage.getItem('pocketwilds1'))}catch(e){}
+ let saved=null;try{saved=JSON.parse(localStorage.getItem('galewild_save'))}catch(e){}
  S=(d&&d.party)?migrate(d):(saved&&saved.party?migrate(saved):fresh());
  window.claude?.hot?.snapshot?.(()=>S);
  status();showTitle();playMusic('title');CM=M();render(0);
@@ -2307,7 +2315,7 @@ const LOCALDEV=['localhost','127.0.0.1'].includes(location.hostname);
  // no error, but nothing moves: a battle turn that has shown the same thing for a whole minute
  let last='',same=0;setInterval(()=>{if(document.hidden||!B||!B.busy||pn.style.display==='block'){same=0;return}const t=msg.textContent+B.foe?.hp+B.me?.hp;same=t===last?same+1:0;last=t;if(same===6){report('battle stopped at: '+msg.textContent.slice(0,80));free()}},10000);
 })();
-function enableDebug(){if(window.__pw)return;window.__pw={get S(){return S},get mode(){return mode},WORLD,
+function enableDebug(){if(window.__gale)return;window.__gale={get S(){return S},get mode(){return mode},WORLD,
  blocked(m,x,y){if(x<0||y<0||x>=m.w||y>=m.h)return true;if(SOLID.includes(gc(m,x,y)))return true;if(m.bld.some(b=>x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h))return true;if(m.ents.some(e=>(!e.show||e.show())&&e.x===x&&e.y===y))return true;if(m.talkAt[x+','+y])return true;return false},
  path(tx,ty,avoidGrass){const m=M(),q=[[S.x,S.y]],prev={},key=(x,y)=>x+','+y;prev[key(S.x,S.y)]=null;while(q.length){const[x,y]=q.shift();if(x===tx&&y===ty){const out=[];let k=key(x,y);while(prev[k]){const[px,py]=prev[k].split(',').map(Number);const[cx,cy]=k.split(',').map(Number);out.unshift([cx-px,cy-py]);k=prev[k]}return out}for(const[dx,dy]of[[0,-1],[1,0],[0,1],[-1,0]]){const nx=x+dx,ny=y+dy,k=key(nx,ny);if(k in prev)continue;if(!(nx===tx&&ny===ty)&&(this.blocked(m,nx,ny)||(avoidGrass&&gc(m,nx,ny)==='g')||m.warps[k]))continue;prev[k]=key(x,y);q.push([nx,ny])}}return null},
  step(d){tryMove(d)},tele(m,x,y){S.map=m;S.x=x;S.y=y;onEnter()},give(o){Object.assign(S,o);status()},ev(c){return eval(c)}}}
