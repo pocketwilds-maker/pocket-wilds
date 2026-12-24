@@ -167,3 +167,6 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 ## Roblox menus
 - Party cards, Codex, Trainer Card, player Info, Mystery Gift, rename and first partner live in `ReplicatedStorage.Galewild.MenusUI`; all menus use `UIX.shell` (slate frame, coloured bar, white cards).
 - In Studio: `PlayerGui.GalewildMenus:Invoke("openCodex", view)` opens a menu by name for testing.
+
+## Website only (decided)
+- Dialogue faces stay on the website. Do not add them to Roblox: the Roblox audience is 17+ and they would not look right there.
