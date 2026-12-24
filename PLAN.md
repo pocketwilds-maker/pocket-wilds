@@ -141,7 +141,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - The world reacts when one appears. Catch both halves: Codex story page and a title. All four pairs: radiant Aurorath.
 - Apex Capsules: never sold for in-game money. Earned by first League win and Codex rewards. Robux on Roblox only.
 - The website never sells anything that helps you win.
-- Proposed, not agreed yet: nature change $100,000 after the storm; League full pay once a day then 25%; lower rematch pay; losing costs 10% (max $5,000) in both games.
+- DONE Dec 24 (both games): Chimekeeper Odell in Galecrest changes a temperament for $100,000 after the storm; each Elite pays in full once a day then 25%; Warden rematches pay x12 (first win x20); losing costs 10%, max $5,000; held bands/feather $2,500, Kindle Stone $2,000 (sell values unchanged).
 
 - Roblox differs on purpose: there the legendaries (event and hidden three) are found in the tall grass of that trail; on the website they stand on the map like Vaelshade, with a story scene first.
 - Roblox Summit League (Dec 23): floating islands above Galecrest, reached by the wind column (LeagueBuild makes them, League runs it). Same Elites, teams and rewards as the website. On Roblox the crown/Champion title now means beating the League, not Vex.
