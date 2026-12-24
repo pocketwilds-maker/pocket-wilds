@@ -15,7 +15,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 8. Never touch players' saves in Supabase, his real Roblox save, or his passwords / keys / tokens. This file is public: no private details in it.
 
 ### Where things stand
-- Roblox published: version 147 (Dec 24: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Nothing is waiting to be published. Always ask Carlos before publishing.
+- Roblox published: version 147 (Dec 24: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Saved but NOT published: version 151 (phone layouts, and the fix for the Mystery Gift button, which is broken in 147). Always ask Carlos before publishing.
 - Tested Dec 24 in one window with a pretend player: trade / battle on-off switches (block requests, survive a rejoin), the picker, 60 more battles. The crashed test's scripts and attributes are gone; no Roblox script uses the old name.
 - Pretend player asks you through the real request code: `ServerStorage.GalewildDuel:Invoke("request", player, "50" | "100" | "real" | "trade")` (set `GalewildTestSave` and `GalewildTestGroup` on Workspace first; clear both before saving).
 - Still to test on Roblox: trading and battling between two real people on their own devices, and on a real phone (checked on Studio's iPhone preview Dec 24).
@@ -214,3 +214,8 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Carlos: cheaper than the pass, even if people gift their own second account. Prices: 2x XP 239, 2x Money 199, Extra Boxes 119, Skyway Anywhere 119, VIP 319 (about 20% off). Each gift is its own developer product (`gift` in `ShopInfo`). Passes can never be traded.
 - Robux Shop > Gift > pick a player in the server (`GiftUI`). The gift is written into its own DataStore `GalewildGifts_v1` (key `g_<userId>`), so it lasts through New Game and works if the friend leaves first. `Shop.Join` gives a pass if Roblox says they own it OR it was gifted.
 - If the friend already got the pass, the gift is kept (`p.shop.gifts`) and the button says "Gift (1)" instead of a price. Tests: `ServerStorage.GalewildGift` in Studio.
+
+## Phones (Dec 24, 2026; Carlos: "make sure absolutely everything fits on mobile devices")
+- Website: `python3 tools/phone_check.py` opens every screen on seven phone sizes. Run it after changing a screen. The small-screen styles are the last block of CSS in index.html. In a battle or while walking, every button has to be on screen without scrolling.
+- Roblox: `UIX.small()` = a phone-sized screen, `UIX.onSize(fn)` = lay something out now and again when the size changes. Never read the screen size only once while the script starts: it isn't known yet. Checked in Studio's preview on iPhone 7 (narrowest) and Galaxy S22 (shortest).
+- Every `UIX.something` name is shared by all the Roblox menu files. Search for a name before using it: the pass-gifting window once took `UIX.openGift` from Mystery Gift (it is `UIX.openPassGift` now).
