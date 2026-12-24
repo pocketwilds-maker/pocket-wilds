@@ -221,6 +221,6 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Every `UIX.something` name is shared by all the Roblox menu files. Search for a name before using it: the pass-gifting window once took `UIX.openGift` from Mystery Gift (it is `UIX.openPassGift` now).
 
 ## Name colors in the Roblox player list (Dec 24, 2026)
-- Carlos: everyone's name is white; any other color comes from a role in the Roblox group (not Discord). `ServerScriptService.Galewild.NameColors` has the list: Owner sage green, Admin orange, Manager purple, Moderator blue, Champion red. The highest one in that order is the color; VIP (gold) comes after them, then white. It checks on join and every 3 minutes.
+- Carlos: everyone's name is white; any other color comes from a role in the Roblox group (not Discord). `ServerScriptService.Galewild.NameColors` has the list: Owner sage green, Admin orange, Manager purple, Moderator blue, Champion red. The highest one in that order is the color; after them VIP (gold), then Kin Trainer (dark green: anybody in the group, automatic, whatever the base role is called), then white for people outside the group. It checks on join and every 3 minutes.
 - Champion: beat the Champion, send proof in the Discord, and Carlos or staff give the group role named exactly "Champion". He has to make that role in the group himself.
 - VIP is also gold in chat, with the [VIP] tag. Tests: `GalewildTestRoles` on Workspace ("Champion,Admin" or "none").
