@@ -15,11 +15,11 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 8. Never touch players' saves in Supabase, his real Roblox save, or his passwords / keys / tokens. This file is public: no private details in it.
 
 ### Where things stand
-- Roblox published: version 131 (trading + player battles). Saved but NOT published (Carlos is looking at pictures first): restyled menus; BATTLE asks Fair Battle or Real Levels, then Level 50 or Level 100; Warden rematches with Hard Mode.
+- Roblox published: version 138 (restyled menus, Fair Battle picker, Warden rematches + Hard Mode). Saved but NOT published: Move Tutors and the Quests menu (waiting for his yes).
 - Tested Dec 24 in one window with a pretend player: trade / battle on-off switches (block requests, survive a rejoin), the picker, 60 more battles. The crashed test's scripts and attributes are gone; no Roblox script uses the old name.
 - Pretend player asks you through the real request code: `ServerStorage.GalewildDuel:Invoke("request", player, "50" | "100" | "real" | "trade")` (set `GalewildTestSave` and `GalewildTestGroup` on Workspace first; clear both before saving).
 - Still to test on Roblox: trading and battling between two real people on their own devices, and the menus on a phone.
-- Next for Roblox, agreed order: Warden rematches (built Dec 24), Move Tutors, Quest menu without the journal.
+- Warden rematches, Move Tutors and the Quests menu are all built (Dec 24). Next is his pick: achievements, pass gifting, daycare/eggs, weather, Juno tag battle.
 
 ## Session 1 – Characters & story (DONE Dec 19: looks, portraits, Juno scenes + journal + Lucky Charm + rematch, shoes, bike from Rico, dev menu at ?dev. Not done: Juno 2v2 → session 3 double battles)
 - Unique look for every NPC (no cap clones). Player = Carlos look (curly dark hair w/ fade, tan skin, navy hoodie, no beard). Juno = girlfriend look (long wavy red hair, fair rosy skin, black top). Already in game.
@@ -196,3 +196,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Hard Mode: copies at Lv 100, six Wildkin, no items, losing costs nothing; the Warden is `Duel.Think`. $5,000 a win. First win against each Warden: their ace, radiant, Lv 50. Titles at 1 / 4 / 8 Wardens: Challenger, Storm Breaker, Grand Warden (player list, Trainer Card, Info; earned only, never sold). All eight: Apex Capsule + Nature Change.
 - Test: `GalewildDuel:Invoke("wardens", nil, 20)` plays every Hard Mode team; `"storm"` unlocks rematches on a throwaway save; `"weaken"` speeds up a win.
 - Studio must be on screen (not minimized) while testing, or the game does not draw and prompts do not work.
+
+## Move Tutors and Quests on Roblox (Dec 24, 2026)
+- Move Tutor: beside every Rest Center door except Linden Town, across from the Skyway Guide (`WB.PlaceSkyway`). Same four moves per town and same prices as the website ($300 x town number). `handlers.tutor` / `req.tutor` in Main, `Rules.canTeach`, screen `UIX.openTutor` in MenusUI.
+- Quests: first button in the side menu. Goals are the website's, in order (STEPS in MenusUI); later steps show ???. After the storm it also shows rematches left today and Hard Mode wins. A "New goal" message shows when the goal changes. No journal.
