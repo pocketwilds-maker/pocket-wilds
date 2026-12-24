@@ -15,11 +15,11 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 8. Never touch players' saves in Supabase, his real Roblox save, or his passwords / keys / tokens. This file is public: no private details in it.
 
 ### Where things stand
-- Roblox published: version 138 (restyled menus, Fair Battle picker, Warden rematches + Hard Mode). Saved but NOT published: Move Tutors and the Quests menu (waiting for his yes).
+- Roblox published: version 139 (menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests). Saved but NOT published: version 142 (phone fixes: thumbstick no longer covers pop-up windows or the side menu; side menu stays below Roblox's top buttons).
 - Tested Dec 24 in one window with a pretend player: trade / battle on-off switches (block requests, survive a rejoin), the picker, 60 more battles. The crashed test's scripts and attributes are gone; no Roblox script uses the old name.
 - Pretend player asks you through the real request code: `ServerStorage.GalewildDuel:Invoke("request", player, "50" | "100" | "real" | "trade")` (set `GalewildTestSave` and `GalewildTestGroup` on Workspace first; clear both before saving).
-- Still to test on Roblox: trading and battling between two real people on their own devices, and the menus on a phone.
-- Warden rematches, Move Tutors and the Quests menu are all built (Dec 24). Next is his pick: achievements, pass gifting, daycare/eggs, weather, Juno tag battle.
+- Still to test on Roblox: trading and battling between two real people on their own devices, and on a real phone (checked on Studio's iPhone preview Dec 24).
+- Next for Roblox, his picks: move variety (every Wildkin ends up with the same 90 / 90 / 110+ power moves because `learnset()` uses one template for all types; Move Tutors hand out 90s too), then gifting passes.
 
 ## Session 1 – Characters & story (DONE Dec 19: looks, portraits, Juno scenes + journal + Lucky Charm + rematch, shoes, bike from Rico, dev menu at ?dev. Not done: Juno 2v2 → session 3 double battles)
 - Unique look for every NPC (no cap clones). Player = Carlos look (curly dark hair w/ fade, tan skin, navy hoodie, no beard). Juno = girlfriend look (long wavy red hair, fair rosy skin, black top). Already in game.
