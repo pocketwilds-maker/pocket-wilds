@@ -151,3 +151,8 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - **Live website:** errors players hit go to `report_bug()` in Supabase (table `bug_reports`); the Discord bot posts each new kind in #bug-reports. A battle that crashed is freed after a few seconds.
 - **Roblox:** `Watch` (always on: errors, broken saves, falling through the map, getting stuck) and `Doctor` (full check on demand). Both are in the admin panel, tab "Bugs".
 - Rules that came out of it: a battle takes one turn at a time (set `B.busy` before the first `await`), check numbers from a Roblox client with `int()`, Flail hits every type.
+
+## Trading on Roblox (Dec 24, 2026)
+- Leaderboard > a name > TRADE / BATTLE / INFO. Server: `Trade`; screen: `TradeUI` (own file, the client script is near Roblox's 200,000 character limit). Wildkin only, up to 6 each way, gifts allowed. Needs the FrameDrop group and the Meadow Seal.
+- Any change to an offer cancels both Readys; every press carries the offer's version number.
+- Saves are locked to one server at a time (`_lock` in DataService), so nobody can duplicate Wildkin by hopping servers.
