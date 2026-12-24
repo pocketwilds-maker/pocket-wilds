@@ -15,11 +15,10 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 8. Never touch players' saves in Supabase, his real Roblox save, or his passwords / keys / tokens. This file is public: no private details in it.
 
 ### Where things stand
-- Roblox published: version 131 (trading + player battles). Saved but NOT published: version 133 (restyled menus, Lv 100 fair battles).
-- After 133, edited but never run, and maybe lost when the PC went offline: BATTLE asks Fair Battle or Real Levels, then Level 50 or Level 100 (`DuelUI`, `Duel`).
-- **Clean up in Studio before any publish** (left from the test that crashed): delete `ServerScriptService.ZZTwoPlayerTest` and `StarterPlayerScripts.ZZTwoPlayerClient`; clear the Workspace attributes `GalewildTestSave`, `GalewildTestPasses`, `GalewildTestGroup`, `ZZ`. The `GalewildTestGroup` check in `Main.canTrade` only works in Studio.
-- Still to test on Roblox: the trade / battle on-off switches (the code refuses requests when off, but it was never tested), the new picker, trading and battling between two real people on their own devices, menus on a phone.
-- Still to check: Roblox scripts for the old name.
+- Roblox published: version 131 (trading + player battles). Saved but NOT published: version 135 (restyled menus; BATTLE asks Fair Battle or Real Levels, then Level 50 or Level 100).
+- Tested Dec 24 in one window with a pretend player: trade / battle on-off switches (block requests, survive a rejoin), the picker, 60 more battles. The crashed test's scripts and attributes are gone; no Roblox script uses the old name.
+- Pretend player asks you through the real request code: `ServerStorage.GalewildDuel:Invoke("request", player, "50" | "100" | "real" | "trade")` (set `GalewildTestSave` and `GalewildTestGroup` on Workspace first; clear both before saving).
+- Still to test on Roblox: trading and battling between two real people on their own devices, and the menus on a phone.
 - Suggested next for Roblox, waiting on his OK: Warden rematches (once a day after the storm), Move Tutors, Quest menu without the journal; optional Hard Mode rematch (all Lv 100, no items, earns a title, never sold).
 
 ## Session 1 – Characters & story (DONE Dec 19: looks, portraits, Juno scenes + journal + Lucky Charm + rematch, shoes, bike from Rico, dev menu at ?dev. Not done: Juno 2v2 → session 3 double battles)
