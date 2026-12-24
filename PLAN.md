@@ -156,3 +156,10 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Leaderboard > a name > TRADE / BATTLE / INFO. Server: `Trade`; screen: `TradeUI` (own file, the client script is near Roblox's 200,000 character limit). Wildkin only, up to 6 each way, gifts allowed. Needs the FrameDrop group and the Meadow Seal.
 - Any change to an offer cancels both Readys; every press carries the offer's version number.
 - Saves are locked to one server at a time (`_lock` in DataService), so nobody can duplicate Wildkin by hopping servers.
+
+## Player battles on Roblox
+- Leaderboard > a name > BATTLE > "Everyone at Lv 50" or "Real levels". The other player sees which before accepting.
+- Server: `ServerScriptService.Galewild.Duel` (uses `BS.Core` from BattleService). Windows and clock: `ReplicatedStorage.Galewild.DuelUI`.
+- Both teams are healed copies: no XP, money, items or HP changes on real Wildkin. Wins are kept in `p.duel.w/l` and shown on the Info card.
+- 45 seconds a turn; the third missed turn in a row loses. No bag items. Leaving or giving up loses.
+- Test in Studio (server, during play): `ServerStorage.GalewildDuel:Invoke("many", nil, 400)` plays 400 whole battles; `"start", player, "50"` starts one against a pretend player.
