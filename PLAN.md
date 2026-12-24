@@ -15,7 +15,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 8. Never touch players' saves in Supabase, his real Roblox save, or his passwords / keys / tokens. This file is public: no private details in it.
 
 ### Where things stand
-- Roblox published: version 142 (menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes). Saved but NOT published: the new moves + balance pass (see "Moves v3") and gifting passes (see "Gifting passes"). Ask Carlos before publishing.
+- Roblox published: version 147 (Dec 24: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Nothing is waiting to be published. Always ask Carlos before publishing.
 - Tested Dec 24 in one window with a pretend player: trade / battle on-off switches (block requests, survive a rejoin), the picker, 60 more battles. The crashed test's scripts and attributes are gone; no Roblox script uses the old name.
 - Pretend player asks you through the real request code: `ServerStorage.GalewildDuel:Invoke("request", player, "50" | "100" | "real" | "trade")` (set `GalewildTestSave` and `GalewildTestGroup` on Workspace first; clear both before saving).
 - Still to test on Roblox: trading and battling between two real people on their own devices, and on a real phone (checked on Studio's iPhone preview Dec 24).
@@ -207,10 +207,10 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - New effects: `hits` 2-5 times (average 3), `crit` 33%, `low` x1.8 at a third of HP or less, `prey` x1.5 on a target with a status, `fresh` x1.5 on a target at full HP. Foes heal when under 40% HP.
 - `fixMoves(m)` (Roblox: `Rules.fixMoves`, run in `DataService.Load`) swaps moves a Wildkin can't have. Running it again changes nothing. Moves taught by a tutor stay.
 - Roblox has the same ids, learnsets and tutor lists in `ReplicatedStorage.Galewild.Data` (`D.Moves`, `D.Species[i].learn`, `D.Tutors`). Change both games together.
-- Balance rules (Carlos: "everything balanced from the moves, to the power, to the accuracy"). Keep new moves inside them: 40 = weak, 100% / 30 PP. 65 = normal, 95-100% / 20 PP. 70 = has a trick (crit, fresh). 90-95 = strong, 90% / 10 PP. 100-120 = one per line at most, 80-90% / 5 PP.
+- Balance rules (Carlos: "everything balanced from the moves, to the power, to the accuracy"). Keep new moves inside them: 40 = weak, 100% / 30 PP. 65 = normal, 95-100% / 20 PP. 70 = has a trick (crit, fresh). 90-95 = strong, 90% / 10 PP. 100-120 = one per line at most, 80-90% / 5 PP. Apexwyrm winning as much as the top legendaries is fine with him ("it's earned at Lv 55").
 - First forms never learn a move above 70 power, middle forms never above 80 (`capOf`, Roblox `Rules.cap`), so staying unevolved is no shortcut. What they missed is taught when they evolve. Tutors teach nothing above 70, and a 70 needs a Lv 20 Wildkin.
 
 ## Gifting passes on Roblox (Dec 24, 2026)
 - Carlos: cheaper than the pass, even if people gift their own second account. Prices: 2x XP 239, 2x Money 199, Extra Boxes 119, Skyway Anywhere 119, VIP 319 (about 20% off). Each gift is its own developer product (`gift` in `ShopInfo`). Passes can never be traded.
 - Robux Shop > Gift > pick a player in the server (`GiftUI`). The gift is written into its own DataStore `GalewildGifts_v1` (key `g_<userId>`), so it lasts through New Game and works if the friend leaves first. `Shop.Join` gives a pass if Roblox says they own it OR it was gifted.
-- If the friend already got the pass, the gift is kept (`p.shop.gifts`) and the button says "Send gift". Tests: `ServerStorage.GalewildGift` in Studio.
+- If the friend already got the pass, the gift is kept (`p.shop.gifts`) and the button says "Gift (1)" instead of a price. Tests: `ServerStorage.GalewildGift` in Studio.
