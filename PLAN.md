@@ -144,3 +144,4 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Proposed, not agreed yet: nature change $100,000 after the storm; League full pay once a day then 25%; lower rematch pay; losing costs 10% (max $5,000) in both games.
 
 - Roblox differs on purpose: there the legendaries (event and hidden three) are found in the tall grass of that trail; on the website they stand on the map like Vaelshade, with a story scene first.
+- Roblox Summit League (Dec 23): floating islands above Galecrest, reached by the wind column (LeagueBuild makes them, League runs it). Same Elites, teams and rewards as the website. On Roblox the crown/Champion title now means beating the League, not Vex.
