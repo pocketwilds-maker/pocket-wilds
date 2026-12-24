@@ -129,7 +129,9 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - tools/portraits.py makes everything: python3 tools/portraits.py sprites/people
 - MOODS table in index.html maps the start of a story line to a face. If a line's wording changes, update its entry or it falls back to the normal face.
 
-## Legendaries plan (agreed with Carlos, Dec 23, 2026; not built yet)
+## Legendaries (agreed with Carlos, Dec 23, 2026; live on the website)
+- Code: search index.html for lgSlot. Ids 102-107. Originals from Carlos in sprites/src, made into sprites by tools/legend_sprites.py. lgSlot, the Roblox Legends module and the Discord bot must use the same sum.
+- Each can be caught once from the event; after that it lets you pass unless that spawn is radiant (about 1 in 48 spawns).
 - Every legendary is half of a pair of forces. No plain sun/moon, no time/space (another game's ideas).
   - Calm Vaelstrix / Storm Vaelshade. Waking Solvane (Fire/Psychic stag) / Dreaming Noctelle (Ghost/Flying owl).
   - Growth Eldermoss (Grass/Ground bison with a hill on its back) / Memory Fathomere (Water/Ghost whale). Stillness Rimeholm (Ice/Steel glacier with a gate) / Motion Galvarn (Electric/Steel beetle, coil horn).
