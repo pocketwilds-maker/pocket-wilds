@@ -15,7 +15,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 8. Never touch players' saves in Supabase, his real Roblox save, or his passwords / keys / tokens. This file is public: no private details in it.
 
 ### Where things stand
-- Roblox published: version 178 (Dec 24: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. Nothing is waiting to be published. Always ask Carlos before publishing.
+- Roblox published: version 180 (Dec 24: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. Nothing is waiting to be published. Always ask Carlos before publishing.
 - Tested Dec 24 in one window with a pretend player: trade / battle on-off switches (block requests, survive a rejoin), the picker, 60 more battles. The crashed test's scripts and attributes are gone; no Roblox script uses the old name.
 - Pretend player asks you through the real request code: `ServerStorage.GalewildDuel:Invoke("request", player, "50" | "100" | "real" | "trade")` (set `GalewildTestSave` and `GalewildTestGroup` on Workspace first; clear both before saving).
 - Still to test on Roblox: trading and battling between two real people on their own devices, and on a real phone (checked on Studio's iPhone preview Dec 24).
@@ -264,3 +264,11 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Website bug from #bug-reports (reading 'started' in syncOnSignIn): the sign-in answer could arrive before the sprite sheet had loaded, so the save (S) didn't exist yet. syncOnSignIn now waits for S. Tested old vs new with slow pictures, with and without a cloud save.
 - FrameDrop Interactive: new description, Discord link, "Champion" role (red). Clicker Fanatics' name no longer has [UPDATE!!].
 - Galewild was moved into the group on Dec 25, 2026 and set back to public (16+). Checked after: test save, all 16 songs, sprite sheets, passes and products. It can't move again for 30 days, and Robux from it now goes to the group's funds. New uploads for the game should be made under the group (creator groupId 1017532520) or granted to the game.
+
+## Roblox badges + daily reward (Dec 25, 2026: published, version 180)
+- ServerScriptService.Galewild.Badges: save flag -> badge id. Checks 4 s after a Seal or the League, and every 20 s, so old saves get theirs on the next join. In Studio it only prints. Legend Catcher = flag lgc (set when a legendary is caught; old saves: any legendary in the Codex, once).
+- Made: Meadow, Lakeshore, Ridge, Hollow, Summit. Still to make (5 free a day): Cinder, Frost, Mire, League Champion, Legend Catcher. Their ids are 0 in IDS until then. Pictures: sprites/seals (upscaled to 512) and sprites/badges.
+- Daily (server) + Shared.DailyUI: 7 rewards in a row, then again. Missing a day doesn't reset it. Changes at midnight UTC like the rematches. Needs a first Wildkin. Opens by itself once when there is one to claim; also menu > Daily. Kept through New Game (p.daily).
+- UIX.calm() (in DailyUI) = no battle, talk, menu or window open. GroupUI uses it too.
+- Roblox only: the website has Mittens' daily gift.
+- Team Create turned itself off when the game moved to the group, so save after every change.
