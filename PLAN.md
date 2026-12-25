@@ -15,7 +15,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 8. Never touch players' saves in Supabase, his real Roblox save, or his passwords / keys / tokens. This file is public: no private details in it.
 
 ### Where things stand
-- Roblox published: version 159 (Dec 24: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. Nothing is waiting to be published. Always ask Carlos before publishing.
+- Roblox published: version 167 (Dec 24: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. Nothing is waiting to be published. Always ask Carlos before publishing.
 - Tested Dec 24 in one window with a pretend player: trade / battle on-off switches (block requests, survive a rejoin), the picker, 60 more battles. The crashed test's scripts and attributes are gone; no Roblox script uses the old name.
 - Pretend player asks you through the real request code: `ServerStorage.GalewildDuel:Invoke("request", player, "50" | "100" | "real" | "trade")` (set `GalewildTestSave` and `GalewildTestGroup` on Workspace first; clear both before saving).
 - Still to test on Roblox: trading and battling between two real people on their own devices, and on a real phone (checked on Studio's iPhone preview Dec 24).
@@ -225,7 +225,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Champion: beat the Champion, send proof in the Discord, and Carlos or staff give the group role named exactly "Champion". He has to make that role in the group himself.
 - VIP is also gold in chat, with the [VIP] tag. Tests: `GalewildTestRoles` on Workspace ("Champion,Admin" or "none").
 
-## Release check on Roblox (Dec 24, 2026; saved as version 167, not published yet)
+## Release check on Roblox (Dec 24, 2026; published as version 167, still private)
 - Played start to Champion through the real map and battles: Juno, all 8 Wardens, Vex x2, the three peak legends, the League. No errors. Not played one by one: about half the trail trainers, the Hall trainers, Juno at Galecrest.
 - Bike: new model `ServerStorage.GalewildAssets.Bike` + shared module `Bike` (Fit / Attach / Animate). Wheels, pedals, steering and the rider's hands and feet are done on each player's own game. Works with old (Motor6D) and new (AnimationConstraint) avatar joints.
 - Intro uses the lab's Prof. Linden (`ReplicatedStorage.GalewildIntro.Linden`). If his look changes, copy him there again.
