@@ -1532,7 +1532,7 @@ async function cloudPush(){if(!sb||!user||!S.started)return;clearTimeout(cloudT)
 function applySave(n){S=n;save(false);window.claude?.hot?.snapshot?.(()=>S);if(B)endBattle();hideTitle();mode='walk';closePanel();onEnter()}
 const sumOf=o=>{const l=o.party&&o.party[0];return`${esc(o.name||'Trainer')}, ${l?esc(SP[l.sid].name)+' Lv'+l.lvl:'no team'}, codex ${Object.keys(o.caught||{}).length}/${SP.length}`};
 let pendingCloud=null;
-async function syncOnSignIn(){if(!sb||!user)return;try{if(location.hash.includes('access_token'))history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+async function syncOnSignIn(){if(!sb||!user)return;while(!S)await wait(100);/* the pictures can still be loading: wait for this device's save first */try{if(location.hash.includes('access_token'))history.replaceState(null,'',location.pathname+location.search)}catch(e){}
  const{data,error}=await sb.from('saves').select('data,updated_at').eq('user_id',user.id).maybeSingle();
  if(error){cloudErr=error.message;if(mode==='walk')say("Signed in, but the cloud save couldn't be reached. Your progress is still saved on this device.",4000);return}
  if(!data||!data.data||!data.data.party){cloudReady=true;if(S.started){await cloudPush();if(mode==='walk'&&!user.is_anonymous)say('Signed in! Your progress now saves to the cloud.',3000)}return}
