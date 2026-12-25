@@ -283,3 +283,9 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Roblox Doctor: also checks the Robux shop (prices, on sale, 2x XP, 2x Money, Extra Boxes, Apex, what New Game keeps), the daily reward and the badges. Tested by breaking five things on purpose. Watch checks shop counts and the daily reward in every save.
 - Roblox Watch now sends each new kind of bug to report_bug too ("[Roblox] ..."), so it reaches #bug-reports. No player names. Needs HttpEnabled (on). From Studio only with GalewildTestBugs on Workspace. Published in version 182.
 - Discord bot (version 21): says if a bug is from the website or Roblox, posts a green note when it's fixed and an orange one if it comes back. To mark a bug fixed: `update bug_reports set fixed_at = now(), fix_note = '...' where key = '...'`.
+
+## Move button + double battle start (Dec 25, 2026)
+- Website (live): the Walk / Run / Bike button can be tapped and clicked (it was drawn but ignored presses), bigger on touch screens. Still hidden until the Running Shoes.
+- Website (live): a trainer's battle can't start twice (`calling` in interact, `if(B)return` in startBattle / startDouble), and a double tap on "Choose your next Wildkin!" sends in one Wildkin (sendIn locks the buttons).
+- Bug finder: `panels` checks that buttons on screen can really be pressed; `signin` tries 18 ways to sign in.
+- Roblox (saved as version 183, NOT published): the phone move button is hidden until the Running Shoes or bike. Its battles already refuse a second start.
