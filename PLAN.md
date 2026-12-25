@@ -263,4 +263,4 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 ## Group cleanup + sign-in bug (Dec 25, 2026)
 - Website bug from #bug-reports (reading 'started' in syncOnSignIn): the sign-in answer could arrive before the sprite sheet had loaded, so the save (S) didn't exist yet. syncOnSignIn now waits for S. Tested old vs new with slow pictures, with and without a cloud save.
 - FrameDrop Interactive: new description, Discord link, "Champion" role (red). Clicker Fanatics' name no longer has [UPDATE!!].
-- Waiting on Carlos: moving Galewild into the group (Roblox asks for his passkey). After it: release the game to the public again (16+), check the songs still play. The game itself already has permission for every song.
+- Galewild was moved into the group on Dec 25, 2026 and set back to public (16+). Checked after: test save, all 16 songs, sprite sheets, passes and products. It can't move again for 30 days, and Robux from it now goes to the group's funds. New uploads for the game should be made under the group (creator groupId 1017532520) or granted to the game.
