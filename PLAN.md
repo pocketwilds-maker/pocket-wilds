@@ -289,3 +289,5 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Website (live): a trainer's battle can't start twice (`calling` in interact, `if(B)return` in startBattle / startDouble), and a double tap on "Choose your next Wildkin!" sends in one Wildkin (sendIn locks the buttons).
 - Bug finder: `panels` checks that buttons on screen can really be pressed; `signin` tries 18 ways to sign in.
 - Roblox (published, version 183): the phone move button is hidden until the Running Shoes or bike. Its battles already refuse a second start.
+
+- Dec 25, 2026: Wildkin #66 (sid 65) renamed Flitlet -> Skypip (too close to Fliffet, #28). Website and Discord bot live, Roblox saved, publish pending.
