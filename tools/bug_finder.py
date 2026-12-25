@@ -141,6 +141,10 @@ async def one(pw, port, part, seed, i, found, notes):
     await pg.goto(f'http://127.0.0.1:{port}/?debug', wait_until='domcontentloaded')
     await pg.wait_for_function('window.__gale', timeout=20000); await pg.wait_for_timeout(500)
     await pg.evaluate('c=>{window.__gale.ev(c)}', GAME)
+    if part == 'panels':  # can every button on the walking screen really be pressed? (not covered, not see-through to touches)
+        dead = await pg.evaluate("""()=>{const g=window.__gale;g.ev('TT.reset();TT.team(3,20);S.map="town";S.x=11;S.y=9;onEnter();status();updMove()');
+          return [...document.querySelectorAll('#scr button,#pad button,.pad button')].filter(b=>b.offsetParent&&!b.closest('#pn')&&getComputedStyle(b).opacity!=='0').filter(b=>{b.scrollIntoView({block:'nearest'});const r=b.getBoundingClientRect(),e=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !(e&&(e===b||b.contains(e)))}).map(b=>b.id||b.textContent)}""")
+        found += [f"button: {x} can't be pressed" for x in dead]
     code = JS[part].replace('__MS__', str({'battles': 75000, 'walk': 60000}.get(part, 0))).replace('__PART__', str(i))
     try:
         r = await asyncio.wait_for(pg.evaluate('c=>window.__gale.ev("("+c+")")()', code), 420)

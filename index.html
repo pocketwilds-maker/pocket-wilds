@@ -63,8 +63,8 @@ html.rmo *,html.rmo *::before,html.rmo *::after{animation:none!important;transit
 .gpick img{height:96px;width:auto}
 #svt{position:absolute;right:2.4%;bottom:3%;padding:.4cqh 1.8cqw;border-radius:999px;color:#bff5d2;font-size:clamp(10px,2.2cqw,13px);opacity:0;transition:opacity .4s;z-index:4;pointer-events:none}#svt.on{opacity:1}
 #msg .pt{float:left;width:clamp(44px,11cqw,76px);height:auto;aspect-ratio:16/11;image-rendering:pixelated;margin:0 2.4cqw .4cqh 0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px}
-#scr.cut #map{filter:brightness(.6) saturate(.85);transition:filter .4s}#scr.cut .hud,#scr.cut #mv{opacity:0}
-#mv{position:absolute;left:2.4%;top:12.5%;padding:.5cqh 2cqw;border-radius:999px;color:#fff;font:600 clamp(11px,2.6cqw,15px)/1.3 inherit;border:1px solid rgba(255,255,255,.18);cursor:pointer;z-index:4;display:none}#mv.on{display:block}#scr:not([data-m=walk]) #mv{display:none}
+#scr.cut #map{filter:brightness(.6) saturate(.85);transition:filter .4s}#scr.cut .hud,#scr.cut #mv{opacity:0}#scr.cut #mv{pointer-events:none}
+#mv{position:absolute;left:2.4%;top:12.5%;padding:.5cqh 2cqw;border-radius:999px;color:#fff;font:600 clamp(11px,2.6cqw,15px)/1.3 inherit;border:1px solid rgba(255,255,255,.18);cursor:pointer;z-index:4;display:none;pointer-events:auto;touch-action:manipulation}#mv.on{display:block}@media (pointer:coarse){#mv{min-height:40px;min-width:72px;padding:6px 16px;font-size:15px}}#scr:not([data-m=walk]) #mv{display:none}
 #msg.wait::after{content:'';position:absolute;right:2.4cqw;bottom:1.8cqh;border:6px solid transparent;border-top:8px solid var(--gold);animation:blink .8s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
 #bt{position:absolute;inset:0;display:none;z-index:3}
@@ -2366,7 +2366,7 @@ addEventListener('keydown',e=>{const tg=e.target.tagName;if(tg==='INPUT'||tg==='
  if(mode==='walk'&&pn.style.display!=='block'){const k=e.key.toLowerCase();if(k==='t')teamPanel(false);if(k==='c')dexPanel();if(k==='b')bagPanel();if(k==='q')questPanel();if(k==='o')settingsPanel();if(k==='m')mapPanel()}});
 addEventListener('keyup',e=>{const id=kid(e);if(id){dirKeys=dirKeys.filter(k=>k!==id);held=(mode==='walk'&&pn.style.display!=='block')?topDir():null};if(e.key==='Shift')shiftHeld=false});
 addEventListener('keydown',e=>{if(e.key==='Shift')shiftHeld=true;if((e.key==='x'||e.key==='X')&&mode==='walk'&&pn.style.display!=='block'&&!/INPUT|TEXTAREA/.test(e.target.tagName))cycleMove()});
-$('mv').addEventListener('click',e=>{e.stopPropagation();cycleMove()});
+$('mv').addEventListener('click',e=>{e.stopPropagation();e.currentTarget.blur();cycleMove()});
 addEventListener('blur',()=>{held=null;dirKeys=[]});
 const gated=f=>()=>{if(mode!=='walk'&&mode!=='battle')return;sfx('click');f()};
 $('bTeam').onclick=gated(()=>teamPanel(mode==='battle'));$('bDex').onclick=gated(dexPanel);$('bBag').onclick=gated(bagPanel);$('bQuest').onclick=gated(questPanel);$('bSet').onclick=()=>{sfx('click');settingsPanel()};
