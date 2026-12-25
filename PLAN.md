@@ -231,3 +231,9 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Intro uses the lab's Prof. Linden (`ReplicatedStorage.GalewildIntro.Linden`). If his look changes, copy him there again.
 - Starter pick: Choose only marks a card, the button in the header makes it final.
 - Fixed: leaving before beating Juno the first time skipped the tutorial and its 5 capsules; one battle could teach the same move twice; ceiling lights could cover the camera.
+
+## Title, ranks, dialogue and evolution on Roblox (Dec 25, 2026; saved as version 171)
+- Title logo fits under the top bar on every screen size.
+- Trainer Card and Info show the group rank in the player-list color (attribute `Rank`, set in NameColors), or VIP, or Kin Trainer. Nothing if not in the group.
+- Q (also E, Space, Enter, or clicking the box) goes to the next line of dialogue, in Linden's intro too.
+- Evolution scene: shared module `EvoScene`. Sprites are held by the middle of their artwork (table MIDDLE, measured from the pixels): new or redrawn sprites need their numbers there. The battle closes behind the scene, and trainers and grass leave the player alone until it's over.
