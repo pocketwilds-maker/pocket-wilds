@@ -15,7 +15,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 8. Never touch players' saves in Supabase, his real Roblox save, or his passwords / keys / tokens. This file is public: no private details in it.
 
 ### Where things stand
-- Roblox published: version 176 (Dec 24: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. Nothing is waiting to be published. Always ask Carlos before publishing.
+- Roblox published: version 178 (Dec 24: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. Nothing is waiting to be published. Always ask Carlos before publishing.
 - Tested Dec 24 in one window with a pretend player: trade / battle on-off switches (block requests, survive a rejoin), the picker, 60 more battles. The crashed test's scripts and attributes are gone; no Roblox script uses the old name.
 - Pretend player asks you through the real request code: `ServerStorage.GalewildDuel:Invoke("request", player, "50" | "100" | "real" | "trade")` (set `GalewildTestSave` and `GalewildTestGroup` on Workspace first; clear both before saving).
 - Still to test on Roblox: trading and battling between two real people on their own devices, and on a real phone (checked on Studio's iPhone preview Dec 24).
@@ -253,3 +253,9 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Trainer Card and Info show the group rank in the player-list color (attribute `Rank`, set in NameColors), or VIP, or Kin Trainer. Nothing if not in the group.
 - Q (also E, Space, Enter, or clicking the box) goes to the next line of dialogue, in Linden's intro too.
 - Evolution scene: shared module `EvoScene`. Sprites are held by the middle of their artwork (table MIDDLE, measured from the pixels): new or redrawn sprites need their numbers there. The battle closes behind the scene, and trainers and grass leave the player alone until it's over.
+
+## Group prompt + game page (Dec 25, 2026: published, version 178)
+- Shared.GroupUI: a small "Unlock trading" card with Join group / Not now. Shows once per save after the first Seal if the player isn't in the group (flag grpAsk), and every time someone outside the group presses TRADE. Join uses GroupService:PromptJoinAsync (Roblox's own window).
+- After joining, NameColors.Joined lets them trade right away in that server (the server's own group answer is cached). The next server asks Roblox again.
+- Studio tests: GalewildTestRoles = "none" on Workspace also counts as "not in the group" for trading.
+- Game page: new short description, no emojis. Discord is under Social Links (titled "Galewild Community"; Roblox filters the word Discord in the title, and links aren't allowed in the description). The invite in use expires Jan 22, 2027: swap in a permanent one.
