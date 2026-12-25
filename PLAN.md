@@ -15,7 +15,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 8. Never touch players' saves in Supabase, his real Roblox save, or his passwords / keys / tokens. This file is public: no private details in it.
 
 ### Where things stand
-- Roblox published: version 167 (Dec 24: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. Nothing is waiting to be published. Always ask Carlos before publishing.
+- Roblox published: version 171 (Dec 24: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. Nothing is waiting to be published. Always ask Carlos before publishing.
 - Tested Dec 24 in one window with a pretend player: trade / battle on-off switches (block requests, survive a rejoin), the picker, 60 more battles. The crashed test's scripts and attributes are gone; no Roblox script uses the old name.
 - Pretend player asks you through the real request code: `ServerStorage.GalewildDuel:Invoke("request", player, "50" | "100" | "real" | "trade")` (set `GalewildTestSave` and `GalewildTestGroup` on Workspace first; clear both before saving).
 - Still to test on Roblox: trading and battling between two real people on their own devices, and on a real phone (checked on Studio's iPhone preview Dec 24).
@@ -232,7 +232,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Starter pick: Choose only marks a card, the button in the header makes it final.
 - Fixed: leaving before beating Juno the first time skipped the tutorial and its 5 capsules; one battle could teach the same move twice; ceiling lights could cover the camera.
 
-## Title, ranks, dialogue and evolution on Roblox (Dec 25, 2026; saved as version 171)
+## Title, ranks, dialogue and evolution on Roblox (Dec 25, 2026; published as version 171)
 - Title logo fits under the top bar on every screen size.
 - Trainer Card and Info show the group rank in the player-list color (attribute `Rank`, set in NameColors), or VIP, or Kin Trainer. Nothing if not in the group.
 - Q (also E, Space, Enter, or clicking the box) goes to the next line of dialogue, in Linden's intro too.
