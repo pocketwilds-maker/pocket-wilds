@@ -15,7 +15,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 8. Never touch players' saves in Supabase, his real Roblox save, or his passwords / keys / tokens. This file is public: no private details in it.
 
 ### Where things stand
-- Roblox published: version 171 (Dec 24: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. Nothing is waiting to be published. Always ask Carlos before publishing.
+- Roblox published: version 176 (Dec 24: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. Nothing is waiting to be published. Always ask Carlos before publishing.
 - Tested Dec 24 in one window with a pretend player: trade / battle on-off switches (block requests, survive a rejoin), the picker, 60 more battles. The crashed test's scripts and attributes are gone; no Roblox script uses the old name.
 - Pretend player asks you through the real request code: `ServerStorage.GalewildDuel:Invoke("request", player, "50" | "100" | "real" | "trade")` (set `GalewildTestSave` and `GalewildTestGroup` on Workspace first; clear both before saving).
 - Still to test on Roblox: trading and battling between two real people on their own devices, and on a real phone (checked on Studio's iPhone preview Dec 24).
@@ -234,9 +234,9 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 ## Gameplay video for the Roblox page (made Dec 25, 2026)
 - 52 s, 1080p, all real gameplay, no HUD. Not uploaded yet: he uploads it himself (Creator Hub > Places > Videos, free, 3 a month).
 - Roblox's rules: 60 s max, 16:9, 1080p max, 100 MB max, no ad text, no voice-over, no lyrics, nothing that isn't in the game.
-- Music in the video is the website's own songs. The Roblox game itself has no music yet: the ids in Rules.Music are all 0.
+- Music in the video is the website's own songs. The Roblox game has the same songs since version 176.
 
-## Music on Roblox (Dec 25, 2026: uploaded and tested in Studio, NOT published)
+## Music on Roblox (Dec 25, 2026: published, version 176)
 - Same 15 songs as the website plus a victory jingle, rendered as seamless loops (.ogg, on his PC in Downloads/galewild-battle). All 16 are uploaded as Audio assets under zclyh and their ids are in Rules.Music. An id of 0 is just silent.
 - Shared.Music picks the song: title > battle (Wardens and legendaries get "seal") > building (Rest Center, Warden Hall, other) > town or trail. It fades between songs, and a trail's song carries on where it was after a battle.
 - Music ON / OFF button in the Players list (bottom left), saved with the player (opts.music). The Mute button in battle still mutes everything.
