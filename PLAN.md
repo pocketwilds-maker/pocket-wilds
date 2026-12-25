@@ -224,3 +224,10 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Carlos: everyone's name is white; any other color comes from a role in the Roblox group (not Discord). `ServerScriptService.Galewild.NameColors` has the list: Owner sage green, Admin orange, Manager purple, Moderator blue, Champion red. The highest one in that order is the color; after them VIP (gold), then Kin Trainer (dark green: anybody in the group, automatic, whatever the base role is called), then white for people outside the group. It checks on join and every 3 minutes.
 - Champion: beat the Champion, send proof in the Discord, and Carlos or staff give the group role named exactly "Champion". He has to make that role in the group himself.
 - VIP is also gold in chat, with the [VIP] tag. Tests: `GalewildTestRoles` on Workspace ("Champion,Admin" or "none").
+
+## Release check on Roblox (Dec 24, 2026; saved as version 167, not published yet)
+- Played start to Champion through the real map and battles: Juno, all 8 Wardens, Vex x2, the three peak legends, the League. No errors. Not played one by one: about half the trail trainers, the Hall trainers, Juno at Galecrest.
+- Bike: new model `ServerStorage.GalewildAssets.Bike` + shared module `Bike` (Fit / Attach / Animate). Wheels, pedals, steering and the rider's hands and feet are done on each player's own game. Works with old (Motor6D) and new (AnimationConstraint) avatar joints.
+- Intro uses the lab's Prof. Linden (`ReplicatedStorage.GalewildIntro.Linden`). If his look changes, copy him there again.
+- Starter pick: Choose only marks a card, the button in the header makes it final.
+- Fixed: leaving before beating Juno the first time skipped the tutorial and its 5 capsules; one battle could teach the same move twice; ceiling lights could cover the camera.
