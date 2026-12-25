@@ -7,7 +7,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 ### Rules
 1. **Carlos's PC has 16 GB of RAM** (7700X, 1660 Super). One Roblox Studio window only. NEVER start a multi-player / local-server test (`StudioTestService:ExecuteMultiplayerTestAsync`, "Clients and Servers"): it opens extra Studio windows and took his PC offline on Dec 24. Test with the pretend partners (`ServerStorage.GalewildTrade`, `GalewildDuel`) or on the server only. Keep browser tabs few.
 2. `git pull` before editing; other chats edit this repo too. The website is the main game; Roblox follows it, except where this file says otherwise.
-3. Roblox: saving is fine. **Publishing needs his yes every single time**, and nobody changes who can play (it is private).
+3. Roblox: saving is fine. **Publishing needs his yes every single time**, and nobody changes who can play without his yes (PUBLIC since Dec 25, 2026, ages 16+: every publish now reaches real players).
 4. No pay-to-win on the website, ever. Robux items are Roblox only. Passes can't be traded. No 2x radiant / 2x legendary items for now.
 5. Website only: dialogue faces. The Roblox audience is 17+, so ask before bringing over anything cute or young-looking.
 6. The name is Galewild. The old name stays only in the GitHub username, the repo name (until he renames it) and the code that moves old saves over.
@@ -225,7 +225,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Champion: beat the Champion, send proof in the Discord, and Carlos or staff give the group role named exactly "Champion". He has to make that role in the group himself.
 - VIP is also gold in chat, with the [VIP] tag. Tests: `GalewildTestRoles` on Workspace ("Champion,Admin" or "none").
 
-## Release check on Roblox (Dec 24, 2026; published as version 167, still private)
+## Release check on Roblox (Dec 24, 2026; published as version 167, public for ages 16+ since Dec 25)
 - Played start to Champion through the real map and battles: Juno, all 8 Wardens, Vex x2, the three peak legends, the League. No errors. Not played one by one: about half the trail trainers, the Hall trainers, Juno at Galecrest.
 - Bike: new model `ServerStorage.GalewildAssets.Bike` + shared module `Bike` (Fit / Attach / Animate). Wheels, pedals, steering and the rider's hands and feet are done on each player's own game. Works with old (Motor6D) and new (AnimationConstraint) avatar joints.
 - Intro uses the lab's Prof. Linden (`ReplicatedStorage.GalewildIntro.Linden`). If his look changes, copy him there again.
