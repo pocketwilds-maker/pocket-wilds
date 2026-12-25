@@ -231,6 +231,11 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Genre RPG is right. Subgenre is still None and locked until Jan 21, 2027: set it to Turn-based RPG then.
 - Passes, products, chat, thumbnails and permissions checked, nothing to fix. Optional and still empty: promotional text, gameplay video.
 
+## Gameplay video for the Roblox page (made Dec 25, 2026)
+- 52 s, 1080p, all real gameplay, no HUD. Not uploaded yet: he uploads it himself (Creator Hub > Places > Videos, free, 3 a month).
+- Roblox's rules: 60 s max, 16:9, 1080p max, 100 MB max, no ad text, no voice-over, no lyrics, nothing that isn't in the game.
+- Music in the video is the website's own songs. The Roblox game itself has no music yet: the ids in Rules.Music are all 0.
+
 ## Release check on Roblox (Dec 24, 2026; published as version 167, public for ages 16+ since Dec 25)
 - Played start to Champion through the real map and battles: Juno, all 8 Wardens, Vex x2, the three peak legends, the League. No errors. Not played one by one: about half the trail trainers, the Hall trainers, Juno at Galecrest.
 - Bike: new model `ServerStorage.GalewildAssets.Bike` + shared module `Bike` (Fit / Attach / Animate). Wheels, pedals, steering and the rider's hands and feet are done on each player's own game. Works with old (Motor6D) and new (AnimationConstraint) avatar joints.
