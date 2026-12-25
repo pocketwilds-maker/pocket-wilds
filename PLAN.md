@@ -225,6 +225,12 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Champion: beat the Champion, send proof in the Discord, and Carlos or staff give the group role named exactly "Champion". He has to make that role in the group himself.
 - VIP is also gold in chat, with the [VIP] tag. Tests: `GalewildTestRoles` on Workspace ("Champion,Admin" or "none").
 
+## Creator Hub settings (checked Dec 25, 2026)
+- Max players per server: 20 (was 50).
+- Content rating: digital purchases = Yes, paid random items = No, trading items for money = No. Still Mild. If the shop ever sells anything random or trades ever use money, this form has to be updated first.
+- Genre RPG is right. Subgenre is still None and locked until Jan 21, 2027: set it to Turn-based RPG then.
+- Passes, products, chat, thumbnails and permissions checked, nothing to fix. Optional and still empty: promotional text, gameplay video.
+
 ## Release check on Roblox (Dec 24, 2026; published as version 167, public for ages 16+ since Dec 25)
 - Played start to Champion through the real map and battles: Juno, all 8 Wardens, Vex x2, the three peak legends, the League. No errors. Not played one by one: about half the trail trainers, the Hall trainers, Juno at Galecrest.
 - Bike: new model `ServerStorage.GalewildAssets.Bike` + shared module `Bike` (Fit / Attach / Animate). Wheels, pedals, steering and the rider's hands and feet are done on each player's own game. Works with old (Motor6D) and new (AnimationConstraint) avatar joints.
