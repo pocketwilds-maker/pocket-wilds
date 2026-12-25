@@ -15,7 +15,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 8. Never touch players' saves in Supabase, his real Roblox save, or his passwords / keys / tokens. This file is public: no private details in it.
 
 ### Where things stand
-- Roblox published: version 185 (Dec 25: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. Nothing is waiting to be published. Always ask Carlos before publishing.
+- Roblox published: version 186 (Dec 25: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. Nothing is waiting to be published. Always ask Carlos before publishing.
 - Tested Dec 24 in one window with a pretend player: trade / battle on-off switches (block requests, survive a rejoin), the picker, 60 more battles. The crashed test's scripts and attributes are gone; no Roblox script uses the old name.
 - Pretend player asks you through the real request code: `ServerStorage.GalewildDuel:Invoke("request", player, "50" | "100" | "real" | "trade")` (set `GalewildTestSave` and `GalewildTestGroup` on Workspace first; clear both before saving).
 - Still to test on Roblox: trading and battling between two real people on their own devices, and on a real phone (checked on Studio's iPhone preview Dec 24).
@@ -295,7 +295,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Dec 25, 2026: radiant odds are now 1 in 1,000 for everything (wild, eggs, fishing) and 1 in 100 for legendaries (also the 30-minute ones: `% 100` must match in index.html, Roblox Legends and the bot). Website Radiant Charm still x3. Was 1 in 100, eggs 1 in 50, events 1 in 48.
 - Published on Roblox in version 185. Beta announcement posted in Discord #announcements (Dec 25, 2026). TikTok: @galewild3, profile picture Solvane. Vertical clips: tour, evolution, starters.
 
-## Roblox fishing revamp (Dec 25, 2026, saved, NOT published yet)
+## Roblox fishing revamp (Dec 25, 2026, published in version 186)
 - Server rules: `ServerScriptService.Galewild.Fishing` (areas, odds, rods, log in `p.fish`). Looks, camera, reeling, menu: `ReplicatedStorage.Galewild.FishingUI`. Server only writes attributes on a folder in `workspace.FishingGear`; every client draws the rods itself.
 - Cast -> nibbles -> bite -> hold to reel / let go when the line is red. Never in the red = Perfect (rare ones x2.5). Items: it casts again by itself. Wildkin: battle.
 - Menu > Fishing: Log (5 areas) and Rods (Twig, Harbor $1,500, Tidecaller $6,000, Galewind $20,000; in-game money only, 0/1/3/6 Seals).
