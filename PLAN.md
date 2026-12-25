@@ -232,7 +232,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Passes, products, chat, thumbnails and permissions checked, nothing to fix. Optional and still empty: promotional text, gameplay video.
 
 ## Gameplay video for the Roblox page (made Dec 25, 2026)
-- 52 s, 1080p, all real gameplay, no HUD. Not uploaded yet: he uploads it himself (Creator Hub > Places > Videos, free, 3 a month).
+- 52 s, 1080p, all real gameplay, no HUD. Uploaded Dec 25, 2026 and under Roblox review (asset 98554661398987, Creator Hub > Places > Videos, free, 2 of 3 uploads left until Jan 24, 2027).
 - Roblox's rules: 60 s max, 16:9, 1080p max, 100 MB max, no ad text, no voice-over, no lyrics, nothing that isn't in the game.
 - Music in the video is the website's own songs. The Roblox game has the same songs since version 176.
 
