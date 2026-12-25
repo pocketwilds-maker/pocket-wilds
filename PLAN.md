@@ -272,3 +272,8 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - UIX.calm() (in DailyUI) = no battle, talk, menu or window open. GroupUI uses it too.
 - Roblox only: the website has Mittens' daily gift.
 - Team Create turned itself off when the game moved to the group, so save after every change.
+
+## Robux shop check (Dec 25, 2026: saved, not published yet)
+- Checked after the move to the group: all 5 passes, 5 gifts and 3 items match the Creator Hub (id, price, on sale). 2x XP, 2x Money (wild, trainer), Extra Boxes, Skyway Anywhere, VIP gift + gold name, Apex (40 of 40 catches), Nature Change, Team Heal and gifting all work in Studio, and a receipt sent twice pays once. No real Robux purchase has been made yet.
+- Fixed: New Game now keeps Apex Capsules that were bought (p.shop.apex counts them) and not thrown yet.
+- Studio hook GalewildGift has two more ops: "buy" (a pretend one-time purchase) and "profile".
