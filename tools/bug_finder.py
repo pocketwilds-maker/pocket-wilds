@@ -2,20 +2,21 @@
 """Galewild bug finder for the website.
 
     python3 tools/bug_finder.py            everything (about 3 minutes)
-    python3 tools/bug_finder.py battles    just one part: data, maps, panels, story, battles, walk
+    python3 tools/bug_finder.py battles    just one part: data, maps, panels, story, battles, walk, signin
     python3 tools/bug_finder.py --seed 7   replay a run (every run prints its seed)
 
 It opens the real index.html in a hidden browser with the internet blocked (nobody's saves are touched), speeds the
 game's clock up, and then checks all the data and maps, clicks through every menu, and plays random battles and walks
 around at random. After every step it looks for things that should never happen: errors, HP below zero, a fainted
 Wildkin still fighting, a screen that stops responding...
+'signin' opens the site with a pretend cloud and slow pictures or a slow cloud, for a new player and for old saves.
 Needs: pip install playwright && playwright install chromium
 """
 import asyncio, collections, http.server, os, random, sys, threading
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-PARTS = ['data', 'maps', 'panels', 'story', 'battles', 'walk']
+PARTS = ['data', 'maps', 'panels', 'story', 'battles', 'walk', 'signin']
 args = [a for a in sys.argv[1:] if a in PARTS] or PARTS
 SEED = int(sys.argv[sys.argv.index('--seed') + 1]) if '--seed' in sys.argv else random.randrange(1, 10**6)
 WORKERS = 2
@@ -150,6 +151,45 @@ async def one(pw, port, part, seed, i, found, notes):
     found += [x for x in await pg.evaluate('window.__bugs') if not any(s in x for s in skip)]
     await b.close()
 
+# ---- signing in: every kind of save, with slow pictures and with a slow cloud (a pretend one, nothing real is touched)
+SAVE = '{"v":5,"started":true,"name":"%s","starter":3,"flags":{"mom":1,"introDone":1,"lab":1,"tut":1},"shiny":{},"party":[%s],"box":[],"items":{"cap":5},"money":150,"map":"town","x":11,"y":9,"dir":2,"rest":{"map":"home","x":4,"y":4},"seen":{},"caught":{},"uid":2,"editAt":%d,"syncedAt":%d}'
+MON = '{"uid":1,"sid":3,"lvl":9,"xp":0,"hp":10}'
+CLOUD = """window.__up=[];window.supabase={createClient(){const q=()=>({select(){return this},eq(){return this},async maybeSingle(){await new Promise(r=>setTimeout(r,%d));return{data:%s}},async upsert(r){window.__up.push(r.data&&r.data.name);return{}}});
+return{from:q,rpc:async()=>({}),auth:{onAuthStateChange(f){setTimeout(()=>f('SIGNED_IN',{user:{id:'u1',is_anonymous:true}}),50)},getSession:async()=>({data:{session:{}}}),signInAnonymously:async()=>({})}}}};"""
+async def signin(pw, port, found, notes):
+    b = await pw.chromium.launch(args=['--mute-audio'])
+    now = 1790000000000
+    cloud = '{data:' + SAVE % ('Cloud', MON, now, now) + ',updated_at:"2026-09-21T14:13:20Z"}'
+    here = lambda edit, sync: SAVE % ('Here', MON, edit, sync)
+    CASES = [  # name, cloud save, this device's save, who should be playing afterwards
+        ('new player', 'null', None, ''), ('new device', cloud, None, 'Cloud'), ('first time online', 'null', here(now, 0), 'Here'),
+        ('same save', cloud, here(now, now), 'Here'), ('cloud is newer', cloud, here(now - 9e6, now - 9e6), 'Cloud'), ('both changed', cloud, here(now, now - 9e6), 'ask')]
+    n = 0
+    for slow in ('pictures', 'cloud', 'nothing'):
+        for name, c, local, want in CASES:
+            n += 1; w = f'{name}, slow {slow}'
+            ctx = await b.new_context(); pg = await ctx.new_page(); errs = []
+            pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
+            await pg.add_init_script(CLOUD % (1500 if slow == 'cloud' else 0, c) + (f"if(!localStorage.getItem('galewild_save'))localStorage.setItem('galewild_save',{local!r});" if local else ''))
+            async def net(r, *, slow=slow):
+                if not r.request.url.startswith(f'http://127.0.0.1:{port}/'): return await r.abort()
+                if slow == 'pictures' and 'wildkin.webp' in r.request.url: await asyncio.sleep(5)  # the game starts when this one is in
+                try: await r.continue_()
+                except Exception: pass
+            await pg.route('**/*', net)
+            await pg.goto(f'http://127.0.0.1:{port}/?debug', wait_until='commit')
+            try:
+                await pg.wait_for_function('window.__gale&&window.__gale.S', timeout=25000); await pg.wait_for_timeout(3500)
+                who, mode, ready, ask = await pg.evaluate("window.__gale.ev('[S.name,mode,cloudReady,!!document.querySelector(\"[data-keep]\")]')")
+                if want == 'ask':
+                    if not ask: found.append(f'signin: didn\'t ask which save to keep ({w})')
+                elif who != want: found.append(f'signin: playing as "{who}", should be "{want}" ({w})')
+                elif not ready: found.append(f'signin: cloud saving never started ({w})')
+            except Exception as e: found.append(f'signin: the page never finished loading ({w}) {str(e)[:120]}')
+            found += [f'error: {e} (signin: {w})' for e in errs]
+            await pg.unroute_all(behavior='ignoreErrors'); await ctx.close()
+    notes.append(f'signin: {n} ways to sign in'); await b.close()
+
 async def main():
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -157,7 +197,7 @@ async def main():
     found, notes, gate = [], [], asyncio.Semaphore(WORKERS)
     async with async_playwright() as pw:
         async def go(p, s, i):
-            async with gate: await one(pw, srv.server_port, p, s, i, found, notes)
+            async with gate: await (signin(pw, srv.server_port, found, notes) if p == 'signin' else one(pw, srv.server_port, p, s, i, found, notes))
         await asyncio.gather(*(go(*j) for j in jobs))
     print('Galewild bug finder, seed', SEED); [print(' ', n) for n in notes]
     import re
