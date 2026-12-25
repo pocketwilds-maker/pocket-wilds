@@ -258,7 +258,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Shared.GroupUI: a small "Unlock trading" card with Join group / Not now. Shows once per save after the first Seal if the player isn't in the group (flag grpAsk), and every time someone outside the group presses TRADE. Join uses GroupService:PromptJoinAsync (Roblox's own window).
 - After joining, NameColors.Joined lets them trade right away in that server (the server's own group answer is cached). The next server asks Roblox again.
 - Studio tests: GalewildTestRoles = "none" on Workspace also counts as "not in the group" for trading.
-- Game page: new short description, no emojis. Discord is under Social Links (titled "Galewild Community"; Roblox filters the word Discord in the title, and links aren't allowed in the description). The invite in use expires Jan 22, 2027: swap in a permanent one.
+- Game page: new short description, no emojis. Discord is under Social Links (titled "Galewild Community"; Roblox filters the word Discord in the title, and links aren't allowed in the description). The invite in use is the permanent one (game page and group).
 
 ## Group cleanup + sign-in bug (Dec 25, 2026)
 - Website bug from #bug-reports (reading 'started' in syncOnSignIn): the sign-in answer could arrive before the sprite sheet had loaded, so the save (S) didn't exist yet. syncOnSignIn now waits for S. Tested old vs new with slow pictures, with and without a cloud save.
