@@ -236,8 +236,8 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Roblox's rules: 60 s max, 16:9, 1080p max, 100 MB max, no ad text, no voice-over, no lyrics, nothing that isn't in the game.
 - Music in the video is the website's own songs. The Roblox game itself has no music yet: the ids in Rules.Music are all 0.
 
-## Music on Roblox (Dec 25, 2026: built, waiting for the audio upload, NOT published)
-- Same 15 songs as the website plus a victory jingle, rendered as seamless loops (.ogg, on his PC in Downloads/galewild-battle). Upload each as an Audio asset and put its id in Rules.Music. An id of 0 is just silent, so nothing breaks before that.
+## Music on Roblox (Dec 25, 2026: uploaded and tested in Studio, NOT published)
+- Same 15 songs as the website plus a victory jingle, rendered as seamless loops (.ogg, on his PC in Downloads/galewild-battle). All 16 are uploaded as Audio assets under zclyh and their ids are in Rules.Music. An id of 0 is just silent.
 - Shared.Music picks the song: title > battle (Wardens and legendaries get "seal") > building (Rest Center, Warden Hall, other) > town or trail. It fades between songs, and a trail's song carries on where it was after a battle.
 - Music ON / OFF button in the Players list (bottom left), saved with the player (opts.music). The Mute button in battle still mutes everything.
 
