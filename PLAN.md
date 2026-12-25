@@ -15,7 +15,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 8. Never touch players' saves in Supabase, his real Roblox save, or his passwords / keys / tokens. This file is public: no private details in it.
 
 ### Where things stand
-- Roblox published: version 181 (Dec 24: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. Nothing is waiting to be published. Always ask Carlos before publishing.
+- Roblox published: version 182 (Dec 24: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. Nothing is waiting to be published. Always ask Carlos before publishing.
 - Tested Dec 24 in one window with a pretend player: trade / battle on-off switches (block requests, survive a rejoin), the picker, 60 more battles. The crashed test's scripts and attributes are gone; no Roblox script uses the old name.
 - Pretend player asks you through the real request code: `ServerStorage.GalewildDuel:Invoke("request", player, "50" | "100" | "real" | "trade")` (set `GalewildTestSave` and `GalewildTestGroup` on Workspace first; clear both before saving).
 - Still to test on Roblox: trading and battling between two real people on their own devices, and on a real phone (checked on Studio's iPhone preview Dec 24).
@@ -281,5 +281,5 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 ## Bug finders, second round (Dec 25, 2026)
 - Website: `bug_finder.py signin` opens the site with a pretend cloud, 6 kinds of save x slow pictures / slow cloud / nothing slow. Finds the old syncOnSignIn bug.
 - Roblox Doctor: also checks the Robux shop (prices, on sale, 2x XP, 2x Money, Extra Boxes, Apex, what New Game keeps), the daily reward and the badges. Tested by breaking five things on purpose. Watch checks shop counts and the daily reward in every save.
-- Roblox Watch now sends each new kind of bug to report_bug too ("[Roblox] ..."), so it reaches #bug-reports. No player names. Needs HttpEnabled (on). From Studio only with GalewildTestBugs on Workspace. SAVED, NOT PUBLISHED YET.
+- Roblox Watch now sends each new kind of bug to report_bug too ("[Roblox] ..."), so it reaches #bug-reports. No player names. Needs HttpEnabled (on). From Studio only with GalewildTestBugs on Workspace. Published in version 182.
 - Discord bot (version 21): says if a bug is from the website or Roblox, posts a green note when it's fixed and an orange one if it comes back. To mark a bug fixed: `update bug_reports set fixed_at = now(), fix_note = '...' where key = '...'`.
