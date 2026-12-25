@@ -259,3 +259,8 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - After joining, NameColors.Joined lets them trade right away in that server (the server's own group answer is cached). The next server asks Roblox again.
 - Studio tests: GalewildTestRoles = "none" on Workspace also counts as "not in the group" for trading.
 - Game page: new short description, no emojis. Discord is under Social Links (titled "Galewild Community"; Roblox filters the word Discord in the title, and links aren't allowed in the description). The invite in use expires Jan 22, 2027: swap in a permanent one.
+
+## Group cleanup + sign-in bug (Dec 25, 2026)
+- Website bug from #bug-reports (reading 'started' in syncOnSignIn): the sign-in answer could arrive before the sprite sheet had loaded, so the save (S) didn't exist yet. syncOnSignIn now waits for S. Tested old vs new with slow pictures, with and without a cloud save.
+- FrameDrop Interactive: new description, Discord link, "Champion" role (red). Clicker Fanatics' name no longer has [UPDATE!!].
+- Waiting on Carlos: moving Galewild into the group (Roblox asks for his passkey). After it: release the game to the public again (16+), check the songs still play. The game itself already has permission for every song.
