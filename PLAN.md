@@ -15,7 +15,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 8. Never touch players' saves in Supabase, his real Roblox save, or his passwords / keys / tokens. This file is public: no private details in it.
 
 ### Where things stand
-- Roblox published: version 183 (Dec 25: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. Nothing is waiting to be published. Always ask Carlos before publishing.
+- Roblox published: version 184 (Dec 25: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. Nothing is waiting to be published. Always ask Carlos before publishing.
 - Tested Dec 24 in one window with a pretend player: trade / battle on-off switches (block requests, survive a rejoin), the picker, 60 more battles. The crashed test's scripts and attributes are gone; no Roblox script uses the old name.
 - Pretend player asks you through the real request code: `ServerStorage.GalewildDuel:Invoke("request", player, "50" | "100" | "real" | "trade")` (set `GalewildTestSave` and `GalewildTestGroup` on Workspace first; clear both before saving).
 - Still to test on Roblox: trading and battling between two real people on their own devices, and on a real phone (checked on Studio's iPhone preview Dec 24).
@@ -290,4 +290,4 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Bug finder: `panels` checks that buttons on screen can really be pressed; `signin` tries 18 ways to sign in.
 - Roblox (published, version 183): the phone move button is hidden until the Running Shoes or bike. Its battles already refuse a second start.
 
-- Dec 25, 2026: Wildkin #66 (sid 65) renamed Flitlet -> Skypip (too close to Fliffet, #28). Website and Discord bot live, Roblox saved, publish pending.
+- Dec 25, 2026: Wildkin #66 (sid 65) renamed Flitlet -> Skypip (too close to Fliffet, #28). Website and Discord bot live, Roblox published (version 184).
