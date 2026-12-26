@@ -309,3 +309,4 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Time to 100% the Roblox game (simulation, estimate): story 5 to 8 h, full Codex 9 to 14 h more, fishing log 4 to 7 h, Hard Mode 4 to 6 h. About 23 h fast, 36 h relaxed. Two of the three starter lines need trades.
 - Title screen links (Dec 25, 2026): Discord, TikTok @galewild3, Facebook.com/Galewild. If a handle changes, update the .soc links in index.html.
 - Discord (Dec 25, 2026): links post in announcements, welcome message now lists browser, Roblox, TikTok and Facebook, /play has a Roblox button. Bot version 29.
+- Roblox start (version 190, saved, not published yet): new players without a partner spawn in Linden's lab beside his desk (Main labSpot), not in Your Room. ReplicatedStorage.Galewild.StartUI shows the banner, arrow and glow until view.started. Mom's morning step is marked done; she still heals later. The website still starts at home.
