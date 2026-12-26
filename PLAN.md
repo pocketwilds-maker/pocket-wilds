@@ -15,7 +15,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 8. Never touch players' saves in Supabase, his real Roblox save, or his passwords / keys / tokens. This file is public: no private details in it.
 
 ### Where things stand
-- Roblox published: version 186 (Dec 25: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. Nothing is waiting to be published. Always ask Carlos before publishing.
+- Roblox published: version 188 (Dec 25: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. Nothing is waiting to be published. Always ask Carlos before publishing.
 - Tested Dec 24 in one window with a pretend player: trade / battle on-off switches (block requests, survive a rejoin), the picker, 60 more battles. The crashed test's scripts and attributes are gone; no Roblox script uses the old name.
 - Pretend player asks you through the real request code: `ServerStorage.GalewildDuel:Invoke("request", player, "50" | "100" | "real" | "trade")` (set `GalewildTestSave` and `GalewildTestGroup` on Workspace first; clear both before saving).
 - Still to test on Roblox: trading and battling between two real people on their own devices, and on a real phone (checked on Studio's iPhone preview Dec 24).
@@ -302,5 +302,5 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Trainers and grass leave you alone while fishing. The INTERACT button is hidden too.
 - Studio test: Workspace attribute `GalewildTestReel` reels by itself. Bug finder has a "fishing" part.
 - Website still has no fishing (on purpose).
-- Fishing fixes (saved in version 187): cast only within 5 studs of the edge and only while standing still; people don't count as ground, you sit next to them instead of on top.
-- All 10 Roblox badges exist now (last 5 made Dec 25, 2026, free) and are in `Badges` IDS. Saved in version 188, NOT published yet.
+- Fishing fixes (published in version 188): cast only within 5 studs of the edge and only while standing still; people don't count as ground, you sit next to them instead of on top.
+- All 10 Roblox badges exist now (last 5 made Dec 25, 2026, free) and are in `Badges` IDS. Published in version 188.
