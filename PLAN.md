@@ -302,3 +302,5 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Trainers and grass leave you alone while fishing. The INTERACT button is hidden too.
 - Studio test: Workspace attribute `GalewildTestReel` reels by itself. Bug finder has a "fishing" part.
 - Website still has no fishing (on purpose).
+- Fishing fixes (saved in version 187): cast only within 5 studs of the edge and only while standing still; people don't count as ground, you sit next to them instead of on top.
+- All 10 Roblox badges exist now (last 5 made Dec 25, 2026, free) and are in `Badges` IDS. Saved in version 188, NOT published yet.
