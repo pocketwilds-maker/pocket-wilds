@@ -81,8 +81,10 @@ html.rmo *,html.rmo *::before,html.rmo *::after{animation:none!important;transit
 .xp{margin-top:.45em;height:.3em;min-height:4px}.xp i{background:#5aa9ff}
 .hpn{font-size:.85em;text-align:right;color:var(--mute);margin-top:.2em}
 .balls{font-size:.7em;letter-spacing:.2em;color:var(--gold);margin-top:.3em}
-.spr{position:absolute;aspect-ratio:1;image-rendering:pixelated;transition:opacity .4s,translate .4s;animation:bob 1.6s ease-in-out infinite;filter:drop-shadow(0 .9cqh 0 rgba(0,0,0,.22))}
-@keyframes bob{50%{translate:0 -2.5%}}
+.spr{position:absolute;aspect-ratio:1;image-rendering:pixelated;transition:opacity .4s,translate .4s;animation:breathe 1.6s ease-in-out infinite}
+.spr.flt{translate:0 -6%;animation:float 2.4s ease-in-out infinite}
+@keyframes breathe{50%{scale:1 1.03;translate:0 -1.5%}}@keyframes float{50%{translate:0 -10%}}
+.shd{position:absolute;left:0;top:0;image-rendering:pixelated;pointer-events:none}
 #esp{width:31%;top:5%;right:11%}#msp{width:37%;bottom:18.5%;left:11%}
 #esp.lgd{width:44%;top:0;right:4%}#msp.lgd{width:50%;bottom:8%;left:2%}
 #ecard{top:4%;left:3%}#mcard{bottom:22%;right:3%}
@@ -140,7 +142,7 @@ html.fs .stage{width:min(100%,calc((100svh - 220px)*4/3))}
    <div class="hud"><div id="loc" class="glass">Linden Town</div><button id="mv" class="glass" aria-label="Movement mode">Walk</button><div id="joy" aria-hidden="true"><i></i></div><div id="svt" class="glass" aria-hidden="true">Saved ✓</div><div id="achT" class="glass" aria-live="polite"></div><div id="party" class="glass"></div></div>
    <div id="banner" class="glass" aria-live="polite"></div>
    <div id="bt">
-    <canvas id="bbg" width="640" height="480"></canvas>
+    <canvas id="bbg" width="640" height="480"></canvas><canvas class="shd" data-f="esp2"></canvas><canvas class="shd" data-f="esp"></canvas><canvas class="shd" data-f="asp"></canvas><canvas class="shd" data-f="msp"></canvas>
     <canvas class="spr" id="esp" width="32" height="32"></canvas><img id="trp" alt="">
     <canvas class="spr" id="msp" width="32" height="32"></canvas>
     <canvas id="fxc" width="160" height="120"></canvas>
@@ -1199,7 +1201,24 @@ const PLACE={meadow:'Meadow Trail',lake:'Lakeshore Trail',lakeShore:'Lakeshore s
 const stageOk=(e,lv)=>e===0||(e===1&&lv>=18)||(e===2&&lv>=38);
 const SPR={};
 const spr=(id,back,shiny)=>{const k=id+(back?'b':'')+(shiny?'s':'');return SPR[k]||(SPR[k]=makeSprite(SP[id],back,shiny))};
-function paint(cv,id,o={}){const x=cv.getContext('2d'),im=spr(id,o.back,o.shiny),n=im.width;cv.width=cv.height=n;x.imageSmoothingEnabled=false;x.clearRect(0,0,n,n);cv.classList.toggle('lgd',!!SP[id].grid);x.globalAlpha=hasT(id,'ghost')&&!o.sil?.9:1;x.filter=o.sil?'brightness(0)':'none';x.drawImage(im,0,0);x.filter='none';x.globalAlpha=1}
+function paint(cv,id,o={}){const x=cv.getContext('2d'),im=spr(id,o.back,o.shiny),n=im.width;cv.width=cv.height=n;x.imageSmoothingEnabled=false;x.clearRect(0,0,n,n);cv.classList.toggle('lgd',!!SP[id].grid);x.globalAlpha=hasT(id,'ghost')&&!o.sil?.9:1;x.filter=o.sil?'brightness(0)':'none';x.drawImage(im,0,0);x.filter='none';x.globalAlpha=1;if(cv.classList.contains('spr')){cv._sh=feetOf(id,!!o.back,im);cv.classList.toggle('flt',cv._sh.fly)}}
+// ---------- battle ground shadows: where each Wildkin's feet touch the ground (parts of its picture's size) ----------
+// They stay on the ground while the Wildkin breathes, jumps or faints. Hover-ability Wildkin float, with a smaller, lighter shadow.
+const FEET={};
+function feetOf(id,back,im){const n=im.width,key=id+(back?'b':'f')+n;if(FEET[key])return FEET[key];
+ const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,n,n).data,on=(i,j)=>d[(j*n+i)*4+3]>60;
+ let t=n,b=0,l=n,r=0;for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(on(i,j)){t=Math.min(t,j);b=Math.max(b,j);l=Math.min(l,i);r=Math.max(r,i)}
+ let fl=n,fr=0;for(let j=Math.max(0,Math.round(b-(b-t)*.18));j<=b;j++)for(let i=0;i<n;i++)if(on(i,j)){fl=Math.min(fl,i);fr=Math.max(fr,i)}
+ if(r<l)return{x:.5,y:1,w:.4,fly:false};
+ const W=r-l+1,fly=abOf({sid:id})==='hover',w=Math.min(W*.95,Math.max((fr-fl+1)*1.12,W*.6))*(fly?.72:1);
+ return FEET[key]={x:(fl+fr+1)/2/n,y:(b+1)/n,w:w/n,fly}}
+requestAnimationFrame(function shadows(){requestAnimationFrame(shadows);if(bt.style.display!=='block')return;
+ const R=bt.getBoundingClientRect(),k=R.width/bt.offsetWidth||1;
+ for(const c of bt.querySelectorAll('.shd')){const e=$(c.dataset.f),m=e._sh,W=e.offsetWidth;if(!m||!W){c.style.display='none';continue}
+  const r=e.getBoundingClientRect(),z=r.width/(W*k),pw=Math.max(6,Math.round(m.w*96)),ph=Math.max(3,Math.round(pw*.24));
+  if(c.width!==pw||c.height!==ph||c._d!==1){c.width=pw;c.height=ph;c._d=1;const x=c.getContext('2d');x.fillStyle='#0a0e1e';for(let j=0;j<ph;j++){const q=(j+.5)/ph*2-1,h=Math.round(Math.sqrt(1-q*q)*pw/2);x.fillRect(Math.round(pw/2)-h,j,h*2,1)}}
+  const w=pw/96*W*z,h=ph/96*W*z,cx=(r.left+r.width/2-R.left)/k+(m.x-.5)*W*z,cy=e.offsetTop+m.y*e.offsetHeight-ph/96*W*.22;
+  c.style.display='block';c.style.width=w+'px';c.style.height=h+'px';c.style.translate=`${cx-w/2}px ${cy-h/2}px`;c.style.opacity=getComputedStyle(e).opacity*(m.fly?.24:.36)}});
 let S;
 const M=()=>WORLD[S.map]||WORLD.town;
 const cv=$('map'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;

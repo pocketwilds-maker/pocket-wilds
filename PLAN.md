@@ -321,3 +321,8 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Checked against the full official lists (npm package @pkmn/dex): no Wildkin name matches. Check new names the same way.
 - Discord bot version 30: greets people the minute they join, even before they accept the rules (it used to skip them silently). The Player role still waits until they accept. The minute check reports `pending` = how many are still on the rules screen.
 - Trading on Roblox stays as it is (Carlos, Dec 26): Wildkin caught with a bought Apex Capsule or with a bought Nature Change can be traded.
+
+## Battle ground shadows (Dec 26, 2026: live on the website, saved in Roblox, NOT published yet)
+- Every Wildkin stands on its own pixel shadow that stays on the ground while it breathes, lunges, shrinks into a capsule or faints. Hover-ability Wildkin (Wispy line, Rimewisp, Lanternis, Mistrel) float above a smaller, lighter shadow. The old bounce lifted everyone's feet: replaced by breathing in place.
+- Website: `feetOf` measures the feet from the picture; the `.shd` canvases follow the sprites (2v2 too).
+- Roblox: `ReplicatedStorage.Galewild.BattleShadow` (feet table made from the website's numbers; new Wildkin need a row). Your own Wildkin moved up a little so its feet show. AnchorPoint can't go past 1 in Roblox, so pictures are held 10% above their bottom edge. Old client: `ServerStorage.GalewildBackup.GalewildClient_preshadow`.
