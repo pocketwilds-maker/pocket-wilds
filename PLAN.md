@@ -304,3 +304,4 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Website still has no fishing (on purpose).
 - Fishing fixes (published in version 188): cast only within 5 studs of the edge and only while standing still; people don't count as ground, you sit next to them instead of on top.
 - All 10 Roblox badges exist now (last 5 made Dec 25, 2026, free) and are in `Badges` IDS. Published in version 188.
+- TikTok clip 4 (Juno / fishing joke) made Dec 25, 2026. Notes from @roblox: characters big in the frame, one idea per post, short lowercase captions, jokes.
