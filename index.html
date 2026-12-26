@@ -114,6 +114,9 @@ html.rmo *,html.rmo *::before,html.rmo *::after{animation:none!important;transit
 @keyframes hop{50%{translate:0 -8%}}
 #title .tb{position:relative;display:flex;gap:3cqw}
 #title button{min-height:44px;font-size:max(15px,3.8cqw);font-weight:700;padding:1.2cqh 5cqw;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff}
+#title .soc{position:absolute;left:0;right:0;bottom:1cqh;display:flex;justify-content:center;gap:1cqw}
+#title{padding-bottom:max(30px,5cqh)}@media(max-height:340px),(max-width:350px){#title{gap:1cqh}#title .logo small{margin-top:0}#title .par canvas{width:12cqw;height:12cqw}#title .tb button{min-height:38px;padding-top:0;padding-bottom:0}}
+#title .soc a{display:flex;align-items:center;min-height:34px;padding:0 12px;font:500 max(13px,2.4cqw)/1 'Outfit',sans-serif;color:#cfd6f5;text-decoration:none;opacity:.85}#title .soc a:hover,#title .soc a:focus-visible{color:#fff;opacity:1;text-decoration:underline}
 #title button#tNew{background:var(--gold);color:#1a1330;border-color:var(--gold)}
 #joy{position:absolute;width:22cqw;height:22cqw;max-width:130px;max-height:130px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);translate:-50% -50%;display:none;pointer-events:none;z-index:5}
 #joy i{position:absolute;left:50%;top:50%;width:42%;height:42%;border-radius:50%;background:rgba(255,255,255,.45);translate:-50% -50%}
@@ -146,7 +149,7 @@ html.fs .stage{width:min(100%,calc((100svh - 220px)*4/3))}
     <div class="card glass" id="mcard"></div>
    </div>
    <div id="fx"></div>
-   <div id="title" class="off"><div class="stars"></div><div class="logo">Galewild<small>The storm over the Summit</small></div><div class="par"><canvas id="tp1" width="32" height="32"></canvas><canvas id="tp2" width="32" height="32"></canvas><canvas id="tp3" width="32" height="32"></canvas></div><div class="tb"><button id="tCont" class="off">Continue</button><button id="tNew">Start</button></div></div>
+   <div id="title" class="off"><div class="stars"></div><div class="logo">Galewild<small>The storm over the Summit</small></div><div class="par"><canvas id="tp1" width="32" height="32"></canvas><canvas id="tp2" width="32" height="32"></canvas><canvas id="tp3" width="32" height="32"></canvas></div><div class="tb"><button id="tCont" class="off">Continue</button><button id="tNew">Start</button></div><nav class="soc" aria-label="Galewild on other sites"><a href="https://discord.gg/8tJQXJq4SH" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@galewild3" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/Galewild" target="_blank" rel="noopener">Facebook</a></nav></div>
    <div id="msg" class="glass" aria-live="polite"></div>
   </div>
   <small id="stat"></small>
