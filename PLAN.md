@@ -12,10 +12,10 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 5. Website only: dialogue faces. The Roblox audience is 17+, so ask before bringing over anything cute or young-looking.
 6. The name is Galewild. The old name stays only in the GitHub username, the repo name (until he renames it) and the code that moves old saves over.
 7. Everything original, nothing from other monster games. Same style in all menus (Roblox: `UIX.shell`). Test only what changed.
-8. Never touch players' saves in Supabase, his real Roblox save, or his passwords / keys / tokens. This file is public: no private details in it.
+8. (Before EVERY Studio playtest: set `GalewildTestSave` on Workspace in its own step and read it back. On Dec 26 a script that failed halfway never set it, and a test opened his real save.) Never touch players' saves in Supabase, his real Roblox save, or his passwords / keys / tokens. This file is public: no private details in it.
 
 ### Where things stand
-- Roblox published: version 198 (Dec 26: living map + color pass; before that, 197: battle ground shadows; 196: new names, leftover dialogue-face code removed; before that, 194: stability pass + 30-day account rule, controller support + bug check; before that: lab start, shorter intro, skip hint; before that: Dec 25: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. WAITING TO BE PUBLISHED: battle lighting + attack staging (version 199, see the section at the end). Always ask Carlos before publishing.
+- Roblox published: version 198 (Dec 26: living map + color pass; before that, 197: battle ground shadows; 196: new names, leftover dialogue-face code removed; before that, 194: stability pass + 30-day account rule, controller support + bug check; before that: lab start, shorter intro, skip hint; before that: Dec 25: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. WAITING TO BE PUBLISHED: battle lighting + attack staging and the new side menu + Gift button (version 200, see the sections at the end). Always ask Carlos before publishing.
 - Tested Dec 24 in one window with a pretend player: trade / battle on-off switches (block requests, survive a rejoin), the picker, 60 more battles. The crashed test's scripts and attributes are gone; no Roblox script uses the old name.
 - Pretend player asks you through the real request code: `ServerStorage.GalewildDuel:Invoke("request", player, "50" | "100" | "real" | "trade")` (set `GalewildTestSave` and `GalewildTestGroup` on Workspace first; clear both before saving).
 - Still to test on Roblox: trading and battling between two real people on their own devices, and on a real phone (checked on Studio's iPhone preview Dec 24).
@@ -342,3 +342,9 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Backups: `ServerStorage.GalewildBackup` *_prefx.
 - Waiting for Carlos to pick: recolours (shapes untouched) for the Shadepup line, Gearhound, Dunewyrm, Duskprowl, Cinderling line, Rivetto line. Would need new sheets on the website AND Roblox, radiants checked too.
 - Known: Calderox's back sprite (id 80) has a stray red speck at its left edge (17 pixels, x 1-3, y 57-63). Clean it with the next sheet upload.
+
+## Side menu + Gift button (Dec 26, 2026: Roblox only, saved as 200, NOT published yet)
+- Menu: two columns, 8 buttons (Party, Bag, Codex, Quests, Trainer, Fishing, Save, Robux Shop), Skyway only with its pass, Gifts only with a controller (it can't reach the top bar). One calm colour, a small colour tab each.
+- Daily and Mystery Gift left the menu: Gift button in Roblox's top bar (`GalewildGift`, made in DailyUI, ScreenInsets TopbarSafeInsets so it always sits right of Roblox's own buttons). Red dot = a daily reward is waiting. Hidden in battles, windows, dialogs, fishing and on the title screen.
+- The Daily window opens by itself once a day, also after rejoining (`p.dseen`, `req.dailySeen`). A tap beside it closes it. "Enter a code" opens Mystery Gift.
+- Checked on Studio's iPhone preview.
