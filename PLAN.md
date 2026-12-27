@@ -15,7 +15,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 8. Never touch players' saves in Supabase, his real Roblox save, or his passwords / keys / tokens. This file is public: no private details in it.
 
 ### Where things stand
-- Roblox published: version 197 (Dec 26: battle ground shadows; before that, 196: new names, leftover dialogue-face code removed; before that, 194: stability pass + 30-day account rule, controller support + bug check; before that: lab start, shorter intro, skip hint; before that: Dec 25: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. WAITING TO BE PUBLISHED: the living map + color pass (saved as version 198, see the section at the end). Always ask Carlos before publishing.
+- Roblox published: version 198 (Dec 26: living map + color pass; before that, 197: battle ground shadows; 196: new names, leftover dialogue-face code removed; before that, 194: stability pass + 30-day account rule, controller support + bug check; before that: lab start, shorter intro, skip hint; before that: Dec 25: menus, Fair Battle picker, Warden rematches + Hard Mode, Move Tutors, Quests, phone fixes, new moves + balance pass, gifting passes). Also in it: phone layouts, the Mystery Gift fix, and the player list showing the highest Seal (blank with none) instead of the lead Wildkin, name colors from group roles. WAITING TO BE PUBLISHED: battle lighting + attack staging (version 199, see the section at the end). Always ask Carlos before publishing.
 - Tested Dec 24 in one window with a pretend player: trade / battle on-off switches (block requests, survive a rejoin), the picker, 60 more battles. The crashed test's scripts and attributes are gone; no Roblox script uses the old name.
 - Pretend player asks you through the real request code: `ServerStorage.GalewildDuel:Invoke("request", player, "50" | "100" | "real" | "trade")` (set `GalewildTestSave` and `GalewildTestGroup` on Workspace first; clear both before saving).
 - Still to test on Roblox: trading and battling between two real people on their own devices, and on a real phone (checked on Studio's iPhone preview Dec 24).
@@ -327,7 +327,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Website: `feetOf` measures the feet from the picture; the `.shd` canvases follow the sprites (2v2 too).
 - Roblox: `ReplicatedStorage.Galewild.BattleShadow` (feet table made from the website's numbers; new Wildkin need a row). Your own Wildkin moved up a little so its feet show. AnchorPoint can't go past 1 in Roblox, so pictures are held 10% above their bottom edge. Old client: `ServerStorage.GalewildBackup.GalewildClient_preshadow`.
 
-## Living map + color pass (Dec 26, 2026: Roblox only, saved in Studio, NOT published yet)
+## Living map + color pass (Dec 26, 2026: Roblox only, published in 198)
 - New client module `ReplicatedStorage.Galewild.MapLife` (loaded by GalewildClient with the other modules). Runs only on each player's device. Grass and flowers bend away from walkers and sway in gusts, rustle + leaves, bushes shake, birds that fly off, butterflies, one particle set per area (pollen, leaves, fireflies, snow, embers, spores, sparks, cave dust), background sound per area by day/night, water sound at the nearest shore. All of it follows the music on/off setting and stops in battle.
 - It does less when the frame rate drops (`load`, 1 down to 0.3). Check it with the attributes of the MapLife folder under the camera (Load, Fps, Ms, Moving). Measured in Studio: 0.75 ms per update in thick grass, at most 31 updates a second; draw calls meadow 390 -> 368, town 697 -> 689.
 - Color: calmer grass, lighter paths, a mood for every area (MOOD in GalewildClient), warm dawn/dusk and blue nights (DAY table in MapLife), amber windows. Neon parts show much paler and yellower than their Color: pick darker, redder values.
@@ -335,3 +335,10 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Terrain colors live in both `setMaterialColors()` in WorldBuilder and the live Terrain: change both. Backups: `ServerStorage.GalewildBackup` *_prelife.
 - Not tested on a real phone yet.
 - Carlos wants pictures or a short clip whenever something is finished.
+
+## Battle lighting + attack staging (Dec 26, 2026: Roblox only, saved as 199, NOT published yet)
+- New module `ReplicatedStorage.Galewild.BattleScene` (`UIX.Set` in GalewildClient): a colour wash over the Frost, Summit, Lake and Hollow backdrops so the Wildkin there stand out, backdrop dim + slow zoom during a move, a knock on hits, drifting specks per area. Ridge, Cavern, Meadow, Cinder, Bog, Circuit have no wash: measured, it made them worse.
+- `BattleFX`: special moves wind up first (colours gather at the attacker), projectiles have tails, beams have flares, `FX.impact` (super effective = bigger with a gold ring, not very effective = small grey puff), `FX.stage` (gold chevrons up, blue down). Hits knock the target back. Fainting drains the colour first. Your health bar pulses at 25% or less.
+- Backups: `ServerStorage.GalewildBackup` *_prefx.
+- Waiting for Carlos to pick: recolours (shapes untouched) for the Shadepup line, Gearhound, Dunewyrm, Duskprowl, Cinderling line, Rivetto line. Would need new sheets on the website AND Roblox, radiants checked too.
+- Known: Calderox's back sprite (id 80) has a stray red speck at its left edge (17 pixels, x 1-3, y 57-63). Clean it with the next sheet upload.
