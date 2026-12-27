@@ -336,7 +336,7 @@ Rule #1: CONSISTENCY. One definition per character drives map sprite, portrait, 
 - Not tested on a real phone yet.
 - Carlos wants pictures or a short clip whenever something is finished.
 
-## Battle lighting + attack staging (Dec 26, 2026: Roblox only, saved as 199, NOT published yet)
+## Battle lighting + attack staging (Dec 26, 2026: Roblox only, published in 207)
 - New module `ReplicatedStorage.Galewild.BattleScene` (`UIX.Set` in GalewildClient): a colour wash over the Frost, Summit, Lake and Hollow backdrops so the Wildkin there stand out, backdrop dim + slow zoom during a move, a knock on hits, drifting specks per area. Ridge, Cavern, Meadow, Cinder, Bog, Circuit have no wash: measured, it made them worse.
 - `BattleFX`: special moves wind up first (colours gather at the attacker), projectiles have tails, beams have flares, `FX.impact` (super effective = bigger with a gold ring, not very effective = small grey puff), `FX.stage` (gold chevrons up, blue down). Hits knock the target back. Fainting drains the colour first. Your health bar pulses at 25% or less.
 - Backups: `ServerStorage.GalewildBackup` *_prefx.
